@@ -5658,3 +5658,76 @@ body { background:var(--page) !important; }
     height:36px !important;
   }
 }
+
+
+/* =========================================================
+   REFINEMENT V34 — MOBILE PARITY ONLY
+   Preserve desktop design while making Loading, touch gradients,
+   and music behavior visible/usable on phones and tablets.
+   ========================================================= */
+
+/* Never let a phone's Reduce Motion setting erase the branded loader entirely. */
+@media (max-width:900px) {
+  .js-ready .page-home .site-loader { display:grid !important; }
+  .page-home:not(.loader-complete) .site-loader {
+    visibility:visible !important;
+    opacity:1 !important;
+    pointer-events:auto !important;
+  }
+}
+
+/* If iOS Reduce Motion is enabled, keep a gentler version of the same loader sequence. */
+@media (max-width:900px) and (prefers-reduced-motion:reduce) {
+  .js-ready .page-home .site-loader { display:grid !important; }
+  .site-loader .loader-mark {
+    opacity:1 !important;
+    transform:scale(1) !important;
+    animation:loaderShimmer 2.2s ease-in-out infinite !important;
+  }
+  .site-loader .loader-mark-wrap::before { animation:loaderAura 2.2s ease-in-out infinite !important; }
+  .site-loader.loader-show-name .loader-name { opacity:1 !important; transform:none !important; }
+  .site-loader .loader-cross-emblem,
+  .site-loader .loader-music-proxy {
+    transition:opacity .55s ease,transform .62s ease !important;
+  }
+  .site-loader.loader-show-cross .loader-cross-emblem,
+  .site-loader.loader-show-music .loader-music-proxy { opacity:1 !important; transform:none !important; }
+}
+
+/* Touch equivalent of desktop hover gradients. */
+:is(
+  .flip-face,.card,.principle,.quote-card,.featured-project,.research-flow>div,.tech-art>div,
+  .direction-track span,.experience-line span,.highlight-upgraded span,.foundation-terms,
+  .definition-layout,.philosophy-visual-card,.philosophy-visual-copy,.pathway-step,
+  .compact-foundation-card,.trend-card,.theory-card,.artifact-showcase-card,
+  .foundation-reflection .card,.page-progress-card,.callout,.folds details,
+  .home-philosophy-teaser,.philosophy-side-card-v18,.philosophy-video-right-v18
+).is-touch-active {
+  background:linear-gradient(118deg,rgba(248,237,206,.90) 0%,rgba(247,233,232,.88) 50%,rgba(238,231,244,.90) 100%) !important;
+  border-color:rgba(157,115,68,.28) !important;
+  box-shadow:0 10px 24px rgba(102,72,48,.09),0 0 18px rgba(214,172,198,.10) !important;
+  transform:translateY(-2px) !important;
+}
+
+/* Sabrina Lin gets the same interactive shimmer on touch that desktop gets on hover. */
+.page-home .hero-name.is-touch-active span {
+  animation:heroNameV17Shimmer 3.3s ease-in-out infinite !important;
+  filter:drop-shadow(0 0 7px rgba(238,201,151,.42)) drop-shadow(0 0 14px rgba(211,167,204,.24)) !important;
+}
+
+/* Music details are transient on touch devices; focus no longer pins the panel forever. */
+@media (hover:none), (pointer:coarse) {
+  .music-disc-dock:focus-within:not(.is-hovering) .dreamy-music-panel {
+    opacity:0 !important;
+    visibility:hidden !important;
+    pointer-events:none !important;
+    transform:translateY(8px) scale(.96) !important;
+  }
+  .music-disc-dock.is-hovering .dreamy-music-panel {
+    opacity:1 !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+    transform:none !important;
+  }
+  .music-disc-dock { -webkit-tap-highlight-color:transparent; }
+}

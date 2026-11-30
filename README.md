@@ -72,3 +72,11 @@ V32: SL-logo mini cross arms lengthened and moved closer to the wordmark. Loadin
 - Header SL-logo cross moved closer to the SL mark; lower vertical stem is longer and finer.
 - Loading chime keeps automatic attempts, and the first loader click/key gesture now starts the chime before the fast loader exit.
 - No page content/layout changes.
+
+
+## Refined v34 — Mobile Parity
+- Restores the Home loader on mobile, including devices with Reduce Motion enabled.
+- Adds touch equivalents for desktop hover gradients.
+- Music detail panel auto-hides on touch devices.
+- Music ON/OFF preference persists across all five pages and auto-attempts playback on navigation.
+- Mobile Safari cached Home restorations are refreshed so the branded loader runs again.

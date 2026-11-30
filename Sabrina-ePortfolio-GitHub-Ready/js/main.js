@@ -94,6 +94,14 @@ window.addEventListener('DOMContentLoaded', function () {
 
 
 /* V7 — dreamy Home loader + Foundation guide. */
+/* Mobile Safari can restore a previously completed Home from the back/forward cache.
+   Reload only that cached Home restoration so the branded loader runs again. */
+window.addEventListener('pageshow', function (event) {
+  if (event.persisted && document.body.classList.contains('page-home') && document.body.classList.contains('loader-complete')) {
+    window.location.reload();
+  }
+});
+
 window.addEventListener('DOMContentLoaded', function () {
   const loader = document.getElementById('site-loader');
   if (loader && document.body.classList.contains('page-home')) {
@@ -109,10 +117,19 @@ window.addEventListener('DOMContentLoaded', function () {
       window.setTimeout(function () {
         document.body.style.overflow = '';
         document.body.classList.add('loader-complete');
+        try { window.dispatchEvent(new CustomEvent('sabrina:loadercomplete')); } catch (e) {}
       }, fast ? 520 : 900);
     };
     if (reduce) {
-      document.body.classList.add('loader-complete');
+      /* Mobile parity: never remove the branded loader just because the device has
+         Reduce Motion enabled. Keep the same sequence, but use gentler timing. */
+      document.body.style.overflow = 'hidden';
+      const welcome = loader.querySelector('.loader-welcome');
+      if (welcome) welcome.textContent = 'Welcome to My ePortfolio';
+      window.setTimeout(function () { loader.classList.add('loader-show-name'); }, 180);
+      window.setTimeout(function () { loader.classList.add('loader-show-cross'); }, 560);
+      window.setTimeout(function () { loader.classList.add('loader-show-music'); }, 920);
+      window.setTimeout(function () { finishLoader(false); }, 1700);
     } else {
       document.body.style.overflow = 'hidden';
       const welcome = loader.querySelector('.loader-welcome');
@@ -471,6 +488,15 @@ window.addEventListener('DOMContentLoaded', function () {
     let controller = null;
     let controllerPromise = null;
     let enabled = false;
+    const MUSIC_PREF_KEY = 'sabrinaMusicEnabled';
+
+    function readMusicPreference() {
+      try { return window.localStorage.getItem(MUSIC_PREF_KEY) === 'true'; }
+      catch (e) { return false; }
+    }
+    function writeMusicPreference(value) {
+      try { window.localStorage.setItem(MUSIC_PREF_KEY, value ? 'true' : 'false'); } catch (e) {}
+    }
 
     function syncUI() {
       dock.classList.toggle('is-playing', enabled);
@@ -505,14 +531,16 @@ window.addEventListener('DOMContentLoaded', function () {
       return controllerPromise;
     }
 
-    function turnOn(fromUserGesture) {
+    function turnOn(fromUserGesture, persist) {
       enabled = true;
+      if (persist !== false) writeMusicPreference(true);
       syncUI();
-      if (fromUserGesture) playMagicChime();
+      if (fromUserGesture && document.body.classList.contains('page-home') && !document.body.classList.contains('loader-complete')) playMagicChime();
       ensureController().then(function(c){ try { c.play(); } catch(e) {} });
     }
-    function turnOff() {
+    function turnOff(persist) {
       enabled = false;
+      if (persist !== false) writeMusicPreference(false);
       if (controller) { try { controller.pause(); } catch(e) {} }
       syncUI();
     }
@@ -526,17 +554,100 @@ window.addEventListener('DOMContentLoaded', function () {
       });
     }
 
+    let musicPanelHideTimer = null;
+    function cancelMusicPanelHide() { if (musicPanelHideTimer) { window.clearTimeout(musicPanelHideTimer); musicPanelHideTimer = null; } }
+    function showMusicPanel(autoHide) {
+      cancelMusicPanelHide();
+      dock.classList.add('is-hovering');
+      if (autoHide) {
+        musicPanelHideTimer = window.setTimeout(function(){
+          dock.classList.remove('is-hovering');
+          try { toggle.blur(); } catch(e) {}
+        }, 2800);
+      }
+    }
+    function hideMusicPanel() {
+      cancelMusicPanelHide();
+      dock.classList.remove('is-hovering');
+      try { toggle.blur(); } catch(e) {}
+    }
+
     toggle.addEventListener('click', function (event) {
       event.stopPropagation();
-      if (enabled) turnOff(); else turnOn(true);
+      if (enabled) turnOff(true); else turnOn(true, true);
+      const touchLike = (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
+      if (touchLike) showMusicPanel(true);
     });
-    dock.addEventListener('mouseenter', function(){ dock.classList.add('is-hovering'); });
-    dock.addEventListener('mouseleave', function(){ dock.classList.remove('is-hovering'); });
-    dock.addEventListener('focusin', function(){ dock.classList.add('is-hovering'); });
-    dock.addEventListener('focusout', function(event){ if (!dock.contains(event.relatedTarget)) dock.classList.remove('is-hovering'); });
+    dock.addEventListener('mouseenter', function(){ showMusicPanel(false); });
+    dock.addEventListener('mouseleave', function(){ hideMusicPanel(); });
+    dock.addEventListener('focusin', function(){
+      const touchLike = (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
+      showMusicPanel(touchLike);
+    });
+    dock.addEventListener('focusout', function(event){ if (!dock.contains(event.relatedTarget)) hideMusicPanel(); });
+    document.addEventListener('pointerdown', function(event){ if (!dock.contains(event.target)) hideMusicPanel(); }, { passive:true });
 
-    /* Each content page starts with background music OFF, by design. */
-    enabled = false;
+    /* Persist the visitor's choice across Home/Foundation/Design/Research/Technology.
+       Browsers may still block audible autoplay after a full navigation, but the site
+       keeps the intended ON state and automatically retries the Spotify controller. */
+    const shouldResumeMusic = readMusicPreference();
+    enabled = shouldResumeMusic;
     syncUI();
+    function resumePersistedMusic() { if (shouldResumeMusic) turnOn(false, false); }
+    if (shouldResumeMusic && document.body.classList.contains('page-home') && !document.body.classList.contains('loader-complete')) {
+      window.addEventListener('sabrina:loadercomplete', resumePersistedMusic, { once:true });
+    } else {
+      resumePersistedMusic();
+    }
+
+    /* Some mobile browsers block audible autoplay after a full-page navigation even
+       when the visitor previously chose ON. Keep the ON state, auto-attempt playback,
+       and retry on the first gesture of the new page if the browser requires it. */
+    if (shouldResumeMusic) {
+      const retryPersistedPlayback = function () {
+        if (enabled) ensureController().then(function(c){ try { c.play(); } catch(e) {} });
+        document.removeEventListener('pointerdown', retryPersistedPlayback, true);
+        document.removeEventListener('keydown', retryPersistedPlayback, true);
+      };
+      document.addEventListener('pointerdown', retryPersistedPlayback, true);
+      document.addEventListener('keydown', retryPersistedPlayback, true);
+    }
   });
 })();
+
+
+/* V34 — mobile/touch parity for desktop hover interactions. */
+window.addEventListener('DOMContentLoaded', function () {
+  const coarse = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (!coarse) return;
+
+  const touchTargets = document.querySelectorAll([
+    '.flip-face','.card','.principle','.quote-card','.featured-project',
+    '.research-flow > div','.tech-art > div','.direction-track span','.experience-line span',
+    '.highlight-upgraded span','.foundation-terms','.definition-layout','.philosophy-visual-card',
+    '.philosophy-visual-copy','.pathway-step','.compact-foundation-card','.trend-card','.theory-card',
+    '.artifact-showcase-card','.foundation-reflection .card','.page-progress-card','.callout',
+    '.folds details','.home-philosophy-teaser','.philosophy-side-card-v18','.philosophy-video-right-v18'
+  ].join(','));
+
+  touchTargets.forEach(function (item) {
+    let timer = null;
+    item.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'mouse') return;
+      item.classList.add('is-touch-active');
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(function () { item.classList.remove('is-touch-active'); }, 1100);
+    }, { passive:true });
+  });
+
+  const heroName = document.querySelector('.page-home .hero-name');
+  if (heroName) {
+    let heroTimer = null;
+    heroName.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'mouse') return;
+      heroName.classList.add('is-touch-active');
+      if (heroTimer) window.clearTimeout(heroTimer);
+      heroTimer = window.setTimeout(function(){ heroName.classList.remove('is-touch-active'); }, 2200);
+    }, { passive:true });
+  }
+});
