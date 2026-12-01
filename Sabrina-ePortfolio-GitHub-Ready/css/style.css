@@ -5731,3 +5731,2153 @@ body { background:var(--page) !important; }
   }
   .music-disc-dock { -webkit-tap-highlight-color:transparent; }
 }
+
+
+/* =========================================================
+   REFINEMENT V35 — MOBILE/DESKTOP PARITY + MUSIC RELIABILITY
+   Only interaction/spacing consistency changes; visual system preserved.
+   ========================================================= */
+
+/* MUSIC — ON is persistent intent; rotation + notes mean Spotify is actually playing. */
+.music-disc-dock { overflow:visible !important; }
+.music-disc-dock.is-enabled .music-disc-state { color:#795b36 !important; }
+.music-note-float {
+  position:absolute;
+  right:7px;
+  bottom:52px;
+  z-index:2;
+  display:block;
+  pointer-events:none;
+  opacity:0;
+  font-family:Georgia,'Times New Roman',serif;
+  font-weight:700;
+  line-height:1;
+  background:linear-gradient(145deg,rgba(129,87,53,.88),rgba(229,184,203,.76),rgba(171,145,199,.68),rgba(255,247,226,.96));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 5px rgba(255,246,222,.72));
+}
+.music-note-float.note-a { font-size:14px; right:7px; }
+.music-note-float.note-b { font-size:17px; right:22px; }
+.music-note-float.note-c { font-size:12px; right:35px; }
+.music-disc-dock.is-playing .music-note-float.note-a { animation:musicNoteRiseV35 2.65s .05s ease-in-out infinite; }
+.music-disc-dock.is-playing .music-note-float.note-b { animation:musicNoteRiseV35 2.95s .78s ease-in-out infinite; }
+.music-disc-dock.is-playing .music-note-float.note-c { animation:musicNoteRiseV35 2.5s 1.38s ease-in-out infinite; }
+@keyframes musicNoteRiseV35 {
+  0% { opacity:0; transform:translate(0,8px) scale(.72) rotate(-8deg); }
+  20% { opacity:.82; }
+  68% { opacity:.52; transform:translate(-9px,-25px) scale(1.03) rotate(7deg); }
+  100% { opacity:0; transform:translate(-15px,-43px) scale(.86) rotate(-3deg); }
+}
+.dreamy-music-panel { width:min(340px,calc(100vw - 18px)) !important; }
+.dreamy-music-panel .spotify-embed-host { min-height:152px !important; height:152px !important; }
+.spotify-embed-host iframe { min-height:152px !important; height:152px !important; }
+
+/* HOME LEARNING CARDS — stable 3D on desktop, dependable taps on mobile, visible flip cue. */
+.flip-control { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.flip-inner { will-change:transform; transform:translateZ(0); -webkit-transform:translateZ(0); }
+.flip-face { position:relative; transform:translateZ(1px); -webkit-transform:translateZ(1px); }
+.flip-back { transform:rotateY(180deg) translateZ(1px); -webkit-transform:rotateY(180deg) translateZ(1px); }
+.flip-front::after {
+  content:"↻";
+  position:absolute;
+  top:12px;
+  right:12px;
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border:1px solid rgba(121,84,53,.27);
+  border-radius:50%;
+  background:rgba(255,252,246,.58);
+  color:#8a6746;
+  font:700 17px/1 Georgia,'Times New Roman',serif;
+  box-shadow:0 3px 12px rgba(90,62,42,.06),0 0 11px rgba(224,188,210,.13);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  pointer-events:none;
+}
+@media(max-width:760px) {
+  .flip-front::after { top:10px; right:10px; width:30px; height:30px; font-size:18px; }
+  .flip-control.is-flipped .flip-inner { transform:none !important; -webkit-transform:none !important; }
+  .flip-control.is-flipped .flip-front { display:none !important; }
+  .flip-control.is-flipped .flip-back { display:flex !important; transform:none !important; -webkit-transform:none !important; }
+}
+
+/* HOME My Direction — mobile visual should not dominate the phone viewport. */
+@media(max-width:760px) {
+  .page-home .direction-refined { padding:18px 18px !important; gap:16px !important; }
+  .page-home .direction-track { gap:8px !important; max-width:330px; width:100%; margin-inline:auto; }
+  .page-home .direction-track span { min-height:66px !important; padding:11px 12px !important; font-size:18px !important; border-radius:18px !important; }
+}
+
+/* FOUNDATION + D/R/T — unified page-start rhythm and subtitle scale. */
+.page-foundation main,
+.page-design main,
+.page-research main,
+.page-technology main { padding-top:0 !important; }
+.page-foundation .inner-hero,
+.page-design .inner-hero,
+.page-research .inner-hero,
+.page-technology .inner-hero { padding:24px 0 20px !important; }
+.page-foundation .inner-hero .eyebrow,
+.page-foundation .perspective-copy > .eyebrow,
+.page-foundation .foundation-terms > .eyebrow,
+.page-foundation .philosophy-visual-card > .eyebrow,
+.page-foundation .philosophy-copy-v17 > .eyebrow,
+.page-foundation .section-heading .eyebrow,
+.page-foundation .foundation-reflection > .eyebrow,
+.page-design .eyebrow,
+.page-research .eyebrow,
+.page-technology .eyebrow {
+  font-size:16px !important;
+  line-height:1.45 !important;
+  letter-spacing:1.8px !important;
+}
+@media(max-width:760px) {
+  .page-foundation .inner-hero,
+  .page-design .inner-hero,
+  .page-research .inner-hero,
+  .page-technology .inner-hero { padding:18px 0 18px !important; gap:24px !important; }
+}
+
+/* MOBILE LOADER/HOME — restore the same sparkle, arch reveal, typewriter-supporting
+   motion and Home signature arrival even if iOS Reduce Motion is enabled. */
+@media(max-width:900px) {
+  .site-loader::before,.site-loader::after {
+    transition:transform .72s cubic-bezier(.75,0,.18,1),filter .72s ease !important;
+  }
+  .loader-mark-wrap::before { animation:loaderAura 1.7s ease-in-out infinite,loaderHaloSpin 4.8s linear infinite !important; }
+  .loader-mark-wrap::after { animation:loaderAura 1.9s ease-in-out .25s infinite !important; }
+  .loader-mark { animation:loaderLogoIn .7s cubic-bezier(.2,.8,.2,1) .08s forwards,loaderShimmer 1.55s ease-in-out .65s infinite !important; }
+  .loader-welcome::after { animation:loaderCaret .7s steps(1) infinite !important; }
+  .site-loader.loader-show-name .loader-name { animation:loaderNameIn .62s ease forwards,loaderTextGlow 1.8s ease-in-out .65s infinite alternate !important; }
+  .site-loader.loader-exit .loader-arch-reveal { animation:loaderArchBloom .86s cubic-bezier(.35,.72,.22,1) forwards !important; }
+  .site-loader.loader-exit { animation:loaderArchExit .95s ease forwards !important; }
+  .site-loader.loader-exit .loader-inner { animation:loaderInnerVanish .5s ease forwards !important; }
+  .loader-cross-shape { animation:smallCrossDreamV21 2.75s ease-in-out infinite !important; }
+  .loader-cross-star { animation:starPlateV21 2.75s ease-in-out infinite !important; }
+  .loader-vinyl-disc { animation:loaderVinylSpin 6.4s linear infinite !important; }
+  .loader-vinyl-shine { animation:loaderVinylSweep 3.1s ease-in-out infinite !important; }
+  .page-home.loader-complete .site-header,
+  .page-home.loader-complete #main,
+  .page-home.loader-complete .site-footer { animation:homePageFlashV21 .88s cubic-bezier(.22,.72,.24,1) both !important; }
+  .page-home.loader-complete .hero-name span { animation:heroNameArrivalV21 1.75s .16s ease-out both !important; }
+  .page-home.loader-complete .hero-name::before { animation:heroStarsArrivalV21 2.1s .32s ease-out both !important; }
+}
+
+/* Spotify IFrame API may replace the host element; keep the generated iframe at the modern compact height. */
+.dreamy-music-panel iframe { min-height:152px !important; height:152px !important; border:0 !important; }
+
+
+/* =========================================================
+   REFINEMENT V36 — REQUESTED CONSISTENCY ONLY
+   Music truthfulness, smoother learning-card flip, shared typography/spacing.
+   ========================================================= */
+
+/* Music notes are visible only while Spotify reports actual playback. */
+.music-note-float {
+  background:linear-gradient(145deg,#76502f 0%,#a36d82 38%,#82669b 68%,#c79c58 100%) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  filter:drop-shadow(0 1px 2px rgba(87,58,38,.26)) drop-shadow(0 0 4px rgba(221,181,204,.34)) !important;
+}
+@keyframes musicNoteRiseV35 {
+  0% { opacity:0; transform:translate(0,8px) scale(.76) rotate(-8deg); }
+  18% { opacity:.98; }
+  68% { opacity:.82; transform:translate(-9px,-25px) scale(1.08) rotate(7deg); }
+  100% { opacity:0; transform:translate(-15px,-43px) scale(.9) rotate(-3deg); }
+}
+
+/* Explore my learning — one smooth 3D mechanism on desktop and phone. */
+.page-home #explore-learning .flip-control {
+  perspective:1400px !important;
+  -webkit-perspective:1400px !important;
+  overflow:visible !important;
+}
+.page-home #explore-learning .flip-inner {
+  position:relative !important;
+  display:grid !important;
+  transform-style:preserve-3d !important;
+  -webkit-transform-style:preserve-3d !important;
+  transform:rotateY(0.001deg) !important;
+  -webkit-transform:rotateY(0.001deg) !important;
+  transition:transform .78s cubic-bezier(.22,.72,.18,1) !important;
+  -webkit-transition:-webkit-transform .78s cubic-bezier(.22,.72,.18,1) !important;
+}
+.page-home #explore-learning .flip-control.is-flipped .flip-inner {
+  transform:rotateY(180deg) !important;
+  -webkit-transform:rotateY(180deg) !important;
+}
+.page-home #explore-learning .flip-face {
+  display:flex !important;
+  grid-area:1/1 !important;
+  backface-visibility:hidden !important;
+  -webkit-backface-visibility:hidden !important;
+  transform:rotateY(0.001deg) translateZ(1px) !important;
+  -webkit-transform:rotateY(0.001deg) translateZ(1px) !important;
+}
+.page-home #explore-learning .flip-back {
+  display:flex !important;
+  transform:rotateY(180deg) translateZ(1px) !important;
+  -webkit-transform:rotateY(180deg) translateZ(1px) !important;
+}
+@media(max-width:760px) {
+  .page-home #explore-learning .flip-inner {
+    transform:rotateY(0.001deg) !important;
+    -webkit-transform:rotateY(0.001deg) !important;
+    transition-duration:.72s !important;
+  }
+  .page-home #explore-learning .flip-control.is-flipped .flip-inner {
+    transform:rotateY(180deg) !important;
+    -webkit-transform:rotateY(180deg) !important;
+  }
+  .page-home #explore-learning .flip-front,
+  .page-home #explore-learning .flip-back { display:flex !important; }
+  .page-home #explore-learning .flip-back {
+    transform:rotateY(180deg) translateZ(1px) !important;
+    -webkit-transform:rotateY(180deg) translateZ(1px) !important;
+  }
+}
+
+/* Foundation + Design + Research + Technology: one exact page-label/subtitle scale. */
+.page-foundation .inner-hero .eyebrow,
+.page-design .inner-hero .eyebrow,
+.page-research .inner-hero .eyebrow,
+.page-technology .inner-hero .eyebrow,
+.page-foundation main .section-heading .eyebrow,
+.page-foundation main .perspective-copy > .eyebrow,
+.page-foundation main .foundation-terms > .eyebrow,
+.page-foundation main .philosophy-visual-card > .eyebrow,
+.page-foundation main .philosophy-copy-v17 > .eyebrow,
+.page-foundation main .foundation-reflection > .eyebrow {
+  font-size:16px !important;
+  line-height:1.45 !important;
+  letter-spacing:1.8px !important;
+  font-weight:500 !important;
+}
+
+/* Remove the extra opening whitespace on all non-Home portfolio pages. */
+.page-foundation main.container,
+.page-design main.container,
+.page-research main.container,
+.page-technology main.container {
+  padding-top:0 !important;
+  margin-top:0 !important;
+}
+.page-foundation .inner-hero,
+.page-design .inner-hero,
+.page-research .inner-hero,
+.page-technology .inner-hero {
+  padding-top:0 !important;
+  margin-top:0 !important;
+  padding-bottom:20px !important;
+}
+@media(max-width:760px) {
+  .page-foundation .inner-hero,
+  .page-design .inner-hero,
+  .page-research .inner-hero,
+  .page-technology .inner-hero {
+    padding-top:0 !important;
+    padding-bottom:16px !important;
+  }
+}
+
+
+/* =========================================================
+   REFINEMENT V38 — requested stability + cross-device parity only
+   ========================================================= */
+
+/* Music details must never cover the page unless a desktop mouse is actually over the CD. */
+.music-disc-dock:not(.is-hovering) .dreamy-music-panel,
+.music-disc-dock:focus-within:not(.is-hovering) .dreamy-music-panel {
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  transform:translateY(8px) scale(.96) !important;
+}
+.music-disc-dock.is-hovering .dreamy-music-panel {
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:auto !important;
+  transform:none !important;
+}
+
+/* Playback notes: still dreamy, but visible enough to read as a playback cue. */
+.music-note-float {
+  background:linear-gradient(145deg,#62412a 0%,#a85d78 38%,#745495 68%,#b98237 100%) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  filter:drop-shadow(0 1px 2px rgba(70,43,28,.34)) drop-shadow(0 0 4px rgba(200,132,168,.34)) !important;
+}
+@keyframes musicNoteRiseV35 {
+  0% { opacity:0; transform:translate(0,8px) scale(.76) rotate(-8deg); }
+  17% { opacity:1; }
+  68% { opacity:.94; transform:translate(-9px,-25px) scale(1.1) rotate(7deg); }
+  100% { opacity:0; transform:translate(-15px,-43px) scale(.9) rotate(-3deg); }
+}
+
+/* One shared label rhythm for Home / Foundation / Design / Research / Technology. */
+.page-home .hero-kicker,
+.page-foundation .inner-hero > div > .eyebrow,
+.page-design .inner-hero > div > .eyebrow,
+.page-research .inner-hero > div > .eyebrow,
+.page-technology .inner-hero > div > .eyebrow {
+  font-size:16px !important;
+  line-height:1.45 !important;
+  letter-spacing:1.8px !important;
+  font-weight:500 !important;
+  margin-top:0 !important;
+  margin-bottom:11px !important;
+}
+.page-home .home-hero-upgraded { padding-top:0 !important; }
+.page-foundation .inner-hero,
+.page-design .inner-hero,
+.page-research .inner-hero,
+.page-technology .inner-hero { padding-top:0 !important; margin-top:0 !important; }
+.page-home .hero-name,
+.page-foundation .inner-hero h1,
+.page-design .inner-hero h1,
+.page-research .inner-hero h1,
+.page-technology .inner-hero h1 { margin-top:0 !important; }
+
+/* Explore my learning: one smooth 3D transform, isolated from global hover transforms. */
+.page-home #explore-learning .flip-control {
+  perspective:1600px !important;
+  -webkit-perspective:1600px !important;
+  perspective-origin:50% 50% !important;
+}
+.page-home #explore-learning .flip-inner {
+  transform-origin:50% 50% !important;
+  transition:transform .84s cubic-bezier(.2,.72,.2,1) !important;
+  -webkit-transition:-webkit-transform .84s cubic-bezier(.2,.72,.2,1) !important;
+}
+.page-home #explore-learning .flip-front,
+.page-home #explore-learning .flip-front:hover,
+.page-home #explore-learning .flip-front:focus-within,
+.page-home #explore-learning .flip-front.is-touch-active {
+  display:flex !important;
+  transform:rotateY(0.001deg) translateZ(1px) !important;
+  -webkit-transform:rotateY(0.001deg) translateZ(1px) !important;
+}
+.page-home #explore-learning .flip-back,
+.page-home #explore-learning .flip-back:hover,
+.page-home #explore-learning .flip-back:focus-within,
+.page-home #explore-learning .flip-back.is-touch-active {
+  display:flex !important;
+  transform:rotateY(180deg) translateZ(1px) !important;
+  -webkit-transform:rotateY(180deg) translateZ(1px) !important;
+}
+.page-home #explore-learning .flip-face:hover,
+.page-home #explore-learning .flip-face:focus-within,
+.page-home #explore-learning .flip-face.is-touch-active {
+  box-shadow:0 10px 24px rgba(102,72,48,.09),0 0 18px rgba(214,172,198,.10) !important;
+}
+@media(max-width:760px) {
+  .page-home #explore-learning .flip-inner {
+    transition-duration:.8s !important;
+    -webkit-transition-duration:.8s !important;
+  }
+  .page-home #explore-learning .flip-control.is-flipped .flip-inner {
+    transform:rotateY(180deg) !important;
+    -webkit-transform:rotateY(180deg) !important;
+  }
+}
+
+/* Phone parity: preserve the same reveal/sparkle/record animation language as desktop. */
+@media(max-width:900px) {
+  .js-ready .reveal-item {
+    opacity:0 !important;
+    transform:translateY(14px) !important;
+    transition:opacity .48s ease,transform .48s ease !important;
+  }
+  .js-ready .reveal-item.is-visible {
+    opacity:1 !important;
+    transform:none !important;
+  }
+  .page-home.loader-complete .hero-name span {
+    animation:heroNameArrivalV21 1.75s .16s ease-out both !important;
+  }
+  .page-home.loader-complete .hero-name::before {
+    animation:heroStarsArrivalV21 2.1s .32s ease-out both !important;
+  }
+  .music-disc-dock.is-playing .vinyl-disc {
+    animation:vinylSpin 5.2s linear infinite !important;
+  }
+}
+
+
+/* =========================================================
+   REFINEMENT V39 — ONLY user-requested fixes
+   Music hover boundary, Foundation mobile parity/artifacts,
+   five-page hero rhythm, and Home cross visibility.
+   ========================================================= */
+
+/* 1) PAGE MUSIC details: hidden by default and purely visual.
+   JS now adds is-hovering only while the pointer is over the round CD button. */
+.music-disc-dock .dreamy-music-panel {
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  transform:translateY(8px) scale(.96) !important;
+}
+.music-disc-dock.is-hovering .dreamy-music-panel {
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:none !important;
+  transform:none !important;
+}
+
+/* 3) Foundation quick tabs disappear whenever the viewport becomes compact. */
+@media (max-width:1100px) {
+  .foundation-quicknav { display:none !important; }
+}
+
+/* 4) Educational Philosophy: left artifact and right video keep exactly the same
+   visual dimensions on mobile as well as desktop; the video shows its full preview. */
+.page-foundation .philosophy-video-right-v18 img {
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+}
+@media (max-width:760px) {
+  .page-foundation .philosophy-layout-v18 {
+    grid-template-columns:1fr !important;
+    gap:14px !important;
+    align-items:start !important;
+  }
+  .page-foundation .philosophy-side-card-v18,
+  .page-foundation .philosophy-video-right-v18,
+  .page-foundation .philosophy-layout-v18 > iframe {
+    width:min(100%,238px) !important;
+    max-width:238px !important;
+    height:166px !important;
+    min-height:166px !important;
+    justify-self:center !important;
+    align-self:center !important;
+    aspect-ratio:auto !important;
+  }
+}
+
+/* 5) Foundation Artifacts: crop the white paper after the ETEC 5000/course line.
+   Keep the folder/card system itself unchanged. */
+.page-foundation .artifact-paper-stage {
+  height:154px !important;
+  min-height:154px !important;
+  padding:18px 14px 0 !important;
+  overflow:hidden !important;
+}
+.page-foundation .artifact-paper {
+  width:88% !important;
+  height:128px !important;
+  min-height:128px !important;
+  padding:20px 14px 12px !important;
+  overflow:hidden !important;
+  align-content:start !important;
+}
+.page-foundation .artifact-paper-lines { display:none !important; }
+@media (max-width:760px) {
+  .page-foundation .artifact-paper-stage {
+    height:158px !important;
+    min-height:158px !important;
+    padding:18px 16px 0 !important;
+  }
+  .page-foundation .artifact-paper {
+    width:88% !important;
+    height:132px !important;
+    min-height:132px !important;
+    padding:20px 16px 12px !important;
+  }
+}
+
+/* 7) One exact top-label rhythm across all five pages.
+   Inner-page text starts at the top instead of being vertically centered by tall artwork. */
+.page-home .hero-kicker,
+.page-foundation .inner-hero > div:first-child > .eyebrow,
+.page-design .inner-hero > div:first-child > .eyebrow,
+.page-research .inner-hero > div:first-child > .eyebrow,
+.page-technology .inner-hero > div:first-child > .eyebrow {
+  font-size:16px !important;
+  line-height:1.45 !important;
+  letter-spacing:1.8px !important;
+  font-weight:500 !important;
+  margin-top:0 !important;
+  margin-bottom:11px !important;
+}
+.page-foundation .inner-hero,
+.page-design .inner-hero,
+.page-research .inner-hero,
+.page-technology .inner-hero {
+  align-items:start !important;
+  padding-top:0 !important;
+  margin-top:0 !important;
+}
+.page-foundation .inner-hero > div:first-child,
+.page-design .inner-hero > div:first-child,
+.page-research .inner-hero > div:first-child,
+.page-technology .inner-hero > div:first-child {
+  align-self:start !important;
+  padding-top:0 !important;
+  margin-top:0 !important;
+}
+.page-foundation .inner-hero .hero-art,
+.page-design .inner-hero .hero-art,
+.page-research .inner-hero .hero-art,
+.page-technology .inner-hero .hero-art {
+  align-self:start !important;
+}
+.page-foundation main.container,
+.page-design main.container,
+.page-research main.container,
+.page-technology main.container {
+  padding-top:0 !important;
+  margin-top:0 !important;
+}
+
+/* Foundation internal subtitles use the exact same typographic system everywhere. */
+.page-foundation main .eyebrow {
+  font-size:16px !important;
+  line-height:1.45 !important;
+  letter-spacing:1.8px !important;
+  font-weight:500 !important;
+  margin-top:0 !important;
+  margin-bottom:10px !important;
+}
+
+@media (max-width:760px) {
+  .page-home .hero-kicker,
+  .page-foundation .inner-hero > div:first-child > .eyebrow,
+  .page-design .inner-hero > div:first-child > .eyebrow,
+  .page-research .inner-hero > div:first-child > .eyebrow,
+  .page-technology .inner-hero > div:first-child > .eyebrow,
+  .page-foundation main .eyebrow {
+    font-size:16px !important;
+    line-height:1.45 !important;
+    letter-spacing:1.8px !important;
+  }
+  .page-foundation .inner-hero,
+  .page-design .inner-hero,
+  .page-research .inner-hero,
+  .page-technology .inner-hero {
+    align-items:start !important;
+    padding-top:0 !important;
+    margin-top:0 !important;
+  }
+}
+
+/* 8) Home crosses: preserve the existing white dream-light treatment, but add a
+   thin, soft warm-brown silhouette so the cross is clearly readable on cream. */
+.page-home .hero-name::after {
+  background:
+    radial-gradient(circle at center,rgba(255,255,252,.99) 0 6%,rgba(255,248,229,.62) 12%,transparent 34%),
+    linear-gradient(90deg,transparent 0 2%,rgba(166,126,91,.58) 4% 96%,transparent 98%) center/100% 3.1px no-repeat,
+    linear-gradient(180deg,transparent 0 2%,rgba(166,126,91,.58) 4% 96%,transparent 98%) center/3.1px 100% no-repeat,
+    linear-gradient(90deg,transparent 0%,rgba(255,255,252,.12) 3%,rgba(255,255,252,.98) 18%,rgba(255,255,252,1) 50%,rgba(151,112,78,.62) 82%,transparent 100%) center/100% 1.75px no-repeat,
+    linear-gradient(180deg,transparent 0%,rgba(255,255,252,.12) 4%,rgba(255,255,252,.98) 18%,rgba(255,255,252,1) 50%,rgba(151,112,78,.60) 82%,transparent 100%) center/1.75px 100% no-repeat !important;
+}
+.page-home .slogan-cross-shape {
+  background:
+    radial-gradient(circle at center,rgba(255,255,255,1) 0 7%,rgba(255,249,231,.72) 13%,transparent 31%),
+    linear-gradient(90deg,transparent 0 4%,rgba(166,126,91,.54) 6% 94%,transparent 96%) center/100% 2.8px no-repeat,
+    linear-gradient(180deg,transparent 0 4%,rgba(166,126,91,.54) 6% 94%,transparent 96%) center/2.8px 100% no-repeat,
+    linear-gradient(90deg,transparent 0 5%,rgba(255,255,255,.98) 22%,rgba(255,255,255,1) 50%,rgba(137,98,65,.58) 79%,transparent 96%) center/100% 1.55px no-repeat,
+    linear-gradient(180deg,transparent 0 3%,rgba(255,255,255,.98) 16%,rgba(255,255,255,1) 49%,rgba(137,98,65,.58) 84%,transparent 97%) center/1.55px 100% no-repeat !important;
+}
+
+
+/* =========================================================
+   V40 — ONLY TWO REQUESTED CHANGES
+   1) Click-to-enlarge autoplay video on Home + Foundation.
+   2) One shared small gap beneath the main navigation on all five pages.
+   ========================================================= */
+
+/* A single, modest breathing space between the navigation divider and page hero content. */
+.page-home .home-hero-upgraded,
+.page-foundation .inner-hero,
+.page-design .inner-hero,
+.page-research .inner-hero,
+.page-technology .inner-hero {
+  padding-top:12px !important;
+  margin-top:0 !important;
+}
+@media (max-width:760px) {
+  .page-home .home-hero-upgraded,
+  .page-foundation .inner-hero,
+  .page-design .inner-hero,
+  .page-research .inner-hero,
+  .page-technology .inner-hero {
+    padding-top:10px !important;
+    margin-top:0 !important;
+  }
+}
+
+/* Video lightbox: the existing preview remains untouched until Play is activated. */
+.video-lightbox {
+  position:fixed;
+  inset:0;
+  z-index:12000;
+  display:grid;
+  place-items:center;
+  padding:clamp(18px,4vw,48px);
+  background:rgba(54,42,34,.28);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .26s ease,visibility .26s ease;
+}
+.video-lightbox.is-open {
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+.video-lightbox-panel {
+  position:relative;
+  width:min(900px,92vw);
+  aspect-ratio:16/9;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.78);
+  border-radius:18px;
+  background:#1d1815;
+  box-shadow:0 24px 72px rgba(61,43,31,.26),0 0 36px rgba(231,205,161,.18);
+  transform:scale(.82) translateY(14px);
+  opacity:.3;
+  transition:transform .34s cubic-bezier(.2,.75,.2,1),opacity .28s ease;
+}
+.video-lightbox.is-open .video-lightbox-panel {
+  transform:scale(1) translateY(0);
+  opacity:1;
+}
+.video-lightbox-frame {
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  background:#1d1815;
+}
+.video-lightbox-close {
+  position:absolute;
+  top:10px;
+  right:10px;
+  z-index:2;
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:50%;
+  background:rgba(50,39,32,.52);
+  color:#fff;
+  font:300 22px/1 sans-serif;
+  cursor:pointer;
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+}
+.video-lightbox-close:hover,
+.video-lightbox-close:focus-visible {
+  background:rgba(103,72,46,.72);
+  outline:none;
+}
+body.video-lightbox-open { overflow:visible; }
+@media (max-width:760px) {
+  .video-lightbox { padding:14px; }
+  .video-lightbox-panel { width:min(96vw,720px); border-radius:14px; }
+  .video-lightbox-close { top:8px; right:8px; width:32px; height:32px; font-size:20px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .video-lightbox,.video-lightbox-panel { transition:none !important; }
+}
+
+
+/* =========================================================
+   V41 — ONLY THE TWO REQUESTED CHANGES
+   1) Center the complete Home first-screen composition vertically and use one
+      equal top/bottom hero rhythm across all five pages.
+   2) Video playback is handled by the independent video-player.js file.
+   ========================================================= */
+
+:root {
+  --v41-hero-space-desktop: 18px;
+  --v41-hero-space-mobile: 14px;
+}
+
+/* Equal space above AND below each page hero. */
+.page-home .home-hero-upgraded,
+.page-foundation .inner-hero,
+.page-design .inner-hero,
+.page-research .inner-hero,
+.page-technology .inner-hero {
+  padding-top:var(--v41-hero-space-desktop) !important;
+  padding-bottom:var(--v41-hero-space-desktop) !important;
+  margin-top:0 !important;
+}
+
+/* On a desktop first view, keep the full Home portrait/copy/buttons composition
+   vertically centered in the viewport beneath the header. */
+@media (min-width:901px) {
+  .page-home .home-hero-upgraded {
+    min-height:calc(100svh - 190px) !important;
+    align-items:center !important;
+    align-content:center !important;
+  }
+  .page-home .home-hero-upgraded > .hero-visual-column,
+  .page-home .home-hero-upgraded > .hero-copy-upgraded {
+    align-self:center !important;
+  }
+}
+
+@media (max-width:900px) {
+  .page-home .home-hero-upgraded,
+  .page-foundation .inner-hero,
+  .page-design .inner-hero,
+  .page-research .inner-hero,
+  .page-technology .inner-hero {
+    padding-top:var(--v41-hero-space-mobile) !important;
+    padding-bottom:var(--v41-hero-space-mobile) !important;
+  }
+  .page-home .home-hero-upgraded {
+    min-height:0 !important;
+  }
+}
+
+/* Keep Play buttons unambiguously clickable above any decorative overlay. */
+.video-poster[data-youtube-id] {
+  position:relative !important;
+  z-index:2 !important;
+  pointer-events:auto !important;
+  touch-action:manipulation;
+}
+.video-poster[data-youtube-id] img,
+.video-poster[data-youtube-id] span {
+  pointer-events:none;
+}
+
+
+/* =========================================================
+   V42 — ONLY requested fixes
+   1) Foundation quick-nav lands on the exact section at every zoom/viewport.
+   2) Home + Foundation video modal is directly clickable and visibly loads.
+   3) Bottom next-page links remain clickable in local preview and live hosting.
+   4) Home hero crosses use the same jewelry-like language as the SL-logo cross;
+      sparkles are slightly larger on desktop and mobile.
+   ========================================================= */
+
+.page-foundation #definition-section,
+.page-foundation #theories-section,
+.page-foundation #history-section,
+.page-foundation #scholars-section,
+.page-foundation #trends-section {
+  scroll-margin-top:150px !important;
+}
+
+/* Never let decoration intercept the bottom navigation. */
+.next-page { position:relative !important; z-index:6 !important; }
+.next-page a { position:relative !important; z-index:7 !important; pointer-events:auto !important; cursor:pointer !important; }
+
+/* Video overlay: immediate visible feedback before the remote YouTube frame finishes loading. */
+.video-lightbox { z-index:30000 !important; }
+.video-lightbox-stage { position:absolute; inset:0; }
+.video-lightbox-loading {
+  position:absolute; inset:0; display:grid; place-items:center;
+  color:rgba(255,255,255,.88); font:500 13px/1.2 var(--sans);
+  letter-spacing:.12em; text-transform:uppercase;
+  background:radial-gradient(circle at 50% 45%,rgba(235,205,158,.14),transparent 34%),#1d1815;
+  pointer-events:none;
+}
+.video-lightbox-loading[hidden] { display:none !important; }
+.video-lightbox-youtube {
+  position:absolute; left:50%; bottom:-34px; transform:translateX(-50%);
+  color:#fffaf0; text-decoration:none; font:600 13px/1 var(--sans);
+  letter-spacing:.03em; text-shadow:0 1px 7px rgba(0,0,0,.4);
+  white-space:nowrap;
+}
+.video-lightbox-youtube:hover,.video-lightbox-youtube:focus-visible { text-decoration:underline; }
+.video-lightbox-panel { overflow:visible !important; }
+.video-lightbox-frame { position:absolute; inset:0; border-radius:inherit; overflow:hidden; z-index:2; }
+.video-lightbox-close { z-index:5 !important; }
+.video-lightbox-loading { z-index:1; border-radius:inherit; }
+
+/* Home cross beside the signature: same refined brown / pearl / champagne-gold jewelry language as the SL-logo cross. */
+.page-home .hero-name::after {
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,255,252,1) 0 8%,rgba(244,219,164,.72) 13%,transparent 28%),
+    linear-gradient(90deg,transparent 0 5%,rgba(198,157,85,.30) 8%,#b98b49 13%,#9d7651 20% 80%,#b98b49 87%,rgba(198,157,85,.26) 92%,transparent 95%) center/100% 2.6px no-repeat,
+    linear-gradient(180deg,transparent 0 5%,rgba(198,157,85,.28) 8%,#b98b49 13%,#9d7651 20% 80%,#b98b49 87%,rgba(198,157,85,.26) 92%,transparent 95%) center/2.6px 100% no-repeat,
+    linear-gradient(90deg,transparent 0 18%,rgba(255,254,249,.98) 28% 72%,transparent 82%) center/100% .8px no-repeat,
+    linear-gradient(180deg,transparent 0 18%,rgba(255,254,249,.98) 28% 72%,transparent 82%) center/.8px 100% no-repeat !important;
+  filter:drop-shadow(0 0 2px rgba(255,255,255,.82)) drop-shadow(0 0 6px rgba(214,174,96,.30)) drop-shadow(0 1px 2px rgba(121,82,52,.15)) !important;
+}
+.page-home .slogan-cross-shape {
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,255,252,1) 0 9%,rgba(244,219,164,.70) 14%,transparent 30%),
+    linear-gradient(90deg,transparent 0 7%,#b98b49 16%,#9d7651 24% 76%,#b98b49 84%,transparent 93%) center/100% 2.15px no-repeat,
+    linear-gradient(180deg,transparent 0 7%,#b98b49 16%,#9d7651 24% 76%,#b98b49 84%,transparent 93%) center/2.15px 100% no-repeat,
+    linear-gradient(90deg,transparent 0 23%,rgba(255,254,249,.98) 32% 68%,transparent 77%) center/100% .7px no-repeat,
+    linear-gradient(180deg,transparent 0 23%,rgba(255,254,249,.98) 32% 68%,transparent 77%) center/.7px 100% no-repeat !important;
+  filter:drop-shadow(0 0 2px rgba(255,255,255,.80)) drop-shadow(0 0 5px rgba(214,174,96,.28)) !important;
+}
+.page-home .slogan-cross-star {
+  color:#d5ad62 !important;
+  font-size:15px !important;
+  text-shadow:0 0 4px rgba(255,255,255,.98),0 0 8px rgba(218,178,101,.52) !important;
+}
+.page-home.loader-complete .hero-name::before {
+  font-size:24px !important;
+  color:#c790a1 !important;
+  text-shadow:48px 20px 0 #d9b76e,102px -5px 0 #a58abb,0 0 11px rgba(239,205,221,.74),0 0 20px rgba(223,190,126,.46) !important;
+}
+@media(max-width:760px){
+  .page-home .slogan-cross-star { font-size:13px !important; }
+  .page-home.loader-complete .hero-name::before { font-size:18px !important; letter-spacing:.72em !important; }
+}
+
+
+/* =========================================================
+   REFINEMENT V43 — ONLY requested fixes
+   video reliability, quick-nav collision protection, image preview,
+   expandable cues, Home jewel treatment, and native bottom navigation.
+   ========================================================= */
+
+/* VIDEO — smooth hosted lightbox. file:// is handled by JS with a direct YouTube fallback. */
+.video-lightbox {
+  position:fixed !important; inset:0 !important; z-index:10050 !important;
+  display:grid !important; place-items:center !important;
+  padding:clamp(18px,4vw,52px) !important;
+  background:rgba(41,31,27,.58) !important;
+  backdrop-filter:blur(9px) saturate(.82) !important;
+  -webkit-backdrop-filter:blur(9px) saturate(.82) !important;
+  opacity:0 !important; visibility:hidden !important; pointer-events:none !important;
+  transition:opacity .28s ease,visibility .28s ease !important;
+}
+.video-lightbox.is-open { opacity:1 !important; visibility:visible !important; pointer-events:auto !important; }
+.video-lightbox-panel {
+  position:relative !important; width:min(980px,92vw) !important;
+  transform:translateY(14px) scale(.965) !important; opacity:.72 !important;
+  transition:transform .34s cubic-bezier(.22,.8,.22,1),opacity .28s ease !important;
+}
+.video-lightbox.is-open .video-lightbox-panel { transform:none !important; opacity:1 !important; }
+.video-lightbox-stage {
+  position:relative !important; width:100% !important; aspect-ratio:16/9 !important;
+  overflow:hidden !important; border-radius:20px !important;
+  background:#151314 !important; box-shadow:0 28px 80px rgba(42,29,24,.28) !important;
+}
+.video-lightbox-frame { width:100% !important; height:100% !important; border:0 !important; display:block !important; }
+.video-lightbox-close {
+  position:absolute !important; right:12px !important; top:12px !important; z-index:4 !important;
+  width:40px !important; height:40px !important; border-radius:50% !important;
+  border:1px solid rgba(255,255,255,.65) !important; background:rgba(89,61,44,.82) !important;
+  color:#fff !important; font-size:26px !important; line-height:1 !important; cursor:pointer !important;
+}
+.video-lightbox-youtube { display:block !important; margin:12px auto 0 !important; width:max-content !important; color:#fff !important; font-weight:600 !important; text-decoration:none !important; text-shadow:0 1px 10px rgba(0,0,0,.32) !important; }
+.video-lightbox-loading { position:absolute !important; inset:auto 0 14px !important; text-align:center !important; color:rgba(255,255,255,.74) !important; font-size:12px !important; pointer-events:none !important; }
+
+/* FOUNDATION QUICK NAV — visible only when there is real left-gutter room. */
+.page-foundation .foundation-quicknav { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+.page-foundation .foundation-quicknav.quicknav-space-ok.is-active,
+.page-foundation .foundation-quicknav.quicknav-space-ok {
+  opacity:1 !important; visibility:visible !important; pointer-events:auto !important;
+}
+@media (max-width:1179px) { .page-foundation .foundation-quicknav { display:none !important; } }
+
+/* FOUNDATION IMAGE PREVIEW — no download/navigation; hover/touch shows a larger image. */
+.page-foundation .image-open-link { cursor:zoom-in !important; }
+.foundation-image-popover {
+  position:fixed !important; inset:0 !important; z-index:10020 !important;
+  display:grid !important; place-items:center !important; padding:clamp(20px,5vw,70px) !important;
+  background:rgba(255,250,244,.54) !important; backdrop-filter:blur(7px) !important;
+  -webkit-backdrop-filter:blur(7px) !important;
+  opacity:0 !important; visibility:hidden !important; pointer-events:none !important;
+  transition:opacity .22s ease,visibility .22s ease !important;
+}
+.foundation-image-popover.is-visible { opacity:1 !important; visibility:visible !important; pointer-events:auto !important; }
+.foundation-image-popover-inner {
+  width:min(760px,82vw) !important; max-height:78vh !important; display:grid !important; place-items:center !important;
+  padding:14px !important; border-radius:20px !important;
+  background:linear-gradient(135deg,rgba(255,253,247,.96),rgba(252,239,239,.94),rgba(244,239,250,.94)) !important;
+  border:1px solid rgba(166,126,91,.2) !important; box-shadow:0 26px 70px rgba(70,50,37,.18) !important;
+  transform:scale(.94) translateY(8px) !important; transition:transform .25s cubic-bezier(.22,.8,.22,1) !important;
+}
+.foundation-image-popover.is-visible .foundation-image-popover-inner { transform:none !important; }
+.foundation-image-popover img { display:block !important; max-width:100% !important; max-height:calc(78vh - 28px) !important; object-fit:contain !important; border-radius:12px !important; }
+@media (max-width:700px) { .foundation-image-popover-inner { width:min(92vw,560px) !important; } }
+
+/* DESIGN EXPANDABLE QUESTIONS — make the interactive affordance unmistakable. */
+.page-design .folds details > summary {
+  position:relative !important; padding-right:56px !important; cursor:pointer !important;
+}
+.page-design .folds details > summary::after { content:none !important; }
+.page-design .fold-open-icon {
+  position:absolute !important; right:10px !important; top:50% !important; transform:translateY(-50%) !important;
+  width:31px !important; height:31px !important; display:grid !important; place-items:center !important;
+  border-radius:50% !important; border:1px solid rgba(153,112,72,.34) !important;
+  color:#927049 !important; background:linear-gradient(135deg,#fff9e9,#f8e8e9,#f0eafa) !important;
+  font:600 20px/1 Arial,sans-serif !important; box-shadow:0 4px 12px rgba(90,63,44,.07) !important;
+  transition:transform .22s ease,background .22s ease !important;
+}
+.page-design .folds details[open] .fold-open-icon { transform:translateY(-50%) rotate(45deg) !important; }
+.page-design .folds details > summary:hover .fold-open-icon,
+.page-design .folds details > summary:focus-visible .fold-open-icon { background:linear-gradient(135deg,#f7e8c5,#f3dfe5,#e8def2) !important; }
+
+/* HOME NAME — brighter, more pearl/champagne while preserving readability. */
+.page-home .hero-name span {
+  background:linear-gradient(100deg,
+    #7b5a36 0%, #9c7444 13%, #d6b27a 26%, #f2e4c7 39%,
+    #fffaf0 47%, #e8cba5 56%, #c89aaa 67%, #a989a9 76%,
+    #d5b077 88%, #84603a 100%) !important;
+  background-size:220% 100% !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  filter:drop-shadow(0 2px 0 rgba(107,73,44,.12)) drop-shadow(0 5px 10px rgba(185,145,92,.10)) !important;
+}
+/* Main name-side cross: vertical emphasis, jewelry-like proportions. */
+.page-home .hero-name::after {
+  width:78px !important; height:122px !important;
+  right:-72px !important; left:auto !important; top:50% !important; bottom:auto !important;
+  transform:translateY(-48%) !important;
+  background:
+    radial-gradient(circle at center,rgba(255,255,252,1) 0 6%,rgba(251,231,191,.7) 11%,transparent 28%),
+    linear-gradient(90deg,transparent 0 5%,rgba(164,124,86,.56) 8% 92%,transparent 95%) center/100% 2.6px no-repeat,
+    linear-gradient(180deg,transparent 0 2%,rgba(164,124,86,.62) 5% 96%,transparent 99%) center/2.6px 100% no-repeat,
+    linear-gradient(90deg,transparent 4%,rgba(255,255,255,.95) 24% 76%,transparent 96%) center/100% .9px no-repeat,
+    linear-gradient(180deg,transparent 3%,rgba(255,255,255,.98) 19% 90%,transparent 97%) center/.9px 100% no-repeat !important;
+  opacity:.96 !important;
+  filter:drop-shadow(0 0 7px rgba(255,247,220,.86)) drop-shadow(0 0 12px rgba(206,163,94,.22)) !important;
+}
+.page-home .hero-name span::before { font-size:17px !important; text-shadow:0 0 10px rgba(255,246,214,.95),0 0 16px rgba(219,175,103,.48) !important; }
+.page-home .hero-name span::after { font-size:12px !important; text-shadow:0 0 9px rgba(255,246,214,.92),0 0 14px rgba(212,160,188,.34) !important; }
+.page-home .slogan-cross-star { font-size:15px !important; }
+@media (max-width:760px) {
+  .page-home .hero-name::after { width:52px !important; height:82px !important; right:-42px !important; }
+  .page-home .hero-name span::before { font-size:14px !important; }
+  .page-home .hero-name span::after { font-size:10px !important; }
+}
+
+/* BOTTOM PAGE NAVIGATION — native links stay on top and fully clickable. */
+.next-page { position:relative !important; z-index:12 !important; }
+.next-page a {
+  position:relative !important; z-index:14 !important; pointer-events:auto !important;
+  display:inline-flex !important; align-items:center !important; gap:.28em !important;
+  padding:8px 2px !important;
+}
+.next-page::before,.next-page::after { pointer-events:none !important; }
+
+
+/* =========================================================
+   REFINEMENT V44 — only requested interaction fixes.
+   ========================================================= */
+
+/* First-visit audio gate appears only when the browser blocks audible autoplay. */
+.loader-sound-gate {
+  margin-top:18px; border:1px solid rgba(161,125,70,.26); border-radius:999px;
+  padding:10px 17px; display:inline-flex; align-items:center; gap:8px;
+  background:linear-gradient(135deg,rgba(255,251,241,.90),rgba(249,232,234,.82),rgba(239,233,248,.82));
+  color:#765a3d; font:600 11px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase;
+  box-shadow:0 8px 24px rgba(120,84,50,.08), inset 0 0 0 1px rgba(255,255,255,.55);
+  cursor:pointer; opacity:0; transform:translateY(6px); animation:loaderSoundGateIn .45s ease .08s forwards;
+}
+.loader-sound-gate-star { color:#b28a4c; font-size:13px; text-shadow:0 0 8px rgba(255,245,204,.9); }
+.loader-sound-gate:hover,.loader-sound-gate:focus-visible { transform:translateY(-1px); box-shadow:0 10px 28px rgba(120,84,50,.13),0 0 22px rgba(232,202,151,.16); }
+@keyframes loaderSoundGateIn { to { opacity:1; transform:none; } }
+
+/* Home name: Sabrina and Lin enter separately, join, then sparkle. */
+.page-home .hero-name .hero-name-wrap {
+  position:relative !important; display:inline-flex !important; align-items:baseline !important; gap:.18em !important;
+  background:none !important; -webkit-text-fill-color:initial !important; filter:none !important;
+  overflow:visible !important;
+}
+.page-home .hero-name .hero-name-part {
+  display:inline-block !important;
+  background:linear-gradient(100deg,#7b5a36 0%,#9c7444 13%,#d6b27a 26%,#f5ead6 40%,#fffdf7 48%,#e8cba5 57%,#c89aaa 68%,#a989a9 77%,#d5b077 89%,#84603a 100%) !important;
+  background-size:220% 100% !important; -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  filter:drop-shadow(0 2px 0 rgba(107,73,44,.12)) drop-shadow(0 5px 10px rgba(185,145,92,.10)) !important;
+  opacity:1;
+}
+.page-home .hero-name .hero-name-part::before,.page-home .hero-name .hero-name-part::after { content:none !important; }
+.page-home:not(.loader-complete) .hero-name .hero-name-part { opacity:0 !important; }
+.page-home.loader-complete .hero-name-sabrina { animation:heroFirstJoinV44 1.18s .12s cubic-bezier(.18,.78,.2,1) both !important; }
+.page-home.loader-complete .hero-name-lin { animation:heroLastJoinV44 1.18s .12s cubic-bezier(.18,.78,.2,1) both !important; }
+.page-home.loader-complete .hero-name-wrap::before,
+.page-home.loader-complete .hero-name-wrap::after {
+  content:'✦' !important; position:absolute; pointer-events:none; color:#f2dcae;
+  text-shadow:0 0 8px rgba(255,252,232,.98),0 0 18px rgba(213,167,92,.42),0 0 24px rgba(204,151,184,.20);
+  opacity:0; animation:heroJoinSparkleV44 2.15s 1.02s ease-out both !important;
+}
+.page-home.loader-complete .hero-name-wrap::before { left:8%; top:-16px; font-size:19px; }
+.page-home.loader-complete .hero-name-wrap::after { right:5%; bottom:-8px; font-size:14px; animation-delay:1.18s !important; }
+.page-home .hero-name:hover .hero-name-part { animation:heroNameV12Shimmer 3.3s linear infinite !important; }
+@keyframes heroFirstJoinV44 { 0%{opacity:0;transform:translateX(-42px) scale(.96);filter:blur(5px)} 68%{opacity:1;transform:translateX(4px) scale(1.015);filter:blur(0)} 100%{opacity:1;transform:none;filter:blur(0)} }
+@keyframes heroLastJoinV44 { 0%{opacity:0;transform:translateX(42px) scale(.96);filter:blur(5px)} 68%{opacity:1;transform:translateX(-4px) scale(1.015);filter:blur(0)} 100%{opacity:1;transform:none;filter:blur(0)} }
+@keyframes heroJoinSparkleV44 { 0%{opacity:0;transform:scale(.25) rotate(-20deg)} 30%{opacity:1;transform:scale(1.45) rotate(8deg)} 62%{opacity:.75;transform:scale(.92)} 100%{opacity:.30;transform:scale(.72)} }
+
+/* Video stays inside the portfolio. */
+.video-local-note {
+  position:absolute; inset:0; z-index:3; display:grid; place-content:center; gap:10px; text-align:center;
+  padding:30px; color:#fffaf3; background:radial-gradient(circle at 50% 42%,rgba(186,131,178,.22),transparent 34%),#161315;
+}
+.video-local-note strong { font:600 clamp(20px,3vw,34px)/1.1 var(--serif); }
+.video-local-note span { max-width:560px; color:rgba(255,250,243,.78); font:500 13px/1.55 var(--sans); }
+.video-local-note[hidden] { display:none !important; }
+.video-lightbox-panel { transition:transform .38s cubic-bezier(.16,.82,.18,1),opacity .3s ease !important; }
+
+/* Foundation artifacts: all four buttons align; paper rises into a non-clicking preview on hover/touch. */
+.page-foundation .artifact-showcase-body { display:flex !important; flex-direction:column !important; }
+.page-foundation .artifact-work-button {
+  margin-top:auto !important; width:184px !important; min-height:50px !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  padding:11px 16px !important; box-sizing:border-box !important;
+}
+.artifact-paper-popover {
+  position:fixed; inset:0; z-index:9400; display:grid; place-items:center; padding:50px;
+  pointer-events:none; opacity:0; visibility:hidden; transition:opacity .18s ease,visibility .18s ease;
+  background:rgba(255,250,244,.10); backdrop-filter:blur(1px); -webkit-backdrop-filter:blur(1px);
+}
+.artifact-paper-popover.is-visible { opacity:1; visibility:visible; }
+.artifact-paper-popover-inner { transform:translateY(10px) scale(.92); transition:transform .28s cubic-bezier(.18,.8,.2,1); }
+.artifact-paper-popover.is-visible .artifact-paper-popover-inner { transform:none; }
+.page-foundation .artifact-paper-popover .artifact-paper {
+  width:min(430px,76vw) !important; height:auto !important; min-height:300px !important;
+  padding:42px 34px !important; border-radius:14px !important; background:#fffefb !important;
+  box-shadow:0 26px 80px rgba(77,53,38,.22),0 0 0 1px rgba(151,113,78,.08) !important;
+}
+.page-foundation .artifact-paper-popover .artifact-paper strong { font-size:26px !important; line-height:1.22 !important; }
+.page-foundation .artifact-paper-popover .artifact-paper-kicker,.page-foundation .artifact-paper-popover .artifact-paper-course { font-size:12px !important; }
+
+/* Design + Research: same automatic reveal behavior and the same jewelry-like + cue. */
+.page-design .folds details,.page-research .folds details { transition:background .24s ease,border-color .24s ease,box-shadow .24s ease,transform .24s ease !important; }
+.page-design .folds details[open],.page-research .folds details[open] {
+  background:linear-gradient(105deg,rgba(251,240,207,.76),rgba(249,230,236,.66),rgba(239,232,249,.68)) !important;
+  border-color:rgba(153,112,72,.28) !important; box-shadow:0 12px 30px rgba(93,65,46,.07) !important;
+}
+.page-design .folds details > p,.page-research .folds details > p { animation:foldTextInV44 .24s ease both; }
+@keyframes foldTextInV44 { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:none} }
+.page-research .folds details > summary,.page-design .folds details > summary { position:relative !important; padding-right:56px !important; cursor:pointer !important; }
+.page-research .fold-open-icon,.page-design .fold-open-icon {
+  position:absolute !important; right:10px !important; top:50% !important; transform:translateY(-50%) !important;
+  width:31px !important; height:31px !important; display:grid !important; place-items:center !important;
+  border-radius:50% !important; border:1px solid rgba(153,112,72,.34) !important;
+  color:#927049 !important; background:linear-gradient(135deg,#fff9e9,#f8e8e9,#f0eafa) !important;
+  font:600 20px/1 Arial,sans-serif !important; box-shadow:0 4px 12px rgba(90,63,44,.07) !important;
+  transition:transform .22s ease,background .22s ease !important;
+}
+.page-research .folds details[open] .fold-open-icon,.page-design .folds details[open] .fold-open-icon { transform:translateY(-50%) rotate(45deg) !important; }
+
+/* Page-to-page rows are fully clickable, not only the large page name. */
+.next-page.next-page-clickable { cursor:pointer !important; }
+.next-page.next-page-clickable:hover { background:linear-gradient(90deg,transparent,rgba(248,233,222,.28),rgba(238,229,247,.22),transparent); }
+
+@media (max-width:760px) {
+  .loader-sound-gate { font-size:10px; padding:9px 14px; }
+  .page-home .hero-name .hero-name-wrap { gap:.14em !important; }
+  .page-home.loader-complete .hero-name-wrap::before { font-size:15px; top:-12px; }
+  .page-home.loader-complete .hero-name-wrap::after { font-size:11px; bottom:-7px; }
+  .artifact-paper-popover { padding:18px; }
+  .page-foundation .artifact-paper-popover .artifact-paper { width:min(88vw,390px) !important; min-height:270px !important; padding:34px 26px !important; }
+  .page-foundation .artifact-paper-popover .artifact-paper strong { font-size:22px !important; }
+}
+
+/* =========================================================
+   REFINEMENT V45 — ONLY requested interaction improvements.
+   1) Stronger Home name entrance.
+   2) Foundation artifact paper preview stays elegant and inside its card.
+   3) Native bottom links are unmistakably clickable.
+   4) One-click in-site video lightbox.
+   5) Design/Research hover reveals feel smoother and consistent.
+   ========================================================= */
+
+/* HOME NAME — make the name itself the hero, with sparkles as a finishing accent. */
+.page-home .hero-name .hero-name-wrap {
+  perspective:900px !important;
+  transform-style:preserve-3d !important;
+}
+.page-home:not(.loader-complete) .hero-name-sabrina,
+.page-home:not(.loader-complete) .hero-name-lin {
+  opacity:0 !important;
+  transform:scale(1.16) !important;
+}
+.page-home.loader-complete .hero-name-sabrina {
+  animation:heroSabrinaV45 1.42s .10s cubic-bezier(.16,.84,.18,1) both !important;
+}
+.page-home.loader-complete .hero-name-lin {
+  animation:heroLinV45 1.42s .18s cubic-bezier(.16,.84,.18,1) both !important;
+}
+.page-home.loader-complete .hero-name-wrap::before {
+  animation:heroNameSparkV45 1.8s 1.02s ease-out both !important;
+}
+.page-home.loader-complete .hero-name-wrap::after {
+  animation:heroNameSparkV45 1.8s 1.18s ease-out both !important;
+}
+@keyframes heroSabrinaV45 {
+  0% { opacity:0; transform:translateX(-70px) translateY(5px) scale(1.18) rotateY(-8deg); filter:blur(7px) brightness(1.18); }
+  48% { opacity:1; transform:translateX(-8px) translateY(-2px) scale(1.08) rotateY(0); filter:blur(0) brightness(1.10); }
+  76% { transform:translateX(3px) scale(.985); filter:drop-shadow(0 0 15px rgba(241,211,158,.44)); }
+  100% { opacity:1; transform:none; filter:drop-shadow(0 6px 12px rgba(92,61,38,.10)); }
+}
+@keyframes heroLinV45 {
+  0% { opacity:0; transform:translateX(70px) translateY(5px) scale(1.18) rotateY(8deg); filter:blur(7px) brightness(1.18); }
+  48% { opacity:1; transform:translateX(8px) translateY(-2px) scale(1.08) rotateY(0); filter:blur(0) brightness(1.10); }
+  76% { transform:translateX(-3px) scale(.985); filter:drop-shadow(0 0 15px rgba(223,169,199,.38)); }
+  100% { opacity:1; transform:none; filter:drop-shadow(0 6px 12px rgba(92,61,38,.10)); }
+}
+@keyframes heroNameSparkV45 {
+  0% { opacity:0; transform:translateY(5px) scale(.25) rotate(-12deg); }
+  38% { opacity:1; transform:translateY(-3px) scale(1.48) rotate(8deg); }
+  66% { opacity:.72; transform:scale(.92); }
+  100% { opacity:.34; transform:none; }
+}
+
+/* FOUNDATION ARTIFACTS — no full-screen paper popup. The paper rises elegantly within its folder. */
+.artifact-paper-popover { display:none !important; }
+.page-foundation .artifact-showcase-card {
+  overflow:visible !important;
+  isolation:isolate !important;
+}
+.page-foundation .artifact-paper-stage {
+  overflow:visible !important;
+  position:relative !important;
+  z-index:1 !important;
+  transition:transform .36s cubic-bezier(.18,.82,.2,1), filter .36s ease !important;
+}
+.page-foundation .artifact-paper {
+  transform-origin:50% 88% !important;
+  transition:transform .42s cubic-bezier(.16,.82,.2,1),box-shadow .34s ease,filter .34s ease !important;
+  will-change:transform !important;
+}
+.page-foundation .artifact-showcase-card:hover .artifact-paper,
+.page-foundation .artifact-showcase-card.is-paper-preview .artifact-paper {
+  transform:translateY(-18px) scale(1.075) !important;
+  box-shadow:0 24px 48px rgba(90,62,43,.16),0 0 0 1px rgba(177,140,92,.10) !important;
+  filter:brightness(1.015) !important;
+}
+.page-foundation .artifact-showcase-card:hover .artifact-paper-stage,
+.page-foundation .artifact-showcase-card.is-paper-preview .artifact-paper-stage {
+  transform:translateY(-2px) !important;
+  z-index:7 !important;
+}
+.page-foundation .artifact-showcase-track { align-items:stretch !important; }
+.page-foundation .artifact-showcase-card { height:100% !important; }
+.page-foundation .artifact-showcase-body { min-height:330px !important; }
+.page-foundation .artifact-work-button {
+  margin-top:auto !important;
+  width:184px !important;
+  min-height:50px !important;
+  align-self:flex-start !important;
+}
+
+/* PAGE-TO-PAGE NAV — only the real page-name link navigates; no JS interception. */
+.next-page { pointer-events:auto !important; }
+.next-page .next-page-native-link,
+.next-page a[href$=".html"] {
+  pointer-events:auto !important;
+  cursor:pointer !important;
+  min-width:130px !important;
+  justify-content:flex-end !important;
+  padding:12px 4px !important;
+  text-decoration:none !important;
+  transition:color .2s ease,transform .2s ease,text-shadow .2s ease !important;
+}
+.next-page .next-page-native-link:hover,
+.next-page a[href$=".html"]:hover {
+  color:#9b7344 !important;
+  transform:translateX(4px) !important;
+  text-shadow:0 0 12px rgba(220,183,126,.22) !important;
+}
+
+/* VIDEO — make the first click visibly responsive and keep the player inside the portfolio. */
+.video-poster[data-youtube-id] { cursor:pointer !important; }
+.video-poster[data-youtube-id]:active { transform:scale(.985) !important; }
+.video-lightbox { transition:opacity .22s ease,visibility .22s ease !important; }
+.video-lightbox-panel { transition:transform .30s cubic-bezier(.16,.84,.18,1),opacity .24s ease !important; }
+.video-lightbox.is-open .video-lightbox-panel { transform:scale(1) translateY(0) !important; opacity:1 !important; }
+
+/* DESIGN + RESEARCH — smooth automatic content reveal, same visual language on both pages. */
+.page-design .folds details,
+.page-research .folds details {
+  overflow:hidden !important;
+}
+.page-design .folds details > p,
+.page-research .folds details > p {
+  margin-top:0 !important;
+  padding-top:10px !important;
+  transform-origin:top !important;
+  animation:foldTextV45 .32s cubic-bezier(.18,.8,.2,1) both !important;
+}
+@keyframes foldTextV45 {
+  from { opacity:0; transform:translateY(-7px) scaleY(.96); }
+  to { opacity:1; transform:none; }
+}
+.page-design .folds details:hover .fold-open-icon,
+.page-research .folds details:hover .fold-open-icon {
+  box-shadow:0 6px 16px rgba(105,75,48,.11),0 0 13px rgba(227,190,127,.18) !important;
+}
+
+@media(max-width:760px) {
+  .page-home.loader-complete .hero-name-sabrina { animation-duration:1.25s !important; }
+  .page-home.loader-complete .hero-name-lin { animation-duration:1.25s !important; }
+  .page-foundation .artifact-showcase-card.is-paper-preview .artifact-paper { transform:translateY(-12px) scale(1.045) !important; }
+  .page-foundation .artifact-showcase-card:hover .artifact-paper { transform:none !important; }
+  .page-foundation .artifact-showcase-body { min-height:0 !important; }
+  .next-page a[href$=".html"] { min-width:0 !important; justify-content:flex-start !important; }
+}
+
+/* Keep the wrapper itself stable so only Sabrina and Lin perform the entrance. */
+.page-home .hero-name .hero-name-wrap { opacity:1 !important; transform:none !important; animation:none !important; }
+
+
+/* =========================================================
+   REFINEMENT V46 — ONLY requested fixes
+   - Strong, independent Sabrina / Lin entrance with attached sparkles.
+   - Foundation artifact 04 preview matches 01–03 exactly.
+   - Bottom next-page links are guaranteed above decorative layers.
+   - Foundation video uses the same play treatment as Home.
+   ========================================================= */
+
+/* HOME NAME — two independent, readable signature animations. */
+.page-home .hero-name .hero-name-wrap {
+  display:inline-flex !important;
+  align-items:baseline !important;
+  gap:.10em !important;
+  overflow:visible !important;
+  background:none !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  color:inherit !important;
+  -webkit-text-fill-color:initial !important;
+  filter:none !important;
+}
+.page-home .hero-name .hero-name-wrap::before,
+.page-home .hero-name .hero-name-wrap::after { content:none !important; display:none !important; }
+.page-home .hero-name .hero-name-part {
+  position:relative !important;
+  display:inline-block !important;
+  opacity:1;
+  padding:.04em .08em .08em .03em !important;
+  background:linear-gradient(100deg,#634225 0%,#7d572f 25%,#bd8f55 47%,#b06f87 66%,#81688e 82%,#694727 100%) !important;
+  background-size:220% 100% !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  -webkit-text-stroke:.52px rgba(76,48,29,.34) !important;
+  text-shadow:0 1px 0 rgba(255,248,231,.42),0 5px 11px rgba(75,49,31,.12) !important;
+  will-change:transform,opacity,filter !important;
+}
+.page-home .hero-name .hero-name-part::before,
+.page-home .hero-name .hero-name-part::after {
+  content:"✦" !important;
+  display:block !important;
+  position:absolute !important;
+  z-index:3 !important;
+  pointer-events:none !important;
+  font-family:Georgia,'Times New Roman',serif !important;
+  color:#c99f62 !important;
+  -webkit-text-fill-color:#c99f62 !important;
+  text-shadow:0 0 5px rgba(255,248,226,.98),0 0 12px rgba(231,191,132,.62),0 0 17px rgba(210,151,185,.32) !important;
+  opacity:0;
+}
+.page-home .hero-name .hero-name-sabrina::before { left:4%; top:-10px; font-size:14px !important; }
+.page-home .hero-name .hero-name-sabrina::after { right:8%; bottom:-4px; font-size:9px !important; }
+.page-home .hero-name .hero-name-lin::before { right:-5px; top:2px; font-size:13px !important; }
+.page-home .hero-name .hero-name-lin::after { left:7%; bottom:-8px; font-size:10px !important; }
+.page-home:not(.loader-complete) .hero-name-sabrina,
+.page-home:not(.loader-complete) .hero-name-lin { opacity:0 !important; }
+.page-home.loader-complete .hero-name-sabrina {
+  animation:heroSabrinaV46 1.58s .08s cubic-bezier(.16,.84,.18,1) both !important;
+}
+.page-home.loader-complete .hero-name-lin {
+  animation:heroLinV46 1.58s .18s cubic-bezier(.16,.84,.18,1) both !important;
+}
+.page-home.loader-complete .hero-name-sabrina::before,
+.page-home.loader-complete .hero-name-sabrina::after {
+  animation:heroPartSparkV46 1.55s .70s ease-out both !important;
+}
+.page-home.loader-complete .hero-name-lin::before,
+.page-home.loader-complete .hero-name-lin::after {
+  animation:heroPartSparkV46 1.55s .86s ease-out both !important;
+}
+@keyframes heroSabrinaV46 {
+  0% { opacity:0; transform:translateX(-92px) translateY(7px) scale(1.22); filter:blur(6px) brightness(.92); background-position:0% 50%; }
+  42% { opacity:1; transform:translateX(-13px) translateY(-3px) scale(1.10); filter:blur(0) brightness(1.04); }
+  72% { transform:translateX(3px) scale(.985); filter:drop-shadow(0 0 10px rgba(228,189,128,.38)); background-position:100% 50%; }
+  100% { opacity:1; transform:none; filter:drop-shadow(0 5px 9px rgba(76,49,30,.12)); background-position:45% 50%; }
+}
+@keyframes heroLinV46 {
+  0% { opacity:0; transform:translateX(92px) translateY(7px) scale(1.22); filter:blur(6px) brightness(.92); background-position:100% 50%; }
+  42% { opacity:1; transform:translateX(13px) translateY(-3px) scale(1.10); filter:blur(0) brightness(1.04); }
+  72% { transform:translateX(-3px) scale(.985); filter:drop-shadow(0 0 10px rgba(201,137,172,.32)); background-position:0% 50%; }
+  100% { opacity:1; transform:none; filter:drop-shadow(0 5px 9px rgba(76,49,30,.12)); background-position:58% 50%; }
+}
+@keyframes heroPartSparkV46 {
+  0% { opacity:0; transform:scale(.28) rotate(-12deg); }
+  40% { opacity:1; transform:scale(1.36) rotate(8deg); }
+  72% { opacity:.78; transform:scale(.92); }
+  100% { opacity:.46; transform:scale(.76); }
+}
+
+/* FOUNDATION ARTIFACTS — explicit shared preview motion for all four, including 04. */
+.page-foundation .artifact-showcase-card.artifact-preview-unified:hover .artifact-paper,
+.page-foundation .artifact-showcase-card.artifact-preview-unified.is-paper-preview .artifact-paper {
+  transform:translateY(-18px) scale(1.075) !important;
+  box-shadow:0 24px 48px rgba(90,62,43,.16),0 0 0 1px rgba(177,140,92,.10) !important;
+  filter:brightness(1.015) !important;
+}
+.page-foundation .artifact-showcase-card.artifact-preview-unified:hover .artifact-paper-stage,
+.page-foundation .artifact-showcase-card.artifact-preview-unified.is-paper-preview .artifact-paper-stage {
+  transform:translateY(-2px) !important;
+  z-index:7 !important;
+}
+.page-foundation .artifact-showcase-card:nth-child(4) .artifact-work-button {
+  width:184px !important;
+  min-height:50px !important;
+  margin-top:auto !important;
+}
+
+/* BOTTOM NAV — put the actual page-name button above every decorative/fixed layer. */
+.next-page {
+  position:relative !important;
+  z-index:10070 !important;
+  isolation:isolate !important;
+  pointer-events:auto !important;
+}
+.next-page .next-page-force-link,
+.next-page a[href] {
+  position:relative !important;
+  z-index:10071 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:.25em !important;
+  pointer-events:auto !important;
+  touch-action:manipulation !important;
+  -webkit-tap-highlight-color:rgba(170,128,74,.10) !important;
+}
+
+/* FOUNDATION VIDEO — same visible Play treatment as Home while preserving its size. */
+.page-foundation .philosophy-video-right-v18 .video-poster-overlay {
+  position:absolute !important;
+  inset:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:4px !important;
+  background:linear-gradient(to top,rgba(45,32,26,.24),rgba(45,32,26,0) 58%) !important;
+  color:#fff !important;
+  font-size:9px !important;
+  letter-spacing:.12em !important;
+  text-transform:uppercase !important;
+  pointer-events:none !important;
+}
+.page-foundation .philosophy-video-right-v18 .play-mark {
+  display:grid !important;
+  place-items:center !important;
+  width:30px !important;
+  height:30px !important;
+  border-radius:50% !important;
+  background:rgba(255,250,241,.86) !important;
+  color:#72563a !important;
+  font-size:11px !important;
+  box-shadow:0 4px 15px rgba(61,43,31,.16),0 0 15px rgba(237,201,222,.25) !important;
+  backdrop-filter:blur(8px) !important;
+}
+
+@media(max-width:760px) {
+  .page-home .hero-name .hero-name-wrap { gap:.06em !important; }
+  .page-home .hero-name .hero-name-sabrina::before { top:-7px; font-size:12px !important; }
+  .page-home .hero-name .hero-name-lin::before { right:-2px; font-size:11px !important; }
+  .page-foundation .artifact-showcase-card.artifact-preview-unified.is-paper-preview .artifact-paper { transform:translateY(-12px) scale(1.045) !important; }
+  .page-foundation .artifact-showcase-card.artifact-preview-unified:hover .artifact-paper { transform:none !important; }
+}
+
+
+/* =========================================================
+   REFINEMENT V47 — ONLY requested fixes
+   1) Home Sabrina/Lin animate independently from deep to light; larger sparkles stay around the name.
+   2) Foundation video uses the same one-click hit treatment as Home.
+   3) Bottom destination labels are native absolute links (HTML), no JS interception.
+   ========================================================= */
+
+/* HOME NAME — independent movement; deep at arrival, lighter champagne/blush at rest. */
+.page-home .hero-name .hero-name-wrap {
+  position:relative !important;
+  display:inline-flex !important;
+  align-items:baseline !important;
+  gap:.08em !important;
+  overflow:visible !important;
+}
+.page-home .hero-name .hero-name-part {
+  position:relative !important;
+  display:inline-block !important;
+  background:linear-gradient(100deg,#714b2b 0%,#8e6339 24%,#d2aa70 47%,#efd7b5 62%,#d49bab 77%,#a88dad 88%,#8a6137 100%) !important;
+  background-size:220% 100% !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  -webkit-text-stroke:.44px rgba(84,55,34,.24) !important;
+  text-shadow:0 1px 0 rgba(255,250,238,.44),0 5px 12px rgba(78,51,32,.09) !important;
+}
+.page-home:not(.loader-complete) .hero-name-sabrina,
+.page-home:not(.loader-complete) .hero-name-lin { opacity:0 !important; }
+.page-home.loader-complete .hero-name-sabrina {
+  animation:heroSabrinaV47 1.58s .08s cubic-bezier(.16,.84,.18,1) both !important;
+}
+.page-home.loader-complete .hero-name-lin {
+  animation:heroLinV47 1.58s .18s cubic-bezier(.16,.84,.18,1) both !important;
+}
+@keyframes heroSabrinaV47 {
+  0%   { opacity:0; transform:translateX(-82px) scale(1.16); filter:blur(5px) brightness(.78) saturate(.95); background-position:0% 50%; }
+  42%  { opacity:1; transform:translateX(-10px) scale(1.075); filter:blur(0) brightness(.90); background-position:12% 50%; }
+  72%  { transform:translateX(3px) scale(.99); filter:brightness(1.08) drop-shadow(0 0 11px rgba(237,207,157,.34)); background-position:72% 50%; }
+  100% { opacity:1; transform:none; filter:brightness(1.12) drop-shadow(0 5px 9px rgba(77,51,32,.09)); background-position:58% 50%; }
+}
+@keyframes heroLinV47 {
+  0%   { opacity:0; transform:translateX(82px) scale(1.16); filter:blur(5px) brightness(.78) saturate(.95); background-position:100% 50%; }
+  42%  { opacity:1; transform:translateX(10px) scale(1.075); filter:blur(0) brightness(.90); background-position:88% 50%; }
+  72%  { transform:translateX(-3px) scale(.99); filter:brightness(1.08) drop-shadow(0 0 11px rgba(222,169,198,.30)); background-position:32% 50%; }
+  100% { opacity:1; transform:none; filter:brightness(1.12) drop-shadow(0 5px 9px rgba(77,51,32,.09)); background-position:48% 50%; }
+}
+
+/* Stationary sparkles: larger/brighter and anchored around the final name, not travelling with the letters. */
+.page-home .hero-name .hero-name-part::before,
+.page-home .hero-name .hero-name-part::after { content:none !important; display:none !important; }
+.page-home .hero-name .hero-name-wrap::before,
+.page-home .hero-name .hero-name-wrap::after {
+  content:'✦' !important;
+  display:block !important;
+  position:absolute !important;
+  z-index:4 !important;
+  pointer-events:none !important;
+  color:#e5bd78 !important;
+  -webkit-text-fill-color:#e5bd78 !important;
+  text-shadow:0 0 7px rgba(255,252,232,.98),0 0 16px rgba(230,188,115,.70),0 0 24px rgba(215,159,190,.38) !important;
+  opacity:0;
+}
+.page-home .hero-name .hero-name-wrap::before { left:8%; top:-18px; font-size:21px !important; }
+.page-home .hero-name .hero-name-wrap::after  { right:4%; bottom:-10px; font-size:17px !important; }
+.page-home.loader-complete .hero-name .hero-name-wrap::before { animation:heroFixedSparkV47 1.85s .82s ease-out both !important; }
+.page-home.loader-complete .hero-name .hero-name-wrap::after  { animation:heroFixedSparkV47 1.85s 1.02s ease-out both !important; }
+@keyframes heroFixedSparkV47 {
+  0% { opacity:0; transform:scale(.25); filter:brightness(.9); }
+  42% { opacity:1; transform:scale(1.42); filter:brightness(1.35); }
+  70% { opacity:.88; transform:scale(.95); filter:brightness(1.15); }
+  100% { opacity:.64; transform:scale(.82); filter:brightness(1.05); }
+}
+
+/* FOUNDATION VIDEO — guarantee the whole preview is a single, unobstructed click target. */
+.page-foundation #foundation-philosophy-video {
+  position:relative !important;
+  z-index:120 !important;
+  pointer-events:auto !important;
+  cursor:pointer !important;
+  touch-action:manipulation !important;
+  isolation:isolate !important;
+}
+.page-foundation #foundation-philosophy-video img,
+.page-foundation #foundation-philosophy-video .video-poster-overlay,
+.page-foundation #foundation-philosophy-video .play-mark {
+  pointer-events:none !important;
+}
+.page-foundation #foundation-philosophy-video:focus-visible {
+  outline:2px solid rgba(171,126,76,.56) !important;
+  outline-offset:3px !important;
+}
+
+/* Bottom page labels: keep the actual absolute anchor above all decorations. */
+.next-page > a[href^="https://sabrina047.github.io/sabrina-eportfolio/"] {
+  position:relative !important;
+  z-index:12000 !important;
+  pointer-events:auto !important;
+  cursor:pointer !important;
+  touch-action:manipulation !important;
+}
+
+@media(max-width:760px) {
+  .page-home .hero-name .hero-name-wrap::before { left:7%; top:-12px; font-size:16px !important; }
+  .page-home .hero-name .hero-name-wrap::after { right:3%; bottom:-7px; font-size:13px !important; }
+  .page-home.loader-complete .hero-name-sabrina,
+  .page-home.loader-complete .hero-name-lin { animation-duration:1.34s !important; }
+}
+\n\n/* =========================================================\n   REFINEMENT V49 — based strictly on V47; ONLY requested fixes\n   1) Perspective figure never enlarges.\n   2) Home name sparkles stay fixed in place.\n   3) Two Home cross ornaments share a compact starburst language.\n   4) Returning visitors may click anywhere to skip Loading.\n   5) Bottom destination labels are large, direct navigation targets.\n   ========================================================= */\n\n/* Foundation: My developing perspective is a static illustration only. */\n.page-foundation .perspective-figure,\n.page-foundation .perspective-figure img {\n  cursor:default !important;\n  transform:none !important;\n}\n.page-foundation .perspective-figure img:hover,\n.page-foundation .perspective-figure img:focus {\n  transform:none !important;\n  filter:none !important;\n}\n\n/* Home: keep the two decorative stars anchored; they only twinkle in brightness. */\n.page-home .hero-name .hero-name-wrap::before,\n.page-home .hero-name .hero-name-wrap::after {\n  transform:none !important;\n}\n.page-home.loader-complete .hero-name .hero-name-wrap::before {\n  animation:heroStationarySparkV49 2.15s .82s ease-in-out both !important;\n}\n.page-home.loader-complete .hero-name .hero-name-wrap::after {\n  animation:heroStationarySparkV49 2.15s 1.02s ease-in-out both !important;\n}\n@keyframes heroStationarySparkV49 {\n  0%   { opacity:0; filter:brightness(.92) drop-shadow(0 0 2px rgba(255,248,226,.35)); }\n  45%  { opacity:1; filter:brightness(1.38) drop-shadow(0 0 8px rgba(255,248,226,.92)) drop-shadow(0 0 12px rgba(219,174,101,.45)); }\n  100% { opacity:.72; filter:brightness(1.08) drop-shadow(0 0 5px rgba(255,248,226,.70)); }\n}\n\n/* Home: both ornaments use the same neutral jewel-starburst design. */\n.page-home .hero-name::after,\n.page-home .slogan-cross-shape {\n  background:\n    radial-gradient(circle at center,rgba(255,255,252,1) 0 8%,rgba(248,225,181,.78) 13%,transparent 31%),\n    linear-gradient(90deg,transparent 0 8%,rgba(178,137,88,.16) 14%,#b58b57 25%,rgba(255,254,248,.98) 45% 55%,#b58b57 75%,rgba(178,137,88,.16) 86%,transparent 92%) center/100% 2px no-repeat,\n    linear-gradient(180deg,transparent 0 8%,rgba(178,137,88,.16) 14%,#b58b57 25%,rgba(255,254,248,.98) 45% 55%,#b58b57 75%,rgba(178,137,88,.16) 86%,transparent 92%) center/2px 100% no-repeat,\n    linear-gradient(45deg,transparent 0 38%,rgba(233,204,156,.34) 46%,rgba(255,255,252,.82) 49% 51%,rgba(233,204,156,.34) 54%,transparent 62%) center/64% 64% no-repeat,\n    linear-gradient(-45deg,transparent 0 38%,rgba(233,204,156,.28) 46%,rgba(255,255,252,.75) 49% 51%,rgba(233,204,156,.28) 54%,transparent 62%) center/64% 64% no-repeat !important;\n  filter:drop-shadow(0 0 4px rgba(255,252,237,.88)) drop-shadow(0 0 8px rgba(203,159,91,.24)) !important;\n}\n.page-home .hero-name::after {\n  width:52px !important;\n  height:52px !important;\n  right:-46px !important;\n  top:50% !important;\n  transform:translateY(-50%) !important;\n  opacity:.94 !important;\n  border-radius:50% !important;\n}\n.page-home .slogan-cross-emblem {\n  width:30px !important;\n  height:30px !important;\n  top:-31px !important;\n}\n.page-home .slogan-cross-shape {\n  inset:0 !important;\n  animation:starburstTwinkleV49 2.7s ease-in-out infinite !important;\n  border-radius:50% !important;\n}\n.page-home .slogan-cross-star {\n  font-size:9px !important;\n  bottom:-2px !important;\n  color:#b58b57 !important;\n  animation:starburstTwinkleV49 2.7s ease-in-out infinite !important;\n}\n@keyframes starburstTwinkleV49 {\n  0%,100% { opacity:.72; filter:brightness(1); }\n  50% { opacity:1; filter:brightness(1.35) drop-shadow(0 0 6px rgba(255,247,221,.82)); }\n}\n\n/* Bottom navigation: the visible destination is the actual, generous link target. */\n.next-page {\n  isolation:isolate !important;\n}\n.next-page .next-page-direct-link {\n  position:relative !important;\n  z-index:2147483000 !important;\n  display:flex !important;\n  align-items:center !important;\n  justify-content:flex-end !important;\n  align-self:stretch !important;\n  min-width:min(48vw,520px) !important;\n  min-height:96px !important;\n  padding:20px 8px 20px 40px !important;\n  pointer-events:auto !important;\n  cursor:pointer !important;\n  touch-action:manipulation !important;\n}\n.next-page .next-page-direct-link:hover,\n.next-page .next-page-direct-link:focus-visible {\n  color:var(--gold) !important;\n  text-decoration:none !important;\n}\n@media(max-width:760px) {\n  .page-home .hero-name::after { width:38px !important; height:38px !important; right:-32px !important; }\n  .page-home .slogan-cross-emblem { width:24px !important; height:24px !important; top:-25px !important; }\n  .next-page .next-page-direct-link {\n    width:100% !important;\n    min-width:0 !important;\n    min-height:68px !important;\n    justify-content:flex-start !important;\n    padding:12px 0 !important;\n  }\n}\n
+
+/* =========================================================
+   REFINEMENT V50 — based strictly on V49; ONLY requested fixes
+   1) Move both name sparkles to the Sabrina side and keep them anchored.
+   2) Unify the two Home ornaments as compact jewel starbursts; reduce the large one.
+   3) Home bottom Foundation destination uses a plain native relative link.
+   ========================================================= */
+
+/* HOME NAME SPARKLES — both live around “Sabrina”, never after Lin. */
+.page-home .hero-name .hero-name-wrap::before,
+.page-home .hero-name .hero-name-wrap::after {
+  position:absolute !important;
+  right:auto !important;
+  transform:none !important;
+  animation-name:heroStationarySparkV49 !important;
+}
+.page-home .hero-name .hero-name-wrap::before {
+  left:5% !important;
+  top:-16px !important;
+  bottom:auto !important;
+  font-size:21px !important;
+}
+.page-home .hero-name .hero-name-wrap::after {
+  left:23% !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:-9px !important;
+  font-size:15px !important;
+}
+
+/* HOME ORNAMENTS — same starburst language, balanced rays, less cross-like. */
+.page-home .hero-name::after,
+.page-home .slogan-cross-shape {
+  background:
+    radial-gradient(circle at center,#fffef8 0 8%,rgba(251,232,192,.96) 10%,rgba(213,169,105,.38) 20%,transparent 34%),
+    linear-gradient(90deg,transparent 0 25%,rgba(186,143,88,.16) 34%,rgba(244,221,181,.78) 46%,#fffdf6 49% 51%,rgba(244,221,181,.78) 54%,rgba(186,143,88,.16) 66%,transparent 75%) center/100% 1.7px no-repeat,
+    linear-gradient(180deg,transparent 0 25%,rgba(186,143,88,.16) 34%,rgba(244,221,181,.78) 46%,#fffdf6 49% 51%,rgba(244,221,181,.78) 54%,rgba(186,143,88,.16) 66%,transparent 75%) center/1.7px 100% no-repeat,
+    linear-gradient(45deg,transparent 0 37%,rgba(226,189,132,.18) 44%,rgba(255,252,241,.86) 49% 51%,rgba(226,189,132,.18) 56%,transparent 63%) center/70% 70% no-repeat,
+    linear-gradient(-45deg,transparent 0 37%,rgba(226,189,132,.18) 44%,rgba(255,252,241,.82) 49% 51%,rgba(226,189,132,.18) 56%,transparent 63%) center/70% 70% no-repeat !important;
+  filter:drop-shadow(0 0 4px rgba(255,251,233,.92)) drop-shadow(0 0 8px rgba(199,151,88,.22)) !important;
+  border-radius:50% !important;
+}
+.page-home .hero-name::after {
+  width:38px !important;
+  height:38px !important;
+  right:-35px !important;
+  top:48% !important;
+  transform:translateY(-50%) !important;
+  opacity:.96 !important;
+}
+.page-home .slogan-cross-emblem {
+  width:24px !important;
+  height:24px !important;
+  top:-25px !important;
+}
+.page-home .slogan-cross-shape {
+  inset:0 !important;
+  width:24px !important;
+  height:24px !important;
+  animation:starburstTwinkleV49 2.7s ease-in-out infinite !important;
+}
+.page-home .slogan-cross-star {
+  font-size:8px !important;
+  bottom:-2px !important;
+  color:#b58b57 !important;
+}
+
+/* HOME BOTTOM NAV — plain native link, no scripted interception. */
+.page-home .home-next-page,
+.page-home .home-next-page .home-foundation-link {
+  position:relative !important;
+  z-index:2147483000 !important;
+  pointer-events:auto !important;
+}
+.page-home .home-next-page .home-foundation-link {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  min-width:min(48vw,520px) !important;
+  min-height:96px !important;
+  padding:20px 8px 20px 40px !important;
+  cursor:pointer !important;
+  touch-action:manipulation !important;
+}
+
+@media(max-width:760px) {
+  .page-home .hero-name .hero-name-wrap::before { left:5% !important; top:-11px !important; font-size:16px !important; }
+  .page-home .hero-name .hero-name-wrap::after { left:24% !important; bottom:-6px !important; font-size:12px !important; }
+  .page-home .hero-name::after { width:30px !important; height:30px !important; right:-27px !important; }
+  .page-home .slogan-cross-emblem,
+  .page-home .slogan-cross-shape { width:20px !important; height:20px !important; }
+  .page-home .slogan-cross-emblem { top:-22px !important; }
+  .page-home .home-next-page .home-foundation-link {
+    width:100% !important;
+    min-width:0 !important;
+    min-height:68px !important;
+    justify-content:flex-start !important;
+    padding:12px 0 !important;
+  }
+}
+
+
+/* =========================================================
+   REFINEMENT V51 — ONLY requested fixes
+   1) Restore Foundation quick menu on wide screens (hide before it can overlap content).
+   2) Make Foundation video an unmistakable top-layer click target.
+   3) Restore Home name sparkles to a size close to the earlier V47 design.
+   ========================================================= */
+
+/* FOUNDATION QUICK MENU — restore the existing V47 menu; wide screens only. */
+@media (min-width:1380px) {
+  .page-foundation .foundation-quicknav {
+    display:grid !important;
+    opacity:0 !important;
+    visibility:hidden !important;
+    pointer-events:none !important;
+    left:max(14px,calc((100vw - 1160px)/2 - 96px)) !important;
+  }
+  .page-foundation .foundation-quicknav.is-active {
+    opacity:1 !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+    transform:translateY(-50%) translateX(0) !important;
+  }
+  .page-foundation .foundation-quicknav a b {
+    opacity:1 !important;
+  }
+}
+@media (max-width:1379px) {
+  .page-foundation .foundation-quicknav { display:none !important; }
+}
+
+/* FOUNDATION VIDEO — keep the exact current layout, but put the entire preview above
+   neighboring content so one pointer press reaches the video button. */
+.page-foundation .philosophy-layout-v18 {
+  position:relative !important;
+}
+.page-foundation #foundation-philosophy-video {
+  position:relative !important;
+  z-index:20000 !important;
+  pointer-events:auto !important;
+  cursor:pointer !important;
+  touch-action:manipulation !important;
+}
+.page-foundation #foundation-philosophy-video::before {
+  content:"" !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:1 !important;
+  pointer-events:none !important;
+}
+.page-foundation #foundation-philosophy-video img,
+.page-foundation #foundation-philosophy-video .video-poster-overlay,
+.page-foundation #foundation-philosophy-video .play-mark {
+  pointer-events:none !important;
+}
+
+/* HOME NAME SPARKLES — close to the earlier size; both stay on the Sabrina side. */
+.page-home .hero-name .hero-name-wrap::before {
+  font-size:23px !important;
+}
+.page-home .hero-name .hero-name-wrap::after {
+  font-size:19px !important;
+}
+.page-home.loader-complete .hero-name .hero-name-wrap::before,
+.page-home.loader-complete .hero-name .hero-name-wrap::after {
+  animation-name:heroStationarySparkV51 !important;
+}
+@keyframes heroStationarySparkV51 {
+  0%   { opacity:0; transform:scale(.35); filter:brightness(.95) drop-shadow(0 0 2px rgba(255,248,226,.35)); }
+  45%  { opacity:1; transform:scale(1.34); filter:brightness(1.42) drop-shadow(0 0 9px rgba(255,248,226,.98)) drop-shadow(0 0 14px rgba(219,174,101,.48)); }
+  100% { opacity:.78; transform:scale(.94); filter:brightness(1.10) drop-shadow(0 0 6px rgba(255,248,226,.76)); }
+}
+@media (max-width:760px) {
+  .page-home .hero-name .hero-name-wrap::before { font-size:18px !important; }
+  .page-home .hero-name .hero-name-wrap::after { font-size:15px !important; }
+}
+\n\n/* =========================================================\n   REFINEMENT V52 — FINAL requested refinements only\n   1) Foundation quick tabs appear ONLY through Definition → Trends.\n   2) Home ornaments keep their current sparkle, add refined brown cross lines, and grow slightly.\n   3) Foundation perspective caption + artifact explanation are larger and more polished.\n   4) Reference hint text is larger and consistent on all five pages.\n   ========================================================= */\n\n/* 1) Foundation quick tabs: never show outside the active 1–5 content band.\n   This overrides older quicknav-space-ok rules that could reveal the menu elsewhere. */\n.page-foundation .foundation-quicknav,\n.page-foundation .foundation-quicknav.quicknav-space-ok,\n.page-foundation .foundation-quicknav.quicknav-space-ok:not(.is-active) {\n  opacity:0 !important;\n  visibility:hidden !important;\n  pointer-events:none !important;\n}\n@media (min-width:1380px) {\n  .page-foundation .foundation-quicknav.is-active,\n  .page-foundation .foundation-quicknav.quicknav-space-ok.is-active {\n    display:grid !important;\n    opacity:1 !important;\n    visibility:visible !important;\n    pointer-events:auto !important;\n  }\n}\n@media (max-width:1379px) {\n  .page-foundation .foundation-quicknav { display:none !important; }\n}\n\n/* 2) Home ornaments: preserve the existing luminous starburst, with a fine warm-brown\n   cross outline and a slightly larger scale. */\n.page-home .hero-name::after,\n.page-home .slogan-cross-shape {\n  background:\n    radial-gradient(circle at center,#fffef9 0 8%,rgba(255,244,214,.98) 9%,rgba(210,162,96,.42) 18%,transparent 33%),\n    linear-gradient(90deg,transparent 0 18%,rgba(158,116,72,.26) 25%,#a77c4f 34%,#a77c4f 66%,rgba(158,116,72,.26) 75%,transparent 82%) center/100% 2.6px no-repeat,\n    linear-gradient(90deg,transparent 0 24%,rgba(255,248,230,.76) 37%,#fffef8 48% 52%,rgba(255,248,230,.76) 63%,transparent 76%) center/100% .9px no-repeat,\n    linear-gradient(180deg,transparent 0 18%,rgba(158,116,72,.26) 25%,#a77c4f 34%,#a77c4f 66%,rgba(158,116,72,.26) 75%,transparent 82%) center/2.6px 100% no-repeat,\n    linear-gradient(180deg,transparent 0 24%,rgba(255,248,230,.76) 37%,#fffef8 48% 52%,rgba(255,248,230,.76) 63%,transparent 76%) center/.9px 100% no-repeat,\n    linear-gradient(45deg,transparent 0 39%,rgba(232,195,137,.18) 45%,rgba(255,253,244,.78) 49% 51%,rgba(232,195,137,.18) 55%,transparent 61%) center/66% 66% no-repeat,\n    linear-gradient(-45deg,transparent 0 39%,rgba(232,195,137,.15) 45%,rgba(255,253,244,.72) 49% 51%,rgba(232,195,137,.15) 55%,transparent 61%) center/66% 66% no-repeat !important;\n  filter:drop-shadow(0 0 4px rgba(255,252,238,.94)) drop-shadow(0 0 9px rgba(190,143,82,.28)) !important;\n}\n.page-home .hero-name::after {\n  width:44px !important;\n  height:44px !important;\n  right:-40px !important;\n}\n.page-home .slogan-cross-emblem,\n.page-home .slogan-cross-shape {\n  width:28px !important;\n  height:28px !important;\n}\n.page-home .slogan-cross-emblem { top:-29px !important; }\n@media(max-width:760px) {\n  .page-home .hero-name::after { width:34px !important; height:34px !important; right:-30px !important; }\n  .page-home .slogan-cross-emblem,\n  .page-home .slogan-cross-shape { width:23px !important; height:23px !important; }\n  .page-home .slogan-cross-emblem { top:-25px !important; }\n}\n\n/* 3) Foundation explanatory copy — larger, clearer, and visually integrated. */\n.page-foundation .perspective-figure figcaption {\n  margin:16px auto 0 !important;\n  max-width:760px !important;\n  padding:13px 17px 13px 19px !important;\n  border-left:2px solid rgba(169,126,76,.42) !important;\n  border-radius:0 12px 12px 0 !important;\n  background:linear-gradient(90deg,rgba(249,237,208,.42),rgba(249,232,235,.25),rgba(239,232,247,.18)) !important;\n  color:#6f5f54 !important;\n  font-size:18px !important;\n  line-height:1.55 !important;\n  font-weight:500 !important;\n  letter-spacing:.01em !important;\n}\n.page-foundation #artifact-title + * {\n  font-size:17px !important;\n  line-height:1.55 !important;\n}\n.page-foundation .section-heading:has(#artifact-title) > p {\n  max-width:430px !important;\n  margin:4px 0 0 auto !important;\n  color:#6f625a !important;\n  font-size:17px !important;\n  line-height:1.55 !important;\n  font-weight:500 !important;\n}\n@media(max-width:760px) {\n  .page-foundation .perspective-figure figcaption {\n    font-size:16px !important;\n    padding:11px 14px !important;\n    margin-top:12px !important;\n  }\n  .page-foundation .section-heading:has(#artifact-title) > p {\n    max-width:none !important;\n    margin:8px 0 0 !important;\n    font-size:16px !important;\n  }\n}\n\n/* 4) References hint — same wording + larger size everywhere. */\n.reference-details summary .reference-hint,\n.reference-hint {\n  font-size:15px !important;\n  line-height:1.45 !important;\n  font-weight:500 !important;\n  color:#75675f !important;\n  letter-spacing:.005em !important;\n}\n@media(max-width:760px) {\n  .reference-details summary .reference-hint,\n  .reference-hint {\n    font-size:14px !important;\n    line-height:1.45 !important;\n  }\n}\n
+
+/* =========================================================
+   REFINEMENT V53 — final requested refinements ONLY
+   ========================================================= */
+
+/* 1) HOME NAME SPARKLES — 2–3x larger, stationary, with a clear warm-brown cross outline. */
+.page-home .hero-name .hero-name-wrap::before,
+.page-home .hero-name .hero-name-wrap::after {
+  color:#f4d79c !important;
+  -webkit-text-fill-color:#f4d79c !important;
+  -webkit-text-stroke:1px rgba(142,99,60,.92) !important;
+  paint-order:stroke fill !important;
+  text-shadow:0 0 4px rgba(255,255,248,.98),0 0 10px rgba(247,218,161,.92),0 0 18px rgba(209,150,181,.38) !important;
+  transform:none !important;
+}
+.page-home .hero-name .hero-name-wrap::before { left:3.5% !important; top:-34px !important; font-size:48px !important; }
+.page-home .hero-name .hero-name-wrap::after { left:23% !important; bottom:-30px !important; font-size:39px !important; }
+.page-home.loader-complete .hero-name .hero-name-wrap::before,
+.page-home.loader-complete .hero-name .hero-name-wrap::after { animation:heroSparkGlowV53 2.45s ease-in-out infinite alternate !important; }
+@keyframes heroSparkGlowV53 {
+  from { opacity:.72; filter:brightness(1) drop-shadow(0 0 2px rgba(255,250,232,.65)); }
+  to { opacity:1; filter:brightness(1.28) drop-shadow(0 0 9px rgba(255,242,197,.95)); }
+}
+
+/* 2) SIGNATURE BUTTERFLY — one gold/blush jewelry motif for Loading + Home. */
+.signature-butterfly { position:absolute; width:46px; height:38px; z-index:35; pointer-events:none; filter:drop-shadow(0 5px 8px rgba(124,83,51,.12)) drop-shadow(0 0 8px rgba(237,193,210,.28)); transform-origin:center; }
+.signature-butterfly .butterfly-wing { position:absolute; border:1px solid rgba(157,111,67,.48); background:linear-gradient(135deg,rgba(255,247,217,.98) 5%,rgba(229,184,111,.80) 42%,rgba(237,180,205,.84) 78%,rgba(245,223,234,.94) 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.56),0 0 7px rgba(232,193,143,.24); }
+.signature-butterfly .butterfly-wing-lt,.signature-butterfly .butterfly-wing-rt { width:19px; height:24px; top:1px; border-radius:82% 58% 72% 48%; }
+.signature-butterfly .butterfly-wing-lb,.signature-butterfly .butterfly-wing-rb { width:15px; height:17px; top:20px; border-radius:64% 42% 78% 52%; opacity:.92; }
+.signature-butterfly .butterfly-wing-lt { left:4px; transform-origin:100% 70%; }
+.signature-butterfly .butterfly-wing-rt { right:4px; transform-origin:0 70%; }
+.signature-butterfly .butterfly-wing-lb { left:8px; transform-origin:100% 20%; }
+.signature-butterfly .butterfly-wing-rb { right:8px; transform-origin:0 20%; }
+.signature-butterfly .butterfly-body { position:absolute; left:50%; top:9px; width:3px; height:23px; transform:translateX(-50%); border-radius:999px; background:linear-gradient(#8f6540,#c79b62 45%,#8b603d); box-shadow:0 0 4px rgba(255,247,221,.70); }
+.signature-butterfly .butterfly-body::before,.signature-butterfly .butterfly-body::after { content:''; position:absolute; top:-6px; width:9px; height:1px; background:#a97d4c; }
+.signature-butterfly .butterfly-body::before { right:1px; transform:rotate(-37deg); transform-origin:right; }
+.signature-butterfly .butterfly-body::after { left:1px; transform:rotate(37deg); transform-origin:left; }
+.signature-butterfly .butterfly-wing-lt { animation:butterflyFlapLeftTopV53 .72s ease-in-out infinite alternate; }
+.signature-butterfly .butterfly-wing-rt { animation:butterflyFlapRightTopV53 .72s ease-in-out infinite alternate; }
+.signature-butterfly .butterfly-wing-lb { animation:butterflyFlapLeftBottomV53 .72s ease-in-out infinite alternate; }
+.signature-butterfly .butterfly-wing-rb { animation:butterflyFlapRightBottomV53 .72s ease-in-out infinite alternate; }
+@keyframes butterflyFlapLeftTopV53 { from { filter:brightness(.98); transform:rotate(-31deg) scaleX(.92); } to { filter:brightness(1.14); transform:rotate(-18deg) scaleX(1.02); } }
+@keyframes butterflyFlapRightTopV53 { from { filter:brightness(.98); transform:scaleX(-.92) rotate(-31deg); } to { filter:brightness(1.14); transform:scaleX(-1.02) rotate(-18deg); } }
+@keyframes butterflyFlapLeftBottomV53 { from { filter:brightness(.98); transform:rotate(28deg) scaleX(.94); } to { filter:brightness(1.12); transform:rotate(18deg) scaleX(1.02); } }
+@keyframes butterflyFlapRightBottomV53 { from { filter:brightness(.98); transform:scaleX(-.94) rotate(28deg); } to { filter:brightness(1.12); transform:scaleX(-1.02) rotate(18deg); } }
+
+.loader-butterfly { left:50%; bottom:-2px; opacity:0; transform:translate(-74px,-1px) rotate(-4deg) scale(.92); }
+.site-loader .loader-butterfly.is-entering,.site-loader.loader-awaiting-sound .loader-butterfly { animation:loaderButterflyEnterV53 1.05s cubic-bezier(.16,.82,.2,1) forwards; }
+.loader-butterfly.is-at-logo { opacity:1 !important; }
+@keyframes loaderButterflyEnterV53 { 0% { opacity:0; transform:translate(170px,48px) rotate(16deg) scale(.65); } 54% { opacity:1; transform:translate(20px,-8px) rotate(-9deg) scale(1.05); } 100% { opacity:1; transform:translate(-74px,-1px) rotate(-4deg) scale(.92); } }
+
+.page-home .home-butterfly { left:-31px; top:-24px; opacity:0; transform:translate(270px,-95px) rotate(18deg) scale(.70); }
+.page-home.loader-complete .home-butterfly { animation:homeButterflyLandV53 1.55s .18s cubic-bezier(.17,.84,.16,1) forwards; }
+@keyframes homeButterflyLandV53 { 0% { opacity:0; transform:translate(270px,-95px) rotate(18deg) scale(.70); } 38% { opacity:1; transform:translate(112px,-70px) rotate(-13deg) scale(1.02); } 72% { opacity:1; transform:translate(12px,-14px) rotate(8deg) scale(.94); } 100% { opacity:1; transform:translate(0,0) rotate(-4deg) scale(.90); } }
+
+/* 3) Foundation explanatory copy — visibly larger and more polished. */
+.page-foundation .perspective-figure figcaption {
+  display:block !important; width:100% !important; max-width:900px !important; margin:20px auto 0 !important; padding:16px 20px 16px 22px !important;
+  border-left:3px solid rgba(166,121,72,.48) !important; border-radius:0 14px 14px 0 !important;
+  background:linear-gradient(90deg,rgba(250,238,208,.56),rgba(249,231,237,.34),rgba(239,232,247,.24)) !important;
+  color:#635449 !important; font-size:21px !important; line-height:1.52 !important; font-weight:550 !important; letter-spacing:.005em !important;
+}
+.page-foundation .section-heading:has(#artifact-title) > p {
+  max-width:540px !important; margin:5px 0 0 auto !important; padding:11px 14px !important; border-radius:12px !important;
+  background:linear-gradient(135deg,rgba(255,249,235,.76),rgba(249,233,239,.46),rgba(240,234,248,.40)) !important;
+  color:#62544a !important; font-size:20px !important; line-height:1.52 !important; font-weight:550 !important;
+}
+
+/* 4) References hint — visibly larger and identical on all five pages. */
+.reference-details summary .reference-hint,.reference-hint { font-size:17px !important; line-height:1.45 !important; font-weight:600 !important; color:#6f6158 !important; letter-spacing:.006em !important; }
+
+@media(max-width:760px) {
+  .page-home .hero-name .hero-name-wrap::before { left:2% !important; top:-23px !important; font-size:31px !important; }
+  .page-home .hero-name .hero-name-wrap::after { left:24% !important; bottom:-19px !important; font-size:27px !important; }
+  .signature-butterfly { width:36px; height:31px; }
+  .signature-butterfly .butterfly-wing-lt,.signature-butterfly .butterfly-wing-rt { width:15px; height:20px; }
+  .signature-butterfly .butterfly-wing-lb,.signature-butterfly .butterfly-wing-rb { width:12px; height:14px; top:16px; }
+  .signature-butterfly .butterfly-body { height:19px; top:7px; }
+  .page-home .home-butterfly { left:-24px; top:-19px; }
+  .loader-butterfly { bottom:3px; }
+  .page-foundation .perspective-figure figcaption { margin-top:15px !important; padding:13px 15px 13px 17px !important; font-size:18px !important; line-height:1.5 !important; }
+  .page-foundation .section-heading:has(#artifact-title) > p { max-width:none !important; margin:10px 0 0 !important; padding:10px 12px !important; font-size:18px !important; line-height:1.48 !important; }
+  .reference-details summary .reference-hint,.reference-hint { font-size:16px !important; line-height:1.45 !important; }
+}
+
+
+/* =========================================================
+   REFINEMENT V54 — requested final polish only
+   1) Home butterfly removed; restore the existing subtle name sparkles.
+   2) Loading butterfly flies left→right, then parks diagonally on the upper-left of the SL “S”.
+   3) Foundation explanatory copy returns to a small, balanced supporting role.
+   4) Reference hints remain readable but use regular weight on all five pages.
+   ========================================================= */
+
+/* HOME: no butterfly. Keep only the established two stationary name sparkles,
+   at the earlier refined size rather than the oversized V53 treatment. */
+.page-home .home-butterfly { display:none !important; }
+.page-home .hero-name .hero-name-wrap::before,
+.page-home .hero-name .hero-name-wrap::after {
+  -webkit-text-stroke:0 !important;
+  paint-order:normal !important;
+  color:#efd39b !important;
+  -webkit-text-fill-color:#efd39b !important;
+  text-shadow:0 0 4px rgba(255,253,242,.98),0 0 9px rgba(238,205,145,.72) !important;
+  transform:none !important;
+}
+.page-home .hero-name .hero-name-wrap::before {
+  left:5% !important;
+  top:-16px !important;
+  font-size:23px !important;
+}
+.page-home .hero-name .hero-name-wrap::after {
+  left:23% !important;
+  bottom:-9px !important;
+  font-size:19px !important;
+}
+.page-home.loader-complete .hero-name .hero-name-wrap::before,
+.page-home.loader-complete .hero-name .hero-name-wrap::after {
+  animation:heroStationarySparkV51 2.55s ease-in-out infinite alternate !important;
+}
+
+/* LOADING BUTTERFLY: one motif only. Initial movement sweeps from left to right.
+   When the visitor unlocks sound, JS sends it diagonally to the SL “S”. */
+.loader-butterfly {
+  left:50%;
+  bottom:-6px;
+  opacity:0;
+  transform:translate(-260px,18px) rotate(24deg) scale(.82);
+}
+.site-loader .loader-butterfly.is-entering {
+  animation:loaderButterflySweepV54 1.35s cubic-bezier(.18,.82,.18,1) forwards !important;
+}
+.site-loader.loader-awaiting-sound .loader-butterfly {
+  animation:none !important;
+  opacity:1 !important;
+  transform:translate(72px,-8px) rotate(16deg) scale(.92) !important;
+}
+.loader-butterfly.is-at-logo {
+  opacity:1 !important;
+  transform-origin:center !important;
+}
+@keyframes loaderButterflySweepV54 {
+  0%   { opacity:0; transform:translate(-270px,22px) rotate(26deg) scale(.68); }
+  28%  { opacity:1; transform:translate(-155px,-10px) rotate(10deg) scale(.96); }
+  63%  { opacity:1; transform:translate(-25px,8px) rotate(22deg) scale(1.02); }
+  100% { opacity:1; transform:translate(72px,-8px) rotate(16deg) scale(.92); }
+}
+
+/* FOUNDATION SUPPORT COPY: deliberately modest, balanced, and no more than ~2–3 lines. */
+.page-foundation .perspective-figure figcaption {
+  width:auto !important;
+  max-width:720px !important;
+  margin:13px auto 0 !important;
+  padding:8px 12px 8px 14px !important;
+  border-left:2px solid rgba(166,121,72,.34) !important;
+  border-radius:0 9px 9px 0 !important;
+  background:linear-gradient(90deg,rgba(250,238,208,.28),rgba(249,231,237,.16),rgba(239,232,247,.10)) !important;
+  color:#71645b !important;
+  font-size:16px !important;
+  line-height:1.48 !important;
+  font-weight:400 !important;
+  letter-spacing:0 !important;
+}
+.page-foundation .section-heading:has(#artifact-title) {
+  align-items:end !important;
+  gap:28px !important;
+}
+.page-foundation .section-heading:has(#artifact-title) > div,
+.page-foundation .section-heading:has(#artifact-title) > p {
+  min-width:0 !important;
+}
+.page-foundation .section-heading:has(#artifact-title) > p {
+  max-width:430px !important;
+  margin:0 0 4px auto !important;
+  padding:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  color:#746860 !important;
+  font-size:15.5px !important;
+  line-height:1.48 !important;
+  font-weight:400 !important;
+  text-wrap:balance;
+}
+
+/* REFERENCES: consistent, larger than the original tiny hint, but not bold. */
+.reference-details summary .reference-hint,
+.reference-hint {
+  font-size:16px !important;
+  line-height:1.45 !important;
+  font-weight:400 !important;
+  color:#756860 !important;
+  letter-spacing:.003em !important;
+}
+
+@media(max-width:760px) {
+  .page-home .hero-name .hero-name-wrap::before { left:5% !important; top:-11px !important; font-size:18px !important; }
+  .page-home .hero-name .hero-name-wrap::after { left:24% !important; bottom:-6px !important; font-size:15px !important; }
+  .loader-butterfly { bottom:0; }
+  .site-loader.loader-awaiting-sound .loader-butterfly { transform:translate(48px,-4px) rotate(16deg) scale(.82) !important; }
+  @keyframes loaderButterflySweepV54 {
+    0%   { opacity:0; transform:translate(-155px,18px) rotate(26deg) scale(.62); }
+    34%  { opacity:1; transform:translate(-85px,-7px) rotate(9deg) scale(.84); }
+    68%  { opacity:1; transform:translate(-16px,5px) rotate(20deg) scale(.90); }
+    100% { opacity:1; transform:translate(48px,-4px) rotate(16deg) scale(.82); }
+  }
+  .page-foundation .perspective-figure figcaption {
+    max-width:100% !important;
+    margin-top:10px !important;
+    padding:7px 10px 7px 12px !important;
+    font-size:14.5px !important;
+    line-height:1.46 !important;
+  }
+  .page-foundation .section-heading:has(#artifact-title) {
+    gap:8px !important;
+  }
+  .page-foundation .section-heading:has(#artifact-title) > p {
+    max-width:none !important;
+    margin:4px 0 0 !important;
+    font-size:14.5px !important;
+    line-height:1.46 !important;
+  }
+  .reference-details summary .reference-hint,
+  .reference-hint {
+    font-size:15px !important;
+    font-weight:400 !important;
+  }
+}
+
+
+/* =========================================================
+   REFINEMENT V55 — ONLY requested changes from V54
+   1) Butterfly flight paths follow Sabrina's annotated screenshots on Loading and Home.
+   2) Foundation Artifacts supporting sentence is one-line, right-aligned to the card edge.
+   ========================================================= */
+
+/* Shared gold-pink butterfly remains identical on Loading and Home. */
+.signature-butterfly {
+  --butterfly-gold:#d7ad67;
+  --butterfly-pink:#e8afc5;
+}
+
+/* LOADING: a soft hand-painted white flight trail matching the sketched path.
+   It draws upward and then fades after the butterfly lands on the SL “S”. */
+.loader-inner { position:relative; }
+.loader-butterfly-trail {
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  z-index:30;
+  pointer-events:none;
+  opacity:0;
+  overflow:visible;
+}
+.loader-butterfly-trail path {
+  fill:none;
+  stroke:rgba(255,255,255,.90);
+  stroke-width:4.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 5px rgba(255,246,234,.30));
+  stroke-dasharray:1700;
+  stroke-dashoffset:1700;
+}
+.site-loader.butterfly-flying-to-logo .loader-butterfly-trail {
+  opacity:.94;
+  transition:opacity .32s ease;
+}
+.site-loader.butterfly-flying-to-logo .loader-butterfly-trail path {
+  animation:loaderTrailDrawV55 1.28s cubic-bezier(.18,.72,.16,1) forwards;
+}
+.site-loader.butterfly-landed .loader-butterfly-trail {
+  opacity:0;
+  transition:opacity .7s ease .15s;
+}
+@keyframes loaderTrailDrawV55 { to { stroke-dashoffset:0; } }
+
+/* HOME: the same butterfly flies in from the far upper-left, follows a curved route,
+   and rests diagonally on the upper-left edge of Sabrina's capital S. */
+.page-home .hero-name .hero-name-wrap { position:relative; }
+.page-home .home-butterfly {
+  display:block !important;
+  position:absolute;
+  left:-18px;
+  top:-23px;
+  width:42px;
+  height:35px;
+  opacity:0;
+  transform:rotate(-27deg) scale(.86);
+  z-index:5;
+  pointer-events:none;
+}
+.page-home .home-butterfly.is-landed {
+  opacity:1;
+  transform:rotate(-27deg) scale(.86);
+}
+
+/* FOUNDATION ARTIFACT HEADING: one horizontal row on desktop, sentence aligned to the far right. */
+.page-foundation .section-heading:has(#artifact-title) {
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:space-between !important;
+  gap:36px !important;
+  width:100% !important;
+}
+.page-foundation .section-heading:has(#artifact-title) > p {
+  flex:0 0 auto !important;
+  max-width:none !important;
+  margin:0 0 4px auto !important;
+  padding:0 !important;
+  text-align:right !important;
+  white-space:nowrap !important;
+  font-size:15.5px !important;
+  line-height:1.45 !important;
+  font-weight:400 !important;
+}
+
+@media(max-width:980px) {
+  .page-foundation .section-heading:has(#artifact-title) {
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    gap:8px !important;
+  }
+  .page-foundation .section-heading:has(#artifact-title) > p {
+    white-space:normal !important;
+    text-align:left !important;
+    margin:0 !important;
+    max-width:680px !important;
+  }
+}
+@media(max-width:760px) {
+  .loader-butterfly-trail path { stroke-width:5; }
+  .page-home .home-butterfly {
+    left:-13px;
+    top:-17px;
+    width:34px;
+    height:29px;
+  }
+  .page-home .home-butterfly.is-landed { transform:rotate(-27deg) scale(.80); }
+}
+
+
+/* =========================================================
+   REFINEMENT V56 — butterfly reliability + annotated routes
+   1) The hand-drawn white/red lines are motion references only; no trail is rendered.
+   2) Loading + Home use the exact same butterfly component and wing motion.
+   3) Home butterfly is outside the hero text spans so name animations can no longer hide it.
+   ========================================================= */
+
+/* Never render the old guide line, even if an older cached HTML still contains it. */
+.loader-butterfly-trail { display:none !important; opacity:0 !important; visibility:hidden !important; }
+
+/* Loading butterfly waits at the low-center start point from Sabrina's sketch. */
+.loader-butterfly {
+  position:fixed !important;
+  left:calc(43vw - 23px);
+  top:82vh;
+  bottom:auto;
+  width:46px !important;
+  height:38px !important;
+  opacity:0;
+  transform:rotate(-18deg) scale(.86);
+  z-index:80 !important;
+}
+.site-loader .loader-butterfly.is-entering,
+.site-loader.loader-awaiting-sound .loader-butterfly {
+  animation:loaderButterflyReadyV56 .58s cubic-bezier(.2,.72,.2,1) forwards !important;
+}
+.site-loader.loader-awaiting-sound .loader-butterfly {
+  transform:rotate(-18deg) scale(.86) !important;
+}
+@keyframes loaderButterflyReadyV56 {
+  from { opacity:0; transform:translateY(12px) rotate(-18deg) scale(.76); }
+  to   { opacity:1; transform:translateY(0) rotate(-18deg) scale(.86); }
+}
+.loader-butterfly.is-at-logo { opacity:1 !important; }
+
+/* Home stage preserves the original name layout while isolating the butterfly from text animations. */
+.page-home .hero-name-stage {
+  position:relative !important;
+  display:block !important;
+  width:max-content !important;
+  max-width:100% !important;
+  overflow:visible !important;
+}
+.page-home .hero-name-stage .hero-name { overflow:visible !important; }
+.page-home .home-butterfly {
+  display:block !important;
+  position:absolute;
+  left:7%;
+  top:-18px;
+  width:46px !important;
+  height:38px !important;
+  opacity:0;
+  transform:rotate(-27deg) scale(.86);
+  z-index:8;
+  pointer-events:none;
+}
+.page-home .home-butterfly.is-landed { opacity:1 !important; }
+
+/* Re-assert the jewelry butterfly wing motion independently from all name animations. */
+.page-home .home-butterfly .butterfly-wing-lt { animation:butterflyFlapLeftTopV53 .72s ease-in-out infinite alternate !important; }
+.page-home .home-butterfly .butterfly-wing-rt { animation:butterflyFlapRightTopV53 .72s ease-in-out infinite alternate !important; }
+.page-home .home-butterfly .butterfly-wing-lb { animation:butterflyFlapLeftBottomV53 .72s ease-in-out infinite alternate !important; }
+.page-home .home-butterfly .butterfly-wing-rb { animation:butterflyFlapRightBottomV53 .72s ease-in-out infinite alternate !important; }
+.page-home .home-butterfly .butterfly-body { animation:none !important; }
+
+@media(max-width:760px) {
+  .loader-butterfly {
+    left:calc(43vw - 18px);
+    top:80.5vh;
+    width:36px !important;
+    height:31px !important;
+  }
+  .page-home .home-butterfly {
+    width:36px !important;
+    height:31px !important;
+    top:-13px;
+  }
+}
+
+
+/* =========================================================
+   REFINEMENT V58 — diagonal butterfly perch from Sabrina's annotations
+   The red/white hand-drawn routes are GUIDE marks only and are never rendered.
+   The lower body/feet are the transform anchor so the final diagonal pose really
+   sits on the upper curl of the S instead of floating beside it.
+   ========================================================= */
+.loader-butterfly,
+.page-home .home-butterfly {
+  transform-origin:50% 84% !important;
+}
+.site-loader.loader-awaiting-sound .loader-butterfly {
+  transform:rotate(-8deg) scale(.86) !important;
+}
+.loader-butterfly.is-at-logo {
+  transform:rotate(-34deg) scale(.84) !important;
+  transform-origin:50% 84% !important;
+}
+.page-home .home-butterfly.is-landed {
+  transform:rotate(-34deg) scale(.86) !important;
+  transform-origin:50% 84% !important;
+}
+@keyframes loaderButterflyReadyV56 {
+  from { opacity:0; transform:translateY(12px) rotate(-8deg) scale(.76); }
+  to   { opacity:1; transform:translateY(0) rotate(-8deg) scale(.86); }
+}
+
+
+/* =========================================================
+   REFINEMENT V60 — FINAL PERCH ORIENTATION FROM SABRINA'S RED GUIDE LINES
+   Guide lines are not rendered. The butterfly's brown body/feet axis follows
+   the same lower-left -> upper-right diagonal Sabrina marked. Wings/head are
+   above the perch; the lower body/feet remain below it.
+   ========================================================= */
+.loader-butterfly.is-at-logo {
+  transform:rotate(58deg) scale(.84) !important;
+  transform-origin:50% 84% !important;
+}
+.page-home .home-butterfly.is-landed {
+  transform:rotate(51deg) scale(.86) !important;
+  transform-origin:50% 84% !important;
+}
+@media(max-width:760px) {
+  .loader-butterfly.is-at-logo { transform:rotate(58deg) scale(.80) !important; }
+  .page-home .home-butterfly.is-landed { transform:rotate(51deg) scale(.80) !important; }
+}
+
+
+/* =========================================================
+   REFINEMENT V61 — FINAL RED-GUIDE ALIGNMENT + RESPONSIVE ANCHORING
+   Red lines are reference-only and are never rendered. The brown body/feet axis
+   uses Sabrina's measured guide angles. JS anchors feet to the target element,
+   so browser zoom, resize, orientation changes and mobile use the same geometry.
+   ========================================================= */
+.loader-butterfly,
+.page-home .home-butterfly {
+  transform-origin:50% 84% !important;
+}
+.site-loader.loader-awaiting-sound .loader-butterfly.is-at-sound-gate {
+  animation:none !important;
+  transform:rotate(44.91deg) scale(.86) !important;
+  transform-origin:50% 84% !important;
+  opacity:1 !important;
+}
+.loader-butterfly.is-at-logo {
+  transform:rotate(51.63deg) scale(.84) !important;
+  transform-origin:50% 84% !important;
+}
+.page-home .home-butterfly.is-landed {
+  transform:rotate(59.05deg) scale(.86) !important;
+  transform-origin:50% 84% !important;
+}
+@media(max-width:760px) {
+  /* Same angles and animation semantics on mobile; only the component's base
+     dimensions shrink through the existing responsive butterfly rule. */
+  .site-loader.loader-awaiting-sound .loader-butterfly.is-at-sound-gate { transform:rotate(44.91deg) scale(.86) !important; }
+  .loader-butterfly.is-at-logo { transform:rotate(51.63deg) scale(.84) !important; }
+  .page-home .home-butterfly.is-landed { transform:rotate(59.05deg) scale(.86) !important; }
+}

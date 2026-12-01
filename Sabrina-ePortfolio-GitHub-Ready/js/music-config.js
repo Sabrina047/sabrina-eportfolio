@@ -33,9 +33,9 @@ window.SABRINA_MUSIC = {
     },
     research: {
       title: 'Oceans (Where Feet May Fail) — Instrumental',
-      artist: 'Worship Portal',
-      spotifyUri: 'spotify:track:6ZI6LrV8opOUwgeBQDejIJ',
-      spotifyUrl: 'https://open.spotify.com/track/6ZI6LrV8opOUwgeBQDejIJ'
+      artist: 'Piano Dreamers',
+      spotifyUri: 'spotify:track:6cQAUWwZfHSjkaex29vWkN',
+      spotifyUrl: 'https://open.spotify.com/track/6cQAUWwZfHSjkaex29vWkN'
     },
     technology: {
       title: 'What A Beautiful Name',

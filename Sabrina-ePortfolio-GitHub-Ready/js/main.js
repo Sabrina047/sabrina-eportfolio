@@ -47,16 +47,23 @@ window.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  /* Homepage learning cards. */
+  /* Homepage learning cards — V36 smooth 3D parity on mouse + touch. */
   document.querySelectorAll('.flip-control').forEach(function (button) {
     let pinned = false;
     let hovering = false;
+    let hoverTimer = null;
+    let leaveTimer = null;
+    let lastTouchToggle = 0;
     const front = button.querySelector('.flip-front');
     const back = button.querySelector('.flip-back');
     if (!front || !back) return;
     const subject = button.dataset.subject || 'Portfolio card';
     const frontLabel = button.getAttribute('aria-label') || ('Flip ' + subject + ' card');
     const backLabel = subject + ': ' + back.textContent.replace(/\s+/g, ' ').trim() + ' Activate to show the front.';
+    function clearTimers() {
+      if (hoverTimer) { window.clearTimeout(hoverTimer); hoverTimer = null; }
+      if (leaveTimer) { window.clearTimeout(leaveTimer); leaveTimer = null; }
+    }
     function update() {
       const flipped = pinned || hovering;
       button.classList.toggle('is-flipped', flipped);
@@ -65,115 +72,35 @@ window.addEventListener('DOMContentLoaded', function () {
       front.setAttribute('aria-hidden', String(flipped));
       back.setAttribute('aria-hidden', String(!flipped));
     }
-    button.addEventListener('pointerenter', function (event) {
-      if (event.pointerType === 'mouse') { hovering = true; update(); }
-    });
-    button.addEventListener('pointerleave', function () { hovering = false; update(); });
-    button.addEventListener('click', function () { pinned = !pinned; hovering = false; update(); });
-    button.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') { pinned = false; hovering = false; update(); }
-    });
-    update();
-  });
-
-  /* Vertical YouTube poster: load the player only after the visitor clicks. */
-  document.querySelectorAll('.video-poster[data-youtube-id]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      const id = button.dataset.youtubeId;
-      const iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
-      iframe.title = 'My Educational Philosophy and Technology by Sabrina Lin';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.allowFullscreen = true;
-      iframe.setAttribute('loading', 'eager');
-      if (button.classList.contains('philosophy-video-inline-v17')) iframe.classList.add('philosophy-video-inline-v17-player');
-      button.replaceWith(iframe);
-    }, { once: true });
-  });
-});
-
-
-/* V7 — dreamy Home loader + Foundation guide. */
-/* Mobile Safari can restore a previously completed Home from the back/forward cache.
-   Reload only that cached Home restoration so the branded loader runs again. */
-window.addEventListener('pageshow', function (event) {
-  if (event.persisted && document.body.classList.contains('page-home') && document.body.classList.contains('loader-complete')) {
-    window.location.reload();
-  }
-});
-
-window.addEventListener('DOMContentLoaded', function () {
-  const loader = document.getElementById('site-loader');
-  if (loader && document.body.classList.contains('page-home')) {
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let finished = false;
-    let typingTimer;
-    const finishLoader = function (fast) {
-      if (finished) return;
-      finished = true;
-      if (typingTimer) window.clearInterval(typingTimer);
-      loader.classList.add('loader-show-name','loader-show-cross','loader-show-music');
-      window.setTimeout(function () { loader.classList.add('loader-exit'); }, fast ? 20 : 260);
-      window.setTimeout(function () {
-        document.body.style.overflow = '';
-        document.body.classList.add('loader-complete');
-        try { window.dispatchEvent(new CustomEvent('sabrina:loadercomplete')); } catch (e) {}
-      }, fast ? 520 : 900);
-    };
-    if (reduce) {
-      /* Mobile parity: never remove the branded loader just because the device has
-         Reduce Motion enabled. Keep the same sequence, but use gentler timing. */
-      document.body.style.overflow = 'hidden';
-      const welcome = loader.querySelector('.loader-welcome');
-      if (welcome) welcome.textContent = 'Welcome to My ePortfolio';
-      window.setTimeout(function () { loader.classList.add('loader-show-name'); }, 180);
-      window.setTimeout(function () { loader.classList.add('loader-show-cross'); }, 560);
-      window.setTimeout(function () { loader.classList.add('loader-show-music'); }, 920);
-      window.setTimeout(function () { finishLoader(false); }, 1700);
-    } else {
-      document.body.style.overflow = 'hidden';
-      const welcome = loader.querySelector('.loader-welcome');
-      const text = 'Welcome to My ePortfolio';
-      let index = 0;
-      window.setTimeout(function () {
-        typingTimer = window.setInterval(function () {
-          index += 1;
-          if (welcome) welcome.textContent = text.slice(0,index);
-          if (index >= text.length) {
-            window.clearInterval(typingTimer);
-            window.setTimeout(function () { loader.classList.add('loader-show-name'); }, 180);
-            window.setTimeout(function () { loader.classList.add('loader-show-cross'); }, 620);
-            window.setTimeout(function () { loader.classList.add('loader-show-music'); }, 1080);
-            window.setTimeout(function () { finishLoader(false); }, 1700);
-          }
-        }, 34);
-      }, 360);
-      /* On a first-ever visit, Chrome/Safari may block audible autoplay until a user gesture.
-         If the visitor clicks the loader while audio is still blocked, start the chime first
-         and give it a brief head start before the fast transition. */
-      loader.addEventListener('click', function () {
-        const needsSoundUnlock = typeof window.SabrinaIsMagicChimePlaying === 'function' && !window.SabrinaIsMagicChimePlaying();
-        if (needsSoundUnlock && typeof window.SabrinaPlayMagicChime === 'function') {
-          try { window.SabrinaPlayMagicChime(); } catch(e) {}
-          window.setTimeout(function(){ finishLoader(true); }, 320);
-        } else {
-          finishLoader(true);
-        }
-      });
-      loader.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          const needsSoundUnlock = typeof window.SabrinaIsMagicChimePlaying === 'function' && !window.SabrinaIsMagicChimePlaying();
-          if (needsSoundUnlock && typeof window.SabrinaPlayMagicChime === 'function') {
-            try { window.SabrinaPlayMagicChime(); } catch(e) {}
-            window.setTimeout(function(){ finishLoader(true); }, 320);
-          } else {
-            finishLoader(true);
-          }
-        }
-      });
+    function togglePinned() {
+      clearTimers();
+      pinned = !pinned;
+      hovering = false;
+      update();
     }
-  }
+    button.addEventListener('pointerenter', function (event) {
+      if (event.pointerType !== 'mouse' || pinned) return;
+      if (leaveTimer) { window.clearTimeout(leaveTimer); leaveTimer = null; }
+      hoverTimer = window.setTimeout(function () { hovering = true; update(); }, 110);
+    });
+    button.addEventListener('pointerleave', function (event) {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      if (hoverTimer) { window.clearTimeout(hoverTimer); hoverTimer = null; }
+      if (pinned) return;
+      leaveTimer = window.setTimeout(function () { hovering = false; update(); }, 125);
+    });
+    button.addEventListener('pointerup', function (event) {
+      if (event.pointerType && event.pointerType !== 'mouse') {
+        event.preventDefault();
+        lastTouchToggle = Date.now();
+        togglePinned();
+      }
+    });
+    button.addEventListener('click', function () {
+      if (Date.now() - lastTouchToggle < 700) return;
+      togglePinned();
+    });
+  });
 
   const quickNav = document.querySelector('[data-foundation-quicknav]');
   const firstSection = document.getElementById('definition-section');
@@ -182,10 +109,13 @@ window.addEventListener('DOMContentLoaded', function () {
     .map(function (id) { return document.getElementById(id); }).filter(Boolean);
   if (quickNav && firstSection && lastSection) {
     const updateQuickNav = function () {
-      const y = window.scrollY + window.innerHeight * .36;
+      const header = document.querySelector('.site-header');
+      const headerHeight = header ? header.getBoundingClientRect().height : 0;
+      const readingLine = window.scrollY + headerHeight + 72;
       const startY = firstSection.getBoundingClientRect().top + window.scrollY;
       const endY = lastSection.getBoundingClientRect().bottom + window.scrollY;
-      quickNav.classList.toggle('is-active', y >= startY && y <= endY);
+      const insideFoundationCore = readingLine >= startY && readingLine <= endY;
+      quickNav.classList.toggle('is-active', insideFoundationCore);
     };
     updateQuickNav();
     window.addEventListener('scroll', updateQuickNav, { passive:true });
@@ -235,6 +165,246 @@ window.addEventListener('DOMContentLoaded', function () {
     }
     if (prev) prev.addEventListener('click', function () { step(-1); });
     if (next) next.addEventListener('click', function () { step(1); });
+  });
+});
+
+/* =========================================================
+   V44 — branded Home loader with reliable first-visit sound gate.
+   ========================================================= */
+window.addEventListener('pageshow', function (event) {
+  if (event.persisted && document.body.classList.contains('page-home') && document.body.classList.contains('loader-complete')) {
+    window.location.reload();
+  }
+});
+
+window.addEventListener('DOMContentLoaded', function () {
+  const loader = document.getElementById('site-loader');
+  if (!loader || !document.body.classList.contains('page-home')) return;
+
+  let finished = false;
+  let sequenceStarted = false;
+  let typingTimer = null;
+  let soundGate = null;
+
+  document.body.style.overflow = 'hidden';
+
+  /* V49: first visit keeps the complete intro. On the second visit and later,
+     any click/tap on the loader may skip immediately. */
+  let returningVisitor = false;
+  try { returningVisitor = window.localStorage.getItem('sabrinaHomeVisitedV49') === 'true'; } catch (e) {}
+
+  const loaderButterfly = document.getElementById('loader-butterfly');
+  if (loaderButterfly) window.requestAnimationFrame(function () { loaderButterfly.classList.add('is-entering'); });
+
+  function flyButterflyToLogo(done) {
+    if (!loaderButterfly) { if (typeof done === 'function') done(); return; }
+    if (loaderButterfly.classList.contains('is-at-logo')) { if (typeof done === 'function') done(); return; }
+    const target = loader.querySelector('.loader-mark-wrap');
+    if (!target || !loaderButterfly.animate) {
+      loaderButterfly.classList.add('is-at-logo');
+      if (typeof done === 'function') window.setTimeout(done,120);
+      return;
+    }
+
+    const b = loaderButterfly.getBoundingClientRect();
+    const t = target.getBoundingClientRect();
+    const bw = loaderButterfly.offsetWidth || b.width || 46;
+    const bh = loaderButterfly.offsetHeight || b.height || 38;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    /* V60 — Sabrina's red/white annotation is a GUIDE only; no route line is rendered. Route unchanged; final body/feet line aligned to the marked diagonal.
+       The butterfly begins low-center, follows the drawn S-shaped loop, climbs around
+       the left side of the SL mark, and PERCHES diagonally on the upper curl of S.
+       Positioning uses the butterfly's lower body/feet as the landing anchor. */
+    const startX = Math.max(18, Math.min(vw - b.width - 18, vw * .43 - b.width * .5));
+    const startY = Math.max(vh * .70, Math.min(vh - b.height - 22, vh * .82));
+    /* V61: measured directly from Sabrina's final red guide. Use the stable
+       loader-mark-wrap rather than the shimmering logo image, so browser zoom,
+       resize and mobile layout cannot move the landing point. */
+    const perchX = t.left + t.width * .222;
+    const perchY = t.top + t.height * .282;
+    const footX = bw * .50;
+    const footY = bh * .84;
+    const endX = perchX - footX;
+    const endY = perchY - footY;
+
+    loader.classList.add('butterfly-flying-to-logo');
+    loader.classList.remove('loader-awaiting-sound');
+    loaderButterfly.classList.remove('is-entering','is-at-sound-gate');
+    loaderButterfly.style.position='fixed';
+    loaderButterfly.style.left=startX+'px';
+    loaderButterfly.style.top=startY+'px';
+    loaderButterfly.style.bottom='auto';
+    loaderButterfly.style.opacity='1';
+    loaderButterfly.style.zIndex='80';
+
+    const points = [
+      /* V58: trace Sabrina's annotated loading route. The butterfly stays readable
+         while flying, then leans into the same diagonal as the hand-drawn perch. */
+      {x:startX,                 y:startY,                 r:-8,  s:.86, o:0},
+      {x:vw*.49-bw*.5,      y:vh*.76,                 r:-5,  s:.94, o:.11},
+      {x:vw*.535-bw*.5,     y:vh*.68,                 r:2,   s:1.00,o:.22},
+      {x:vw*.555-bw*.5,     y:vh*.595,                r:8,   s:1.02,o:.32},
+      {x:vw*.535-bw*.5,     y:vh*.535,                r:5,   s:1.01,o:.41},
+      {x:vw*.495-bw*.5,     y:vh*.515,                r:-3,  s:1.00,o:.49},
+      {x:vw*.475-bw*.5,     y:vh*.555,                r:-7,  s:.96, o:.56},
+      {x:vw*.500-bw*.5,     y:vh*.585,                r:0,   s:1.00,o:.63},
+      {x:vw*.535-bw*.5,     y:vh*.535,                r:8,   s:1.03,o:.70},
+      {x:vw*.525-bw*.5,     y:vh*.440,                r:2,   s:1.01,o:.79},
+      {x:vw*.485-bw*.5,     y:vh*.365,                r:-8,  s:.98, o:.87},
+      {x:perchX-bw*.50-28,       y:perchY-bh*.84+34,       r:-18, s:.92, o:.95},
+      {x:endX,                   y:endY,                   r:51.63,s:.84, o:1}
+    ];
+
+    const anim = loaderButterfly.animate(points.map(function(p){
+      return {left:p.x+'px', top:p.y+'px', transform:'rotate('+p.r+'deg) scale('+p.s+')', opacity:1, offset:p.o};
+    }), {duration:1800,easing:'linear',fill:'forwards'});
+
+    anim.addEventListener('finish',function(){
+      /* Freeze the final perch explicitly so the feet stay on Sabrina's diagonal mark. */
+      loaderButterfly.style.left=endX+'px';
+      loaderButterfly.style.top=endY+'px';
+      loaderButterfly.style.transform='rotate(51.63deg) scale(.84)';
+      loaderButterfly.style.transformOrigin='50% 84%';
+      loaderButterfly.classList.add('is-at-logo');
+      loader.classList.add('butterfly-landed');
+      if (typeof done==='function') window.setTimeout(done,100);
+    },{once:true});
+  }
+
+  function finishLoader(fast) {
+    if (finished) return;
+    finished = true;
+    if (typingTimer) window.clearInterval(typingTimer);
+    if (soundGate) soundGate.remove();
+    loader.classList.remove('loader-awaiting-sound');
+    loader.classList.add('loader-show-name','loader-show-cross','loader-show-music');
+    window.setTimeout(function () { loader.classList.add('loader-exit'); }, fast ? 20 : 260);
+    window.setTimeout(function () {
+      document.body.style.overflow = '';
+      document.body.classList.add('loader-complete');
+      try { sessionStorage.setItem('sabrinaHomeIntroSeen','true'); } catch(e) {}
+      try { window.localStorage.setItem('sabrinaHomeVisitedV49','true'); } catch(e) {}
+      try { window.dispatchEvent(new CustomEvent('sabrina:loadercomplete')); } catch (e) {}
+    }, fast ? 520 : 900);
+  }
+
+  function startSequence() {
+    if (sequenceStarted) return;
+    sequenceStarted = true;
+    if (soundGate) soundGate.remove();
+    loader.classList.remove('loader-awaiting-sound');
+    const welcome = loader.querySelector('.loader-welcome');
+    const text = 'Welcome to My ePortfolio';
+    let index = 0;
+    /* V67: text begins together with the butterfly flight. Welcome types in while
+       Sabrina Lin fades in almost immediately, so neither waits for landing. */
+    window.setTimeout(function () { loader.classList.add('loader-show-name'); }, 150);
+    window.setTimeout(function () {
+      typingTimer = window.setInterval(function () {
+        index += 1;
+        if (welcome) welcome.textContent = text.slice(0,index);
+        if (index >= text.length) {
+          window.clearInterval(typingTimer);
+          window.setTimeout(function () { loader.classList.add('loader-show-cross'); }, 620);
+          window.setTimeout(function () { loader.classList.add('loader-show-music'); }, 1080);
+          window.setTimeout(function () { finishLoader(false); }, 1850);
+        }
+      }, 34);
+    }, 120);
+  }
+
+  function positionButterflyAtSoundGate() {
+    if (!loaderButterfly || !soundGate || !document.body.contains(soundGate)) return;
+    const g = soundGate.getBoundingClientRect();
+    const bw = loaderButterfly.offsetWidth || 46;
+    const bh = loaderButterfly.offsetHeight || 38;
+    /* V61: Sabrina's red guide places the feet just left of the gate midpoint.
+       These are ratios of the gate itself, so the same composition survives
+       browser zoom, window resizing and mobile widths. */
+    const footX = g.left - g.width * .0356;
+    const footY = g.top + g.height * .516;
+    loaderButterfly.style.position = 'fixed';
+    loaderButterfly.style.left = (footX - bw * .50) + 'px';
+    loaderButterfly.style.top = (footY - bh * .84) + 'px';
+    loaderButterfly.style.bottom = 'auto';
+    loaderButterfly.style.opacity = '1';
+    loaderButterfly.style.zIndex = '80';
+    loaderButterfly.classList.add('is-at-sound-gate');
+  }
+
+  function showSoundGate() {
+    if (sequenceStarted || soundGate) return;
+    loader.classList.add('loader-awaiting-sound');
+    soundGate = document.createElement('button');
+    soundGate.type = 'button';
+    soundGate.className = 'loader-sound-gate';
+    soundGate.innerHTML = '<span class="loader-sound-gate-star">✦</span><span>Enter with sound</span>';
+    soundGate.setAttribute('aria-label','Enter Sabrina Lin ePortfolio with sound');
+    loader.querySelector('.loader-inner').appendChild(soundGate);
+    window.requestAnimationFrame(positionButterflyAtSoundGate);
+    soundGate.addEventListener('animationend', positionButterflyAtSoundGate, {once:true});
+    window.setTimeout(positionButterflyAtSoundGate, 520);
+    soundGate.addEventListener('click', function(event) {
+      event.preventDefault(); event.stopPropagation();
+      try { if (typeof window.SabrinaPlayMagicChime === 'function') window.SabrinaPlayMagicChime(); } catch(e) {}
+      startSequence();
+      flyButterflyToLogo();
+    });
+  }
+
+  /* First try audible autoplay. If the browser blocks it, do not silently finish the
+     intro: wait for one intentional click/tap, then start sound and the full sequence together. */
+  window.setTimeout(function () {
+    try { if (typeof window.SabrinaPlayMagicChime === 'function') window.SabrinaPlayMagicChime(); } catch(e) {}
+    window.setTimeout(function () {
+      const playing = typeof window.SabrinaIsMagicChimePlaying === 'function' && window.SabrinaIsMagicChimePlaying();
+      if (playing) { startSequence(); flyButterflyToLogo(); } else showSoundGate();
+    }, 260);
+  }, 70);
+
+  function refreshLoaderButterflyAnchor() {
+    if (loaderButterfly && loaderButterfly.classList.contains('is-at-sound-gate')) {
+      positionButterflyAtSoundGate();
+      return;
+    }
+    if (loaderButterfly && loaderButterfly.classList.contains('is-at-logo')) {
+      const target = loader.querySelector('.loader-mark-wrap');
+      if (!target) return;
+      const t = target.getBoundingClientRect();
+      const bw = loaderButterfly.offsetWidth || 46;
+      const bh = loaderButterfly.offsetHeight || 38;
+      const footX = t.left + t.width * .222;
+      const footY = t.top + t.height * .282;
+      loaderButterfly.style.position = 'fixed';
+      loaderButterfly.style.left = (footX - bw * .50) + 'px';
+      loaderButterfly.style.top = (footY - bh * .84) + 'px';
+      loaderButterfly.style.transform = 'rotate(51.63deg) scale(.84)';
+      loaderButterfly.style.transformOrigin = '50% 84%';
+    }
+  }
+  window.addEventListener('resize', refreshLoaderButterflyAnchor, {passive:true});
+  window.addEventListener('orientationchange', function(){ window.setTimeout(refreshLoaderButterflyAnchor,80); }, {passive:true});
+
+  loader.addEventListener('click', function(event) {
+    if (finished) return;
+
+    /* Returning visitors may click/tap anywhere to skip the loader immediately. */
+    if (returningVisitor) {
+      event.preventDefault();
+      event.stopPropagation();
+      finishLoader(true);
+      return;
+    }
+
+    /* First visit keeps the V47 experience: a gesture may unlock sound/start
+       the full sequence, but it cannot skip the intro. */
+    if (sequenceStarted) return;
+    if (event.target.closest('.loader-music-proxy') || event.target.closest('.loader-sound-gate')) return;
+    try { if (typeof window.SabrinaPlayMagicChime === 'function') window.SabrinaPlayMagicChime(); } catch(e) {}
+    startSequence();
+    flyButterflyToLogo();
   });
 });
 
@@ -410,6 +580,10 @@ window.addEventListener('DOMContentLoaded', function () {
     return window.__sabrinaSpotifyApiPromise;
   }
 
+  /* Start downloading the Spotify iframe API as soon as deferred main.js executes.
+     On page-to-page navigation this removes an avoidable wait before a persisted ON state can resume. */
+  try { loadSpotifyIframeApi(); } catch (e) {}
+
   window.addEventListener('DOMContentLoaded', function () {
     /* Loading intro: best-effort automatic magic chime. Modern browsers may block audible autoplay;
        if that happens, the first pointer/key interaction during the loader immediately triggers it. */
@@ -469,7 +643,10 @@ window.addEventListener('DOMContentLoaded', function () {
         '<span class="vinyl-disc" aria-hidden="true"><span class="vinyl-shine"></span><span class="vinyl-center"></span></span>',
         '<span class="music-disc-word" aria-hidden="true">MUSIC</span>',
         '<span class="music-disc-state" aria-hidden="true">OFF</span>',
-      '</button>'
+      '</button>',
+      '<span class="music-note-float note-a" aria-hidden="true">♪</span>',
+      '<span class="music-note-float note-b" aria-hidden="true">♫</span>',
+      '<span class="music-note-float note-c" aria-hidden="true">♩</span>'
     ].join('');
     document.body.appendChild(dock);
 
@@ -491,15 +668,48 @@ window.addEventListener('DOMContentLoaded', function () {
     const MUSIC_PREF_KEY = 'sabrinaMusicEnabled';
 
     function readMusicPreference() {
-      try { return window.localStorage.getItem(MUSIC_PREF_KEY) === 'true'; }
+      try {
+        const stored = window.localStorage.getItem(MUSIC_PREF_KEY);
+        if (stored === 'true' || stored === 'false') return stored === 'true';
+      } catch (e) {}
+      try { return document.cookie.split('; ').indexOf(MUSIC_PREF_KEY + '=true') !== -1; }
       catch (e) { return false; }
     }
     function writeMusicPreference(value) {
       try { window.localStorage.setItem(MUSIC_PREF_KEY, value ? 'true' : 'false'); } catch (e) {}
+      try { document.cookie = MUSIC_PREF_KEY + '=' + (value ? 'true' : 'false') + '; path=/; max-age=31536000; SameSite=Lax'; } catch (e) {}
     }
 
+    let actualPlaying = false;
+    let playbackHeartbeat = 0;
+    let recoveryTimer = null;
+    let lastSpotifyPaused = true;
+    let lastSpotifyBuffering = false;
+    let lastPlayRequestAt = 0;
+    function setActualPlaying(value) {
+      actualPlaying = !!value;
+      dock.classList.toggle('is-playing', actualPlaying);
+    }
+    function schedulePlaybackRecovery() {
+      /* Let Spotify buffering settle. Repeated play() calls during buffering were causing
+         the stop/start experience heard on Home and mobile. */
+      if (!enabled || recoveryTimer || lastSpotifyBuffering) return;
+      recoveryTimer = window.setTimeout(function () {
+        recoveryTimer = null;
+        if (enabled && !actualPlaying && lastSpotifyPaused && !lastSpotifyBuffering) requestPlayback(false);
+      }, 3200);
+    }
+    /* Stop the visual playback state when Spotify stops reporting audio, but use a forgiving
+       heartbeat so ordinary mobile buffering does not trigger a restart loop. */
+    window.setInterval(function () {
+      if (actualPlaying && playbackHeartbeat && Date.now() - playbackHeartbeat > 10500) {
+        setActualPlaying(false);
+        if (enabled && lastSpotifyPaused && !lastSpotifyBuffering) schedulePlaybackRecovery();
+      }
+    }, 2400);
+
     function syncUI() {
-      dock.classList.toggle('is-playing', enabled);
+      dock.classList.toggle('is-enabled', enabled);
       toggle.setAttribute('aria-pressed', String(enabled));
       if (state) state.textContent = enabled ? 'ON' : 'OFF';
       /* The loading record controls only the intro magic chime. Keep it independent
@@ -518,11 +728,46 @@ window.addEventListener('DOMContentLoaded', function () {
       if (controllerPromise) return controllerPromise;
       controllerPromise = loadSpotifyIframeApi().then(function (IFrameAPI) {
         return new Promise(function (resolve) {
-          IFrameAPI.createController(host, {width:'100%', height:80, uri:track.spotifyUri, theme:'light'}, function (newController) {
+          IFrameAPI.createController(host, {width:'100%', height:152, uri:track.spotifyUri}, function (newController) {
             controller = newController;
-            controller.addListener('playback_started', function () { dock.classList.add('is-playing'); });
+            const hardenSpotifyIframe = function () {
+              const iframe = dock.querySelector('iframe');
+              if (iframe) {
+                iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
+                iframe.setAttribute('allowfullscreen', '');
+              }
+            };
+            hardenSpotifyIframe();
+            window.setTimeout(hardenSpotifyIframe, 120);
+            window.setTimeout(hardenSpotifyIframe, 480);
+            controller.addListener('ready', function () {
+              hardenSpotifyIframe();
+              /* If the visitor already chose MUSIC ON on the previous page, start at the
+                 very first controller-ready moment instead of waiting for a later retry. */
+              if (enabled) {
+                try { controller.play(); lastPlayRequestAt = Date.now(); } catch (e) {}
+              }
+            });
+            controller.addListener('playback_started', function () {
+              playbackHeartbeat = Date.now();
+              lastSpotifyPaused = false;
+              lastSpotifyBuffering = false;
+              setActualPlaying(true);
+            });
             controller.addListener('playback_update', function (event) {
-              if (event && event.data && event.data.isPaused && !enabled) dock.classList.remove('is-playing');
+              if (!event || !event.data) return;
+              playbackHeartbeat = Date.now();
+              const data = event.data;
+              lastSpotifyPaused = !!data.isPaused;
+              lastSpotifyBuffering = !!data.isBuffering;
+              const nowPlaying = !lastSpotifyPaused && !lastSpotifyBuffering;
+              setActualPlaying(nowPlaying);
+              /* Buffering is allowed to settle naturally. Only a confirmed pause before the
+                 end of the track schedules one gentle resume attempt. */
+              const duration = Number(data.duration || 0);
+              const position = Number(data.position || 0);
+              const ended = duration > 0 && position >= Math.max(0, duration - 1200);
+              if (enabled && lastSpotifyPaused && !lastSpotifyBuffering && !ended) schedulePlaybackRecovery();
             });
             resolve(controller);
           });
@@ -531,17 +776,36 @@ window.addEventListener('DOMContentLoaded', function () {
       return controllerPromise;
     }
 
+    function requestPlayback(force) {
+      if (document.body.classList.contains('page-home') && !document.body.classList.contains('loader-complete')) return;
+      if (!enabled) return;
+      const now = Date.now();
+      if (!force && now - lastPlayRequestAt < 2800) return;
+      lastPlayRequestAt = now;
+      if (controller) {
+        try { controller.play(); } catch(e) {}
+        return;
+      }
+      ensureController().then(function(c){ if (enabled) { try { c.play(); } catch(e) {} } });
+    }
     function turnOn(fromUserGesture, persist) {
       enabled = true;
       if (persist !== false) writeMusicPreference(true);
       syncUI();
-      if (fromUserGesture && document.body.classList.contains('page-home') && !document.body.classList.contains('loader-complete')) playMagicChime();
-      ensureController().then(function(c){ try { c.play(); } catch(e) {} });
+      if (document.body.classList.contains('page-home')) {
+        if (fromUserGesture && !document.body.classList.contains('loader-complete')) {
+          playMagicChime();
+          return;
+        }
+        try { if (typeof window.SabrinaStopMagicChime === 'function') window.SabrinaStopMagicChime(); } catch(e) {}
+      }
+      requestPlayback(true);
     }
     function turnOff(persist) {
       enabled = false;
       if (persist !== false) writeMusicPreference(false);
       if (controller) { try { controller.pause(); } catch(e) {} }
+      setActualPlaying(false);
       syncUI();
     }
 
@@ -575,43 +839,66 @@ window.addEventListener('DOMContentLoaded', function () {
     toggle.addEventListener('click', function (event) {
       event.stopPropagation();
       if (enabled) turnOff(true); else turnOn(true, true);
-      const touchLike = (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
-      if (touchLike) showMusicPanel(true);
+      /* Clicking/tapping the record changes music only. Details appear only when a
+         desktop mouse is genuinely hovering over the record. */
+      hideMusicPanel();
     });
-    dock.addEventListener('mouseenter', function(){ showMusicPanel(false); });
-    dock.addEventListener('mouseleave', function(){ hideMusicPanel(); });
-    dock.addEventListener('focusin', function(){
-      const touchLike = (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
-      showMusicPanel(touchLike);
+    /* V39: the PAGE MUSIC panel is allowed to appear only while the desktop mouse
+       is physically over the circular record button itself. The larger dock/panel
+       area must never trigger it. Touch devices do not have a hover panel. */
+    toggle.addEventListener('pointerenter', function(event){
+      if (!event.pointerType || event.pointerType === 'mouse') showMusicPanel(false);
     });
-    dock.addEventListener('focusout', function(event){ if (!dock.contains(event.relatedTarget)) hideMusicPanel(); });
+    toggle.addEventListener('pointerleave', function(event){
+      if (!event.pointerType || event.pointerType === 'mouse') hideMusicPanel();
+    });
     document.addEventListener('pointerdown', function(event){ if (!dock.contains(event.target)) hideMusicPanel(); }, { passive:true });
 
-    /* Persist the visitor's choice across Home/Foundation/Design/Research/Technology.
-       Browsers may still block audible autoplay after a full navigation, but the site
-       keeps the intended ON state and automatically retries the Spotify controller. */
-    const shouldResumeMusic = readMusicPreference();
+    /* Pre-initialize the Spotify controller while the page is idle. This makes the first
+       ON tap far more reliable on iPhone because play() can use an already-ready controller. */
+    ensureController().catch(function(){});
+
+    /* Persist the visitor's choice across all five pages. ON/OFF is an intent state;
+       the rotating record/notes only begin after Spotify reports real playback. */
+    let shouldResumeMusic = readMusicPreference();
+    if (document.body.classList.contains('page-home') && !document.body.classList.contains('loader-complete')) {
+      /* First Home entry starts quiet after the branded intro. Once the visitor later turns
+         page music ON, that preference persists across Foundation/Design/Research/Technology
+         and back to Home during the same browsing session. */
+      let initialHome = false;
+      try { initialHome = sessionStorage.getItem('sabrinaHomeIntroSeen') !== 'true'; } catch(e) { initialHome = true; }
+      if (initialHome) { shouldResumeMusic = false; writeMusicPreference(false); }
+    }
     enabled = shouldResumeMusic;
     syncUI();
-    function resumePersistedMusic() { if (shouldResumeMusic) turnOn(false, false); }
+    function resumePersistedMusic() {
+      if (!enabled) return;
+      if (document.body.classList.contains('page-home')) {
+        try { if (typeof window.SabrinaStopMagicChime === 'function') window.SabrinaStopMagicChime(); } catch(e) {}
+      }
+      ensureController().then(function(c){
+        if (!enabled) return;
+        try { c.play(); lastPlayRequestAt = Date.now(); } catch(e) { requestPlayback(true); }
+      }).catch(function(){ requestPlayback(true); });
+    }
     if (shouldResumeMusic && document.body.classList.contains('page-home') && !document.body.classList.contains('loader-complete')) {
       window.addEventListener('sabrina:loadercomplete', resumePersistedMusic, { once:true });
-    } else {
+    } else if (shouldResumeMusic) {
       resumePersistedMusic();
     }
 
-    /* Some mobile browsers block audible autoplay after a full-page navigation even
-       when the visitor previously chose ON. Keep the ON state, auto-attempt playback,
-       and retry on the first gesture of the new page if the browser requires it. */
-    if (shouldResumeMusic) {
-      const retryPersistedPlayback = function () {
-        if (enabled) ensureController().then(function(c){ try { c.play(); } catch(e) {} });
-        document.removeEventListener('pointerdown', retryPersistedPlayback, true);
-        document.removeEventListener('keydown', retryPersistedPlayback, true);
-      };
-      document.addEventListener('pointerdown', retryPersistedPlayback, true);
-      document.addEventListener('keydown', retryPersistedPlayback, true);
-    }
+    /* Safari/Chrome may block audible playback after a full navigation. Do not discard
+       the retry after one failed touch — keep retrying on user gestures until playback
+       actually starts or the visitor turns Music OFF. */
+    const retryPersistedPlayback = function () {
+      if (enabled && !actualPlaying && !lastSpotifyBuffering) requestPlayback(false);
+    };
+    document.addEventListener('pointerdown', retryPersistedPlayback, true);
+    document.addEventListener('touchstart', retryPersistedPlayback, {capture:true, passive:true});
+    document.addEventListener('keydown', retryPersistedPlayback, true);
+    window.addEventListener('pageshow', retryPersistedPlayback);
+    window.addEventListener('focus', retryPersistedPlayback);
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) retryPersistedPlayback(); });
   });
 })();
 
@@ -651,3 +938,123 @@ window.addEventListener('DOMContentLoaded', function () {
     }, { passive:true });
   }
 });
+
+
+/* =========================================================
+   V70 — v69 baseline: tiny right perch adjustment; Home flies down from upper-left, makes one loop, then goes directly to the name.
+   Flight route is preserved. Landing uses the butterfly's lower body/feet as
+   the anchor, then aligns its brown body axis to the measured red-line angle.
+   The final anchor is recomputed from the target element after resize/zoom,
+   orientation changes, font loading, and the name-entry animation.
+   ========================================================= */
+(function(){
+  'use strict';
+  let hasFlown=false;
+  const HOME_ROTATION=59.05;
+  const HOME_SCALE=.86;
+
+  function homeGeometry(){
+    const butterfly=document.getElementById('home-butterfly');
+    const target=document.querySelector('.hero-name-sabrina');
+    const stage=document.querySelector('.hero-name-stage');
+    if(!butterfly || !target || !stage) return null;
+    const t=target.getBoundingClientRect();
+    const s=stage.getBoundingClientRect();
+    const bw=butterfly.offsetWidth || 46;
+    const bh=butterfly.offsetHeight || 38;
+    /* Measured from Sabrina's final Home red guide: the feet sit on the
+       upper-left S stroke at 8.6% across and 34.5% down the Sabrina word box. */
+    const footViewportX=t.left + t.width*.120;
+    const footViewportY=t.top + t.height*.215;
+    return {butterfly,target,stage,t,s,bw,bh,footViewportX,footViewportY,
+      left:footViewportX-s.left-bw*.50,
+      top:footViewportY-s.top-bh*.84};
+  }
+
+  function placeHomeButterfly(){
+    const g=homeGeometry();
+    if(!g || !g.butterfly.classList.contains('is-landed')) return;
+    const b=g.butterfly;
+    b.style.position='absolute';
+    b.style.left=g.left+'px';
+    b.style.top=g.top+'px';
+    b.style.opacity='1';
+    b.style.transformOrigin='50% 84%';
+    b.style.transform='rotate('+HOME_ROTATION+'deg) scale('+HOME_SCALE+')';
+    b.style.zIndex='8';
+  }
+
+  function flyHomeButterfly(){
+    if(hasFlown) return;
+    const g=homeGeometry();
+    if(!g) return;
+    hasFlown=true;
+    const butterfly=g.butterfly;
+    const vw=window.innerWidth;
+    const vh=window.innerHeight;
+    const endX=g.footViewportX-g.bw*.50;
+    const endY=g.footViewportY-g.bh*.84;
+
+    butterfly.classList.remove('is-landed');
+    butterfly.style.position='fixed';
+    butterfly.style.left='-58px';
+    butterfly.style.top='12px';
+    butterfly.style.opacity='1';
+    butterfly.style.transformOrigin='50% 84%';
+    butterfly.style.transform='rotate(10deg) scale(.80)';
+    butterfly.style.zIndex='80';
+
+    if(!butterfly.animate){
+      butterfly.classList.add('is-landed');
+      placeHomeButterfly();
+      return;
+    }
+
+    /* V70: descend from the upper-left, complete ONE loop, then fly directly
+       to Sabrina's S. The former lower-page sweep near the philosophy teaser is removed. */
+    const approachX = endX - Math.min(72, vw*.05);
+    const approachY = endY - Math.min(34, vh*.035);
+    const frames=[
+      {x:-58,                 y:12,                         r:12,  sc:.78, o:0},
+      {x:vw*.08,              y:vh*.045,                    r:15,  sc:.84, o:.10},
+      {x:vw*.17,              y:vh*.115,                    r:18,  sc:.90, o:.20},
+      {x:vw*.235,             y:vh*.185,                    r:16,  sc:.96, o:.30},
+      {x:vw*.205,             y:vh*.250,                    r:5,   sc:1.00,o:.40},
+      {x:vw*.135,             y:vh*.258,                    r:-8,  sc:1.02,o:.50},
+      {x:vw*.115,             y:vh*.205,                    r:-14, sc:.98, o:.59},
+      {x:vw*.165,             y:vh*.170,                    r:-4,  sc:1.00,o:.68},
+      {x:approachX,           y:approachY,                  r:22,  sc:.94, o:.84},
+      {x:endX,                y:endY,                       r:HOME_ROTATION, sc:HOME_SCALE,o:1}
+    ];
+
+    const anim=butterfly.animate(frames.map(function(p){
+      return {left:p.x+'px',top:p.y+'px',transform:'rotate('+p.r+'deg) scale('+p.sc+')',opacity:p.o===0?0:1,offset:p.o};
+    }),{duration:2100,easing:'linear',fill:'forwards'});
+
+    anim.addEventListener('finish',function(){
+      anim.cancel();
+      butterfly.classList.add('is-landed');
+      /* Recalculate now that Sabrina's own name-entry animation has finished. */
+      placeHomeButterfly();
+    },{once:true});
+  }
+
+  function refresh(){
+    if(!hasFlown) return;
+    window.requestAnimationFrame(placeHomeButterfly);
+  }
+
+  window.addEventListener('sabrina:loadercomplete',flyHomeButterfly,{once:true});
+  if(document.body.classList.contains('loader-complete')) window.setTimeout(flyHomeButterfly,60);
+  window.addEventListener('resize',refresh,{passive:true});
+  window.addEventListener('orientationchange',function(){window.setTimeout(refresh,90);},{passive:true});
+  document.querySelectorAll('.hero-name-part').forEach(function(el){el.addEventListener('animationend',refresh);});
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(refresh).catch(function(){});
+  if(window.ResizeObserver){
+    const ro=new ResizeObserver(refresh);
+    const target=document.querySelector('.hero-name-sabrina');
+    const stage=document.querySelector('.hero-name-stage');
+    if(target) ro.observe(target);
+    if(stage) ro.observe(stage);
+  }
+})();

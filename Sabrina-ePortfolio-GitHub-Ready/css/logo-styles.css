@@ -455,3 +455,82 @@ body.brand-compact .brand-animated:focus-within .site-logo { transform: scale(1)
     transform:translateY(-43%) !important;
   }
 }
+
+
+/* =========================================================
+   REFINEMENT V36 — HEADER MINI CROSS ONLY
+   Fine warm-brown silhouette with a narrow pearl highlight; no animation.
+   ========================================================= */
+.site-header .brand-with-logo::before {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  background:
+    linear-gradient(90deg,transparent 0 7%,rgba(155,112,75,.18) 10%,#9b704b 18% 82%,rgba(155,112,75,.18) 90%,transparent 93%) center 43%/100% 2.05px no-repeat,
+    linear-gradient(180deg,transparent 0 3%,rgba(155,112,75,.16) 6%,#9b704b 12% 93%,rgba(155,112,75,.16) 97%,transparent 100%) center/2.05px 100% no-repeat,
+    linear-gradient(90deg,transparent 0 24%,rgba(255,253,248,.94) 31% 69%,transparent 76%) center 43%/100% .62px no-repeat,
+    linear-gradient(180deg,transparent 0 18%,rgba(255,253,248,.94) 24% 88%,transparent 94%) center/.62px 100% no-repeat !important;
+  filter:drop-shadow(0 0 1.2px rgba(255,255,255,.64)) drop-shadow(0 1px 1.8px rgba(121,82,52,.13)) !important;
+  opacity:.98 !important;
+  animation:none !important;
+}
+.site-header .brand-with-logo::after { content:none !important; display:none !important; }
+
+
+/* =========================================================
+   REFINEMENT V39 — HEADER MINI CROSS ONLY
+   Jewelry-like warm brown + pearl white with a restrained gold accent.
+   Same treatment on all five pages; mobile keeps the same design at smaller scale.
+   ========================================================= */
+.site-header .brand-with-logo::before {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  background:
+    radial-gradient(circle at 50% 43%,rgba(255,255,252,.98) 0 8%,rgba(244,219,164,.72) 12%,transparent 27%),
+    linear-gradient(90deg,transparent 0 7%,rgba(193,153,84,.34) 10%,#b58a47 15%,#9d7651 22% 78%,#b58a47 85%,rgba(193,153,84,.30) 90%,transparent 93%) center 43%/100% 2.25px no-repeat,
+    linear-gradient(180deg,transparent 0 3%,rgba(193,153,84,.30) 6%,#b58a47 10%,#9d7651 16% 92%,#b58a47 95%,transparent 100%) center/2.25px 100% no-repeat,
+    linear-gradient(90deg,transparent 0 24%,rgba(255,254,249,.96) 31% 69%,transparent 76%) center 43%/100% .62px no-repeat,
+    linear-gradient(180deg,transparent 0 18%,rgba(255,254,249,.96) 24% 88%,transparent 94%) center/.62px 100% no-repeat !important;
+  filter:
+    drop-shadow(0 0 1.2px rgba(255,255,255,.76))
+    drop-shadow(0 0 3px rgba(214,174,96,.22))
+    drop-shadow(0 1px 1.8px rgba(121,82,52,.12)) !important;
+  opacity:.99 !important;
+  animation:brandJewelGlowV39 3.2s ease-in-out infinite !important;
+}
+.site-header .brand-with-logo::after {
+  content:"✦" !important;
+  display:block !important;
+  position:absolute !important;
+  left:calc(var(--sl-logo-size) + 1px) !important;
+  top:calc(50% - 8px) !important;
+  font-size:6px !important;
+  line-height:1 !important;
+  color:#d8b56d !important;
+  text-shadow:0 0 3px rgba(255,255,255,.96),0 0 6px rgba(220,181,103,.52) !important;
+  pointer-events:none !important;
+  opacity:.78 !important;
+  animation:brandJewelSparkV39 3.2s ease-in-out infinite !important;
+}
+@keyframes brandJewelGlowV39 {
+  0%,100% { filter:drop-shadow(0 0 1px rgba(255,255,255,.66)) drop-shadow(0 0 2px rgba(214,174,96,.16)); }
+  50% { filter:drop-shadow(0 0 1.5px rgba(255,255,255,.92)) drop-shadow(0 0 4.5px rgba(214,174,96,.32)); }
+}
+@keyframes brandJewelSparkV39 {
+  0%,100% { opacity:.42; transform:scale(.82) rotate(0deg); }
+  50% { opacity:1; transform:scale(1.18) rotate(18deg); }
+}
+@media (max-width:600px) {
+  .site-header .brand-with-logo::after {
+    left:calc(var(--sl-logo-size) - 1px) !important;
+    top:calc(50% - 6px) !important;
+    font-size:5px !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-header .brand-with-logo::before,
+  .site-header .brand-with-logo::after { animation:none !important; }
+}
