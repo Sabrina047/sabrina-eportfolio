@@ -985,28 +985,19 @@ window.addEventListener('DOMContentLoaded', function () {
   }
 
   function flyHomeButterfly(){
-    if(hasFlown) return;
-    const g=homeGeometry();
-    if(!g) return;
-    hasFlown=true;
-    const butterfly=g.butterfly;
-    const vw=window.innerWidth;
-    const vh=window.innerHeight;
-    const endX=g.footViewportX-g.bw*.50;
-    const endY=g.footViewportY-g.bh*.84;
+  if(hasFlown) return;
 
-    butterfly.classList.remove('is-landed');
-    butterfly.style.position='fixed';
-    butterfly.style.left='-58px';
-    butterfly.style.top='12px';
-    butterfly.style.opacity='1';
-    butterfly.style.transformOrigin='50% 84%';
-    butterfly.style.transform='rotate(10deg) scale(.80)';
-    butterfly.style.zIndex='80';
+  const g=homeGeometry();
+  if(!g) return;
 
-    if(!butterfly.animate){
-      butterfly.classList.add('is-landed');
-      placeHomeButterfly();
+  hasFlown=true;
+
+  const butterfly=g.butterfly;
+
+  butterfly.classList.add('is-landed');
+
+  placeHomeButterfly();
+}
       return;
     }
 
