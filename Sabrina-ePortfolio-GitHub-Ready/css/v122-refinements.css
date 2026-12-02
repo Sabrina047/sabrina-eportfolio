@@ -1,0 +1,33 @@
+/* V122: requested visual refinements only. V121 interaction code is unchanged. */
+/* Foundation section navigation: no enclosing frame, one unobtrusive rail. */
+body.page-foundation .foundation-quicknav{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:10px 0 10px 15px!important;gap:5px!important;overflow:visible!important}
+body.page-foundation .foundation-quicknav::before{left:0!important;width:2px!important;top:12px!important;bottom:12px!important}
+body.page-foundation .foundation-quicknav .foundation-quicknav-progress{display:none!important}
+body.page-foundation .foundation-quicknav a,body.page-foundation .foundation-quicknav a:is(:hover,:focus-visible,.is-current){width:max-content!important;min-width:0!important;min-height:36px!important;padding:6px 4px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transition:transform .22s ease,color .22s ease,text-shadow .22s ease!important}
+body.page-foundation .foundation-quicknav a b{font-size:clamp(14px,1.05vw,17px)!important;font-weight:500!important;line-height:1.4!important;letter-spacing:.005em!important;white-space:nowrap!important}
+body.page-foundation .foundation-quicknav a.is-current b{font-weight:700!important}
+body.page-foundation .foundation-quicknav a:is(:hover,:focus-visible){transform:translateX(3px) translateY(-2px) scale(1.055)!important;text-shadow:0 1px 0 #fff,0 3px 7px #9a765b40!important;color:#825c3b!important}
+@media(max-width:900px){body.page-foundation .foundation-quicknav{padding:5px 8px!important;gap:10px!important;overflow-x:auto!important}body.page-foundation .foundation-quicknav::before{display:none!important}body.page-foundation .foundation-quicknav a b{font-size:14px!important}}
+/* Home: replace only the six small label backgrounds. */
+.page-home .home-hero-upgraded .hero-copy-upgraded .highlight-divider span:nth-child(n){background:linear-gradient(125deg,#fffefa 0%,#fdf9f5 42%,#fcf1f3 100%)!important;border-color:#eee1df!important}
+/* The original main button fills remain, with a smooth gradient sweep on interaction. */
+.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action:nth-child(n){background-size:165% 165%!important;background-position:12% 45%!important;transition:background-position .52s ease,transform .22s ease,box-shadow .22s ease,border-color .22s ease!important}
+.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action:nth-child(n):is(:hover,:focus-visible){background-position:92% 60%!important}
+.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action:nth-child(n):active{background-position:100% 100%!important;animation:v122ButtonFlow .42s ease-out both!important}
+@keyframes v122ButtonFlow{from{background-position:12% 45%}to{background-position:100% 100%}}
+/* Keep the SL cross itself stationary. Only its central point glows. */
+body .site-header .brand-with-logo::after{content:""!important;display:block!important;position:absolute!important;left:70px!important;top:calc(50% - 1px)!important;width:4px!important;height:4px!important;border-radius:50%!important;transform:translate(-50%,-50%)!important;background:#fff9e6!important;box-shadow:0 0 3px #fff6cf,0 0 5px #e9be69!important;pointer-events:none!important;animation:v122CrossGlow 2.3s ease-in-out infinite!important;z-index:2!important}
+@keyframes v122CrossGlow{0%,100%{opacity:.65;box-shadow:0 0 2px #fff6cf,0 0 4px #e9be69}50%{opacity:1;box-shadow:0 0 4px 2px #fff9de,0 0 8px 2px #eac37b88}}
+/* The top navigation star stays visible, but no longer twinkles. */
+body .site-header .main-nav a[aria-current='page']::before{animation:none!important;opacity:1!important;filter:none!important;text-shadow:none!important}
+/* Four individual, low-saturation work-button gradients. */
+body.page-foundation .artifact-showcase-card:nth-child(1) .artifact-work-button{background:linear-gradient(120deg,#fffdf9,#f9f1e5 42%,#f1ebf8 100%)!important}
+body.page-foundation .artifact-showcase-card:nth-child(2) .artifact-work-button{background:linear-gradient(120deg,#fdf9fa,#f6eaf0 48%,#efe9f6 100%)!important}
+body.page-foundation .artifact-showcase-card:nth-child(3) .artifact-work-button{background:linear-gradient(120deg,#fcfbff,#eee8f6 52%,#f8f3e9 100%)!important}
+body.page-foundation .artifact-showcase-card:nth-child(4) .artifact-work-button{background:linear-gradient(120deg,#f7f1fa,#f9eef1 52%,#fcf7eb 100%)!important}
+/* Copy the exact established Home card gradients to the four inner pages. */
+body:not(.page-home) .explore-learning-block .portfolio-item:nth-child(1) :is(.flip-control,.flip-back){background:linear-gradient(145deg,#fffefd,#fcf7ee 43%,#f8efdf 100%)!important}
+body:not(.page-home) .explore-learning-block .portfolio-item:nth-child(2) :is(.flip-control,.flip-back){background:linear-gradient(145deg,#fffefd,#fdf4f3 43%,#f8e9ed 100%)!important}
+body:not(.page-home) .explore-learning-block .portfolio-item:nth-child(3) :is(.flip-control,.flip-back){background:linear-gradient(145deg,#fffefd,#faf4ef 48%,#f7eeee 100%)!important}
+body:not(.page-home) .explore-learning-block .portfolio-item:nth-child(4) :is(.flip-control,.flip-back){background:linear-gradient(145deg,#fffefd,#fdf5e8 45%,#f9efea 100%)!important}
+@media(prefers-reduced-motion:reduce){body .site-header .brand-with-logo::after{animation:none!important;opacity:1!important}body.page-foundation .foundation-quicknav a,.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action:nth-child(n){transition:none!important;animation:none!important}}

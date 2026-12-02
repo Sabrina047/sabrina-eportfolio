@@ -1,0 +1,215 @@
+/* =========================================================
+   V111 — targeted refinement requested by Sabrina.
+   Scope only: selected-learning visual system, Home framed
+   sections below My Direction, header brand spacing, and
+   reliable portfolio arrow navigation. Existing JS behavior
+   and all other page layouts remain intact.
+   ========================================================= */
+:root{
+  --v111-cream:#fbf7ef;
+  --v111-cream-deep:#f5ecdc;
+  --v111-pink:#f4dfe7;
+  --v111-lilac:#e9e0f4;
+  --v111-gold:#b98134;
+  --v111-ink:#4b372e;
+}
+
+/* 3 — Brand spacing: breathe between SL, cross, and name block.
+   Keep ePortfolio centered directly below SABRINA LIN. */
+.site-header,
+.site-header.is-compact{
+  grid-template-columns:minmax(380px,470px) minmax(0,1fr) !important;
+}
+.site-header .brand,
+.site-header.is-compact .brand,
+body.brand-compact .brand-animated{
+  gap:34px !important;
+  min-width:345px !important;
+  justify-content:flex-start !important;
+}
+.site-header .site-logo,
+.site-header.is-compact .site-logo,
+body.brand-compact .brand-animated .site-logo{
+  width:70px !important;
+  height:70px !important;
+}
+.site-header .brand-copy,
+.site-header.is-compact .brand-copy,
+body.brand-compact .brand-animated .brand-copy{
+  width:230px !important;
+  max-width:230px !important;
+  align-items:center !important;
+  text-align:center !important;
+  overflow:visible !important;
+}
+.site-header .brand-name{
+  width:100% !important;
+  text-align:center !important;
+  letter-spacing:.072em !important;
+  line-height:1.02 !important;
+}
+.site-header .brand-note{
+  width:100% !important;
+  margin-top:8px !important;
+  text-align:center !important;
+  letter-spacing:.25em !important;
+}
+.site-header .brand-with-logo::before{
+  left:76px !important;
+  top:50% !important;
+  width:20px !important;
+  height:16px !important;
+  transform:translateY(-50%) !important;
+}
+
+/* 1 — Unified Explore My Learning cards: white/cream first,
+   with restrained photo-3 inspired pink/lilac/yellow accents. */
+#explore-learning .portfolio-grid,
+.explore-learning-block .portfolio-grid{
+  gap:clamp(16px,1.5vw,25px) !important;
+}
+#explore-learning .portfolio-item,
+.explore-learning-block .portfolio-item{
+  position:relative !important;
+  isolation:isolate !important;
+  aspect-ratio:1/1 !important;
+  border-radius:26px !important;
+}
+#explore-learning .flip-control,
+.explore-learning-block .flip-control{
+  position:relative !important;
+  z-index:1 !important;
+  border-radius:26px !important;
+  border:1px solid rgba(185,144,87,.20) !important;
+  box-shadow:0 13px 30px rgba(79,56,33,.065), 0 0 28px rgba(243,226,233,.07) !important;
+  background:linear-gradient(148deg,#ffffff 0%,#fffefa 67%,#f8f1e5 100%) !important;
+}
+#explore-learning .portfolio-item:nth-child(1) .flip-control,
+.explore-learning-block .portfolio-item:nth-child(1) .flip-control{
+  background:linear-gradient(148deg,#ffffff 0%,#fffefa 70%,#f8f0de 100%) !important;
+}
+#explore-learning .portfolio-item:nth-child(2) .flip-control,
+.explore-learning-block .portfolio-item:nth-child(2) .flip-control{
+  background:linear-gradient(148deg,#ffffff 0%,#fffefa 72%,rgba(244,223,231,.38) 100%) !important;
+}
+#explore-learning .portfolio-item:nth-child(3) .flip-control,
+.explore-learning-block .portfolio-item:nth-child(3) .flip-control{
+  background:linear-gradient(148deg,#ffffff 0%,#fffefa 72%,rgba(233,224,244,.42) 100%) !important;
+}
+#explore-learning .portfolio-item:nth-child(4) .flip-control,
+.explore-learning-block .portfolio-item:nth-child(4) .flip-control{
+  background:linear-gradient(148deg,#ffffff 0%,#fffefa 72%,#f8efdd 100%) !important;
+}
+#explore-learning .flip-face,
+.explore-learning-block .flip-face{
+  padding:26px 22px 58px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+}
+#explore-learning .flip-front::before,
+.explore-learning-block .flip-front::before{
+  width:78px !important;
+  height:78px !important;
+  margin:0 auto 16px !important;
+  border-radius:50% !important;
+  background-size:51px 51px !important;
+  background-color:#faf2df !important;
+  box-shadow:inset 0 0 0 1px rgba(182,135,70,.10),0 9px 23px rgba(91,63,33,.06) !important;
+}
+#explore-learning .portfolio-item:nth-child(2) .flip-front::before,
+.explore-learning-block .portfolio-item:nth-child(2) .flip-front::before{
+  background-color:rgba(248,222,231,.68) !important;
+}
+#explore-learning .portfolio-item:nth-child(3) .flip-front::before,
+.explore-learning-block .portfolio-item:nth-child(3) .flip-front::before{
+  background-color:rgba(233,222,246,.72) !important;
+}
+#explore-learning .portfolio-item:nth-child(4) .flip-front::before,
+.explore-learning-block .portfolio-item:nth-child(4) .flip-front::before{
+  background-color:rgba(250,239,215,.86) !important;
+}
+#explore-learning .flip-number,
+.explore-learning-block .flip-number{
+  margin:0 0 10px !important;
+  color:#775238 !important;
+  font:700 18px/1 Georgia,'Times New Roman',serif !important;
+}
+#explore-learning .flip-title,
+.explore-learning-block .flip-title{
+  margin:0 0 10px !important;
+  font:700 clamp(20px,1.55vw,25px)/1.12 Georgia,'Times New Roman',serif !important;
+}
+#explore-learning .flip-caption,
+.explore-learning-block .flip-caption{
+  max-width:225px !important;
+  margin:0 auto !important;
+  font-size:13.5px !important;
+  line-height:1.45 !important;
+}
+#explore-learning .flip-back,
+.explore-learning-block .flip-back{
+  background:linear-gradient(150deg,#ffffff 0%,#fffdf8 68%,rgba(245,236,220,.88) 100%) !important;
+}
+#explore-learning .flip-control:hover,
+.explore-learning-block .flip-control:hover,
+#explore-learning .flip-control:focus-visible,
+.explore-learning-block .flip-control:focus-visible{
+  transform:translateY(-4px) !important;
+  border-color:rgba(184,137,69,.38) !important;
+  box-shadow:0 18px 38px rgba(78,55,33,.10),0 0 30px rgba(236,222,244,.10) !important;
+}
+
+/* 4 — Keep arrow physically above the 3D flip surface. */
+#explore-learning .portfolio-link,
+.explore-learning-block .portfolio-link{
+  z-index:999 !important;
+  pointer-events:auto !important;
+  transform:translateZ(220px) !important;
+  -webkit-transform:translateZ(220px) !important;
+  touch-action:manipulation !important;
+  cursor:pointer !important;
+}
+#explore-learning .portfolio-link:hover,
+.explore-learning-block .portfolio-link:hover{
+  transform:translateX(3px) translateZ(220px) scale(1.04) !important;
+  -webkit-transform:translateX(3px) translateZ(220px) scale(1.04) !important;
+}
+
+/* 2 — Home: preserve white/cream base but restore soft layered
+   pink/lilac atmosphere to framed content from My Direction down. */
+.page-home .direction-band,
+.page-home .home-philosophy-teaser,
+.page-home .home-reflection{
+  position:relative !important;
+  isolation:isolate !important;
+  border:1px solid rgba(194,157,122,.20) !important;
+  background:linear-gradient(118deg,#fffefa 0%,#fffdfa 50%,rgba(248,240,227,.86) 72%,rgba(245,224,232,.25) 88%,rgba(232,222,245,.20) 100%) !important;
+  box-shadow:
+    0 13px 30px rgba(80,57,34,.055),
+    -10px 8px 32px rgba(244,220,230,.10),
+    12px 8px 34px rgba(229,219,243,.10) !important;
+}
+.page-home .direction-track span,
+.page-home .home-philosophy-actions .mini-action,
+.page-home .experience-line span{
+  border-color:rgba(185,144,87,.18) !important;
+  background:linear-gradient(130deg,#fffefa 0%,#fbf6ed 75%,rgba(245,222,231,.20) 90%,rgba(232,222,245,.16) 100%) !important;
+}
+.page-home #explore-learning .flip-control{
+  box-shadow:0 13px 30px rgba(79,56,33,.06),-8px 8px 24px rgba(244,220,230,.08),8px 8px 26px rgba(231,221,244,.08) !important;
+}
+
+@media(max-width:1080px){
+  .site-header,.site-header.is-compact{grid-template-columns:minmax(315px,360px) minmax(0,1fr) !important;}
+  .site-header .brand,.site-header.is-compact .brand,body.brand-compact .brand-animated{gap:26px !important;min-width:300px !important;}
+  .site-header .brand-copy,.site-header.is-compact .brand-copy,body.brand-compact .brand-animated .brand-copy{width:200px !important;max-width:200px !important;}
+  .site-header .brand-with-logo::before{left:71px !important;}
+}
+@media(max-width:760px){
+  .site-header .brand,.site-header.is-compact .brand,body.brand-compact .brand-animated{min-width:0 !important;gap:12px !important;}
+  .site-header .site-logo,.site-header.is-compact .site-logo,body.brand-compact .brand-animated .site-logo{width:48px !important;height:48px !important;}
+  .site-header .brand-with-logo::before{left:49px !important;width:15px !important;height:12px !important;}
+  .site-header .brand-copy,.site-header.is-compact .brand-copy,body.brand-compact .brand-animated .brand-copy{display:none !important;}
+  #explore-learning .flip-front::before,.explore-learning-block .flip-front::before{width:64px !important;height:64px !important;background-size:44px 44px !important;}
+}

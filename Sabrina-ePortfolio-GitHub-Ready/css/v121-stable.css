@@ -1,0 +1,168 @@
+/* V118: only requested changes. */
+.page-home .home-hero-upgraded .hero-copy-upgraded .highlight-divider span:nth-child(n){background:linear-gradient(125deg,#fffefa 0%,#f6efe3 100%)!important;border-color:#e9ddca!important}
+.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action:nth-child(n){background:linear-gradient(120deg,#faedf0 0%,#f2edf7 48%,#f8f0e3 100%)!important;border:1px solid #c6a56c!important;box-shadow:0 3px 9px #9b74491a!important;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important;position:relative!important;transform:none!important}
+.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action:nth-child(n):is(:hover,:focus-visible){transform:translateY(-4px) scale(1.035)!important;box-shadow:0 9px 16px #946c3e26,0 3px 0 #bc995c55!important;border-color:#b68d48!important;filter:none!important;z-index:3!important}
+.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action:nth-child(n):active{transform:translateY(0) scale(.99)!important;box-shadow:0 2px 4px #946c3e22!important}
+@media(min-width:901px){.page-home .home-hero.home-hero-upgraded>.hero-visual-column{height:var(--v118-photo-height,100%)!important;align-self:start!important}.page-home .home-hero-upgraded .hero-visual-column .portrait-art{object-position:center 52%!important}}
+/* Native disclosure, recognizable action, not a different layout. */
+body .reference-details summary{cursor:pointer!important;transition:background .2s ease!important;padding-right:20px!important}
+body .reference-details summary:hover,body .reference-details summary:focus-visible{background:#f7efe4!important}
+body .reference-details summary::after{content:'+'!important;display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;border:1px solid #c8a874!important;border-radius:50%!important;background:#fffaf2!important;color:#876132!important;font:24px/1 Georgia,serif!important}
+body .reference-details[open] summary::after{content:'\2212'!important}
+body .reference-details .reference-hint{color:#805d35!important;text-decoration:underline!important;text-underline-offset:3px!important}
+/* Stable native link hit area, separate from 3D button. */
+body .explore-learning-block .portfolio-item{isolation:isolate!important;position:relative!important}
+body .explore-learning-block .portfolio-item .portfolio-link{z-index:1001!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+@media(prefers-reduced-motion:reduce){.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action{transition:none!important}}
+
+
+/* V119: requested footer and six highlight colors only. */
+body .site-footer .footer-inner{
+  width:min(calc(100% - 40px),940px)!important;
+  max-width:940px!important;
+  margin-inline:auto!important;
+  justify-content:center!important;
+  gap:12px!important;
+  padding:12px 14px!important;
+}
+body .site-footer .footer-inner .contact-link,
+body .site-footer .footer-inner .copyright{
+  padding-left:12px!important;
+  gap:6px!important;
+}
+body .site-footer .footer-inner .contact-icon{
+  color:#ae9275!important;
+}
+body .site-footer .footer-inner .contact-icon svg{
+  color:inherit!important;
+}
+@media(max-width:900px){
+  body .site-footer .footer-inner{width:calc(100% - 24px)!important;gap:10px 15px!important;flex-wrap:wrap!important;overflow:visible!important;}
+  body .site-footer .footer-inner .contact-link,body .site-footer .footer-inner .copyright{padding-left:0!important;border-left:0!important;}
+}
+.page-home .home-hero-upgraded .hero-copy-upgraded .highlight-divider span:nth-child(1){background:linear-gradient(125deg,#fffdf9 0%,#f6eee4 48%,#f0ebf6 100%)!important;border-color:#e9dfe9!important}
+.page-home .home-hero-upgraded .hero-copy-upgraded .highlight-divider span:nth-child(2){background:linear-gradient(125deg,#fffdfb 0%,#f7edf0 48%,#f1edf7 100%)!important;border-color:#e9dfe9!important}
+.page-home .home-hero-upgraded .hero-copy-upgraded .highlight-divider span:nth-child(3){background:linear-gradient(125deg,#fffdf9 0%,#f7f1e1 48%,#f1ecf7 100%)!important;border-color:#e9dfe9!important}
+.page-home .home-hero-upgraded .hero-copy-upgraded .highlight-divider span:nth-child(4){background:linear-gradient(125deg,#fffefa 0%,#eff1e8 48%,#f1ebf6 100%)!important;border-color:#e9dfe9!important}
+.page-home .home-hero-upgraded .hero-copy-upgraded .highlight-divider span:nth-child(5){background:linear-gradient(125deg,#fffdfb 0%,#f7eee9 48%,#efeaf6 100%)!important;border-color:#e9dfe9!important}
+.page-home .home-hero-upgraded .hero-copy-upgraded .highlight-divider span:nth-child(6){background:linear-gradient(125deg,#fffdfa 0%,#eeeef5 48%,#f2eaf6 100%)!important;border-color:#e9dfe9!important}
+
+/* V120: only requested layout and colors. */
+body .site-footer{padding:0 0 18px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+body .site-footer .footer-inner{
+ width:var(--footer-span,calc(100% - 8vw))!important;max-width:none!important;
+ margin-left:var(--footer-start,4vw)!important;margin-right:0!important;
+ justify-content:space-between!important;gap:clamp(15px,2vw,30px)!important;
+ padding:12px 0!important;min-height:64px!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;flex-wrap:wrap!important;
+}
+body .site-footer .footer-inner .contact-link,body .site-footer .footer-inner .copyright{border:0!important;padding:0!important;gap:8px!important}
+@media(max-width:900px){body .site-footer .footer-inner{width:calc(100% - 40px)!important;margin-inline:20px!important;justify-content:center!important;gap:13px 20px!important}}
+/* Keep the player where the original site placed it: fixed at the lower right. */
+body .music-disc-dock:not(.cards-in-view){left:auto!important}
+body .music-disc-dock .music-note-float{pointer-events:none!important}
+
+/* Match the photo's right gutter to the copy's left gutter. Retain actual portrait. */
+@media(min-width:901px){
+ .page-home .home-hero.home-hero-upgraded{background:linear-gradient(105deg,#fffdfa 0%,#fff8f1 56%,#fffaf6 100%)!important}
+ .page-home .home-hero.home-hero-upgraded>.hero-visual-column{width:calc(100% - clamp(28px,9.5vw,160px))!important;margin:24px clamp(28px,9.5vw,160px) 0 0!important;height:max(300px,calc(var(--v118-photo-height,500px) - 26px))!important;align-self:start!important;justify-self:start!important}
+ .page-home .home-hero-upgraded .hero-visual-column .portrait-art{object-fit:cover!important;object-position:center 47%!important}
+ .page-home .home-hero-upgraded .hero-name{font-size:clamp(52px,5.65vw,94px)!important}
+}
+@media(max-width:900px){
+ .page-home .home-hero.home-hero-upgraded>.hero-visual-column{width:calc(100% - 2 * max(20px,5vw))!important;margin:0 auto 22px!important;height:clamp(260px,64vw,510px)!important;justify-self:center!important}
+ .page-home .home-hero-upgraded .hero-name{font-size:clamp(51px,9.5vw,80px)!important}
+}
+/* More rose and buttercream, retaining a trace of lilac and the gold outline. */
+.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action:nth-child(1){background:linear-gradient(112deg,#f8e5eb 0%,#faecec 34%,#f9efd9 76%,#f6efea 100%)!important}
+.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action:nth-child(2){background:linear-gradient(112deg,#fcf0d5 0%,#f9eddf 38%,#f8e8eb 76%,#f2ebf5 100%)!important}
+.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action:nth-child(3){background:linear-gradient(112deg,#f7e5ed 0%,#f5eaf1 32%,#faece2 66%,#fbf0d6 100%)!important}
+/* White-led, gently blended color fields. No hard transitions or saturated ends. */
+.page-home .about-editorial .experience-line span:nth-child(1){background:linear-gradient(135deg,#fffefa,#faf3e6 55%,#fcf6ee)!important}
+.page-home .about-editorial .experience-line span:nth-child(2){background:linear-gradient(130deg,#fffdfb,#f9edf0 55%,#fcf5ef)!important}
+.page-home .about-editorial .experience-line span:nth-child(3){background:linear-gradient(125deg,#fffdfa,#f9f0e1 48%,#fcf2ed)!important}
+.page-home .about-editorial .experience-line span:nth-child(4){background:linear-gradient(130deg,#fffdfa,#f9eef0 45%,#faf3e5)!important}
+.page-home .direction-band{background:radial-gradient(ellipse at 72% 25%,#fbf2e2 0%,transparent 70%),linear-gradient(125deg,#fffefa,#fcf8f1 50%,#fdf5f2)!important}
+.page-home .direction-track span:nth-of-type(1){background:linear-gradient(135deg,#fffefa,#faf0dd 58%,#fcf5ed)!important}
+.page-home .direction-track span:nth-of-type(2){background:linear-gradient(135deg,#fffdfb,#f8ecf0 58%,#fcf5ed)!important}
+.page-home .direction-track span:nth-of-type(3){background:linear-gradient(135deg,#fffefa,#faf2e5 46%,#f9eff0)!important}
+.page-home .home-philosophy-teaser,.page-home .home-philosophy-visual{background:radial-gradient(ellipse at 68% 35%,#faeef0 0%,transparent 72%),linear-gradient(125deg,#fffefa,#fdf8f4 54%,#fcf4e8)!important}
+.page-home .home-philosophy-actions .mini-action{background:linear-gradient(125deg,#fffdfa,#faeedf 45%,#faedf0)!important}
+.page-home #explore-learning .portfolio-item:nth-child(1) .flip-control,.page-home #explore-learning .portfolio-item:nth-child(1) .flip-back{background:linear-gradient(145deg,#fffefd,#fcf7ee 43%,#f8efdf 100%)!important}
+.page-home #explore-learning .portfolio-item:nth-child(2) .flip-control,.page-home #explore-learning .portfolio-item:nth-child(2) .flip-back{background:linear-gradient(145deg,#fffefd,#fdf4f3 43%,#f8e9ed 100%)!important}
+.page-home #explore-learning .portfolio-item:nth-child(3) .flip-control,.page-home #explore-learning .portfolio-item:nth-child(3) .flip-back{background:linear-gradient(145deg,#fffefd,#faf4ef 48%,#f7eeee 100%)!important}
+.page-home #explore-learning .portfolio-item:nth-child(4) .flip-control,.page-home #explore-learning .portfolio-item:nth-child(4) .flip-back{background:linear-gradient(145deg,#fffefd,#fdf5e8 45%,#f9efea 100%)!important}
+.page-home .home-reflection{background:radial-gradient(ellipse at 28% 45%,#faf0e5 0%,transparent 70%),linear-gradient(125deg,#fffefa,#fdf8f2 50%,#faeff0)!important}
+/* Foundation: show the original quick tabs only while reading the five core sections. */
+body.page-foundation .foundation-quicknav:not(.is-active){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:900px){body.page-foundation .foundation-quicknav:not(.is-active){background:transparent!important}}
+
+/* V121: stable grid, native navigation and requested sparkle/label refinements. */
+/* No JS-based width deductions. Four equal tracks use the complete section width. */
+body #explore-learning .portfolio-grid,body .explore-learning-block .portfolio-grid{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;
+ gap:clamp(14px,1.6vw,25px)!important;align-items:stretch!important;margin-inline:0!important;
+}
+body #explore-learning .portfolio-item,body .explore-learning-block .portfolio-item{
+ width:100%!important;min-width:0!important;max-width:none!important;min-height:270px!important;height:auto!important;
+ aspect-ratio:1/1!important;display:block!important;position:relative!important;isolation:isolate!important;
+ overflow:visible!important;box-sizing:border-box!important;
+}
+body #explore-learning .portfolio-item .flip-control,body .explore-learning-block .portfolio-item .flip-control{
+ width:100%!important;height:100%!important;min-height:270px!important;display:block!important;
+ padding:0!important;box-sizing:border-box!important;position:relative!important;
+}
+body #explore-learning .portfolio-item .flip-inner,body .explore-learning-block .portfolio-item .flip-inner{
+ width:100%!important;height:100%!important;min-height:268px!important;
+}
+body #explore-learning .portfolio-item .flip-face,body .explore-learning-block .portfolio-item .flip-face{
+ min-width:0!important;width:100%!important;height:100%!important;min-height:0!important;
+ padding:20px 12px 66px!important;gap:8px!important;justify-content:center!important;align-items:center!important;
+ box-sizing:border-box!important;
+}
+body #explore-learning .portfolio-item .flip-front::before,body .explore-learning-block .portfolio-item .flip-front::before{
+ width:clamp(48px,4.3vw,68px)!important;height:clamp(48px,4.3vw,68px)!important;
+ margin:0 auto 2px!important;transform:none!important;flex:0 0 auto!important;
+}
+body #explore-learning .portfolio-item .flip-title,body .explore-learning-block .portfolio-item .flip-title{
+ font-size:clamp(21px,1.9vw,29px)!important;line-height:1.1!important;max-width:100%!important;
+ overflow-wrap:normal!important;word-break:normal!important;white-space:normal!important;margin:0!important;
+}
+body #explore-learning .portfolio-item .flip-front .flip-title,body .explore-learning-block .portfolio-item .flip-front .flip-title{white-space:nowrap!important}
+body #explore-learning .portfolio-item .flip-caption,body .explore-learning-block .portfolio-item .flip-caption{
+ font-size:clamp(12px,1.05vw,15px)!important;line-height:1.32!important;max-width:100%!important;margin:0!important;
+ overflow-wrap:normal!important;word-break:normal!important;
+}
+body #explore-learning .portfolio-item .portfolio-link,body .explore-learning-block .portfolio-item .portfolio-link{
+ position:absolute!important;right:12px!important;bottom:12px!important;z-index:10!important;
+ width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+ pointer-events:auto!important;touch-action:manipulation!important;transform:none!important;
+}
+/* The dock remains fixed; non-interactive parts of the dock never capture a click. */
+body .music-disc-dock{pointer-events:none!important}
+body .music-disc-dock .music-disc-toggle{pointer-events:auto!important}
+body .music-disc-dock.is-hovering .dreamy-music-panel{pointer-events:auto!important}
+/* Give the rightmost card arrow and next-page target a safe hit area away from the fixed CD. */
+body #explore-learning .portfolio-item:last-child .portfolio-link,body .explore-learning-block .portfolio-item:last-child .portfolio-link{right:12px!important}
+body .next-page{position:relative!important;isolation:isolate!important;pointer-events:auto!important}
+body .next-page .next-page-direct-link{position:relative!important;z-index:2!important;pointer-events:auto!important;touch-action:manipulation!important;min-height:44px!important}
+body .site-footer,body .site-footer .footer-inner{position:relative!important;pointer-events:auto!important}
+body .site-footer .contact-link{position:relative!important;z-index:2!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important;min-height:44px!important;display:inline-flex!important;align-items:center!important}
+body .site-footer .contact-link *{pointer-events:none!important}
+body .site-footer::before,body .site-footer::after,body .site-footer .footer-inner::before,body .site-footer .footer-inner::after,body .next-page::before,body .next-page::after{pointer-events:none!important}
+@media(max-width:1099px){body #explore-learning .portfolio-grid,body .explore-learning-block .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body #explore-learning .portfolio-item,body .explore-learning-block .portfolio-item{aspect-ratio:auto!important;min-height:280px!important}body #explore-learning .portfolio-item .flip-control,body .explore-learning-block .portfolio-item .flip-control{min-height:280px!important}}
+@media(max-width:520px){body #explore-learning .portfolio-grid,body .explore-learning-block .portfolio-grid{grid-template-columns:1fr!important}body #explore-learning .portfolio-item .portfolio-link,body .explore-learning-block .portfolio-item .portfolio-link{right:64px!important}}
+/* Same near-white, barely tinted gradient for all six professional highlights. */
+.page-home .home-hero-upgraded .hero-copy-upgraded .highlight-divider span:nth-child(n){background:linear-gradient(115deg,#fffefa 0%,#fdf8ee 31%,#fcf4f5 65%,#f8f5fb 100%)!important;border-color:#eee4e1!important}
+.page-home .home-hero-upgraded .hero-statement{width:fit-content!important;max-width:100%!important}
+.page-home .home-hero-upgraded .hero-statement>span{display:block!important;width:100%!important;text-align:center!important;margin-inline:auto!important}
+@keyframes sabrinaV121Twinkle{0%,100%{opacity:.72;filter:brightness(1) drop-shadow(0 0 1px #d9b77b)}50%{opacity:1;filter:brightness(1.28) drop-shadow(0 0 5px #e7bf73) drop-shadow(0 0 9px #fff1d4)}}
+.page-home.loader-complete .hero-name .hero-name-part::before,.page-home.loader-complete .hero-name .hero-name-part::after{animation:sabrinaV121Twinkle 2.7s ease-in-out infinite!important;pointer-events:none!important}
+.page-home.loader-complete .hero-name .hero-name-lin::after,.page-home.loader-complete .hero-name .hero-name-lin::before{animation-delay:.65s!important}
+body .site-header .main-nav a[aria-current='page']::before{font-size:15px!important;right:-13px!important;animation:sabrinaV121Twinkle 2.7s ease-in-out infinite!important;pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){.page-home.loader-complete .hero-name .hero-name-part::before,.page-home.loader-complete .hero-name .hero-name-part::after,body .site-header .main-nav a[aria-current='page']::before{animation:none!important;opacity:1!important}}
+body .site-footer .contact-title::after{font-size:17px!important;animation:sabrinaV121Twinkle 2.7s ease-in-out infinite!important;pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){body .site-footer .contact-title::after{animation:none!important;opacity:1!important}}
+
+@media(max-width:1100px){body #explore-learning .portfolio-item:last-child .portfolio-link,body .explore-learning-block .portfolio-item:last-child .portfolio-link{right:64px!important}}

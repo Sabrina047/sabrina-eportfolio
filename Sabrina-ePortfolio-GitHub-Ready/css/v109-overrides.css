@@ -1,0 +1,411 @@
+/* =========================================================
+   V109 — requested layout + visual unification only.
+   Existing interaction JavaScript remains untouched.
+   ========================================================= */
+:root{
+  --v109-cream:#fffdf8;
+  --v109-beige:#f8f1e6;
+  --v109-beige-2:#f4ead9;
+  --v109-ink:#4a392f;
+  --v109-body:#62564e;
+  --v109-gold:#b88945;
+  --v109-rule:rgba(176,135,78,.22);
+  --v109-blush:rgba(241,220,225,.22);
+  --v109-lilac:rgba(229,220,241,.18);
+  --v109-shadow:0 10px 28px rgba(78,58,39,.075);
+}
+
+/* ---------- One-row brand + navigation on all five pages ---------- */
+.site-header{
+  display:grid !important;
+  grid-template-columns:minmax(245px, 34%) minmax(0, 1fr) !important;
+  align-items:center !important;
+  column-gap:clamp(18px,3vw,54px) !important;
+  padding:9px clamp(18px,4vw,72px) !important;
+  background:rgba(255,253,249,.965) !important;
+  border-bottom:1px solid var(--v109-rule) !important;
+  box-shadow:0 7px 26px rgba(87,64,40,.055) !important;
+  backdrop-filter:blur(16px) !important;
+  -webkit-backdrop-filter:blur(16px) !important;
+  transition:padding .28s ease, box-shadow .28s ease, background .28s ease !important;
+}
+.site-header .masthead.container{
+  width:auto !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  min-width:0 !important;
+}
+.site-header .nav-border{
+  border:0 !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+.site-header .main-nav.container{
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:clamp(22px,3.4vw,56px) !important;
+  flex-wrap:nowrap !important;
+  overflow:visible !important;
+}
+.site-header .brand{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:13px !important;
+  min-width:0 !important;
+}
+.site-header .site-logo{
+  width:64px !important;
+  height:64px !important;
+  object-fit:contain !important;
+  transition:width .28s ease,height .28s ease,filter .28s ease !important;
+}
+.site-header .brand-copy{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  gap:3px !important;
+  transition:opacity .22s ease,max-width .28s ease,transform .28s ease !important;
+  max-width:250px !important;
+  overflow:hidden !important;
+  white-space:nowrap !important;
+}
+.site-header .brand-name{
+  color:#403129 !important;
+  font-size:clamp(19px,1.55vw,28px) !important;
+  letter-spacing:.055em !important;
+  line-height:1.05 !important;
+}
+.site-header .brand-note{
+  color:#6d5d52 !important;
+  font-size:12px !important;
+  letter-spacing:.22em !important;
+  line-height:1.15 !important;
+  text-transform:uppercase !important;
+}
+.site-header .main-nav a{
+  padding:19px 1px 17px !important;
+  font-size:clamp(15px,1.12vw,18px) !important;
+  font-weight:650 !important;
+  color:#4b3a31 !important;
+  letter-spacing:.015em !important;
+  text-shadow:0 2px 4px rgba(255,255,255,.7) !important;
+  white-space:nowrap !important;
+}
+.site-header .main-nav a::after{
+  height:2px !important;
+  bottom:12px !important;
+  background:linear-gradient(90deg,#9f7135,#d6af66,#9f7135) !important;
+}
+.site-header .main-nav a[aria-current='page']{
+  color:#9c6e2e !important;
+}
+.site-header .main-nav a[aria-current='page']::before{
+  content:'✦' !important;
+  position:absolute !important;
+  top:3px !important;
+  right:-9px !important;
+  color:#c8943d !important;
+  font-size:10px !important;
+  line-height:1 !important;
+}
+
+/* Compact state after scrolling: keep the existing logo, hide only the full-name copy. */
+.site-header.is-compact{
+  grid-template-columns:100px minmax(0,1fr) !important;
+  padding-top:4px !important;
+  padding-bottom:4px !important;
+  background:rgba(255,253,249,.985) !important;
+  box-shadow:0 8px 26px rgba(74,51,31,.075) !important;
+}
+.site-header.is-compact .site-logo{width:50px !important;height:50px !important;}
+.site-header.is-compact .brand-copy{
+  opacity:0 !important;
+  max-width:0 !important;
+  transform:translateX(-7px) !important;
+  pointer-events:none !important;
+}
+.site-header.is-compact .main-nav a{padding-top:15px !important;padding-bottom:14px !important;}
+.site-header.is-compact .main-nav a::after{bottom:9px !important;}
+
+/* ---------- Explore My Learning: square warm-beige cards, existing flip JS retained ---------- */
+#explore-learning,
+.explore-learning-block{
+  margin-top:clamp(34px,5vw,70px) !important;
+  margin-bottom:clamp(34px,5vw,70px) !important;
+}
+#explore-learning .section-heading,
+.explore-learning-block .section-heading{
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:space-between !important;
+  gap:24px !important;
+  margin-bottom:22px !important;
+}
+#explore-learning .section-heading h2,
+.explore-learning-block .section-heading h2{
+  color:#4a352b !important;
+  font-size:clamp(28px,2.5vw,38px) !important;
+}
+#explore-learning .section-heading > p,
+.explore-learning-block .section-heading > p{
+  color:#74665d !important;
+  font-size:14px !important;
+  margin:0 0 4px !important;
+}
+#explore-learning .portfolio-grid,
+.explore-learning-block .portfolio-grid{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:16px !important;
+  align-items:stretch !important;
+}
+#explore-learning .portfolio-item,
+.explore-learning-block .portfolio-item{
+  position:relative !important;
+  min-width:0 !important;
+  aspect-ratio:1 / 1 !important;
+  margin:0 !important;
+}
+#explore-learning .flip-control,
+.explore-learning-block .flip-control{
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  border:1px solid rgba(185,145,89,.23) !important;
+  border-radius:22px !important;
+  background:linear-gradient(145deg,rgba(255,254,250,.99) 0%,rgba(249,242,232,.98) 83%,rgba(236,225,242,.20) 100%) !important;
+  box-shadow:var(--v109-shadow) !important;
+  overflow:hidden !important;
+  color:var(--v109-ink) !important;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease !important;
+}
+#explore-learning .portfolio-item:nth-child(2) .flip-control,
+.explore-learning-block .portfolio-item:nth-child(2) .flip-control{
+  background:linear-gradient(145deg,#fffdf8 0%,#f8f0e6 88%,rgba(242,218,226,.28) 100%) !important;
+}
+#explore-learning .portfolio-item:nth-child(3) .flip-control,
+.explore-learning-block .portfolio-item:nth-child(3) .flip-control{
+  background:linear-gradient(145deg,#fffdf8 0%,#f8f1e7 88%,rgba(226,217,240,.26) 100%) !important;
+}
+#explore-learning .portfolio-item:nth-child(4) .flip-control,
+.explore-learning-block .portfolio-item:nth-child(4) .flip-control{
+  background:linear-gradient(145deg,#fffdf8 0%,#f7efe3 90%,rgba(242,221,225,.18) 100%) !important;
+}
+#explore-learning .flip-control:hover,
+.explore-learning-block .flip-control:hover,
+#explore-learning .flip-control:focus-visible,
+.explore-learning-block .flip-control:focus-visible{
+  transform:translateY(-4px) !important;
+  border-color:rgba(184,137,69,.42) !important;
+  box-shadow:0 16px 34px rgba(80,58,35,.11) !important;
+}
+#explore-learning .flip-inner,
+.explore-learning-block .flip-inner{height:100% !important;}
+#explore-learning .flip-face,
+.explore-learning-block .flip-face{
+  padding:24px 22px 58px !important;
+  align-items:flex-start !important;
+  justify-content:flex-start !important;
+  text-align:left !important;
+  background:transparent !important;
+  color:var(--v109-ink) !important;
+}
+#explore-learning .flip-front::before,
+.explore-learning-block .flip-front::before{
+  display:block !important;
+  color:#b07a2c !important;
+  font-size:35px !important;
+  line-height:1 !important;
+  margin-bottom:22px !important;
+  font-family:Georgia,'Times New Roman',serif !important;
+}
+#explore-learning .portfolio-item:nth-child(1) .flip-front::before,
+.explore-learning-block .portfolio-item:nth-child(1) .flip-front::before{content:'◇'; transform:rotate(45deg); transform-origin:left center;}
+#explore-learning .portfolio-item:nth-child(2) .flip-front::before,
+.explore-learning-block .portfolio-item:nth-child(2) .flip-front::before{content:'✎'; transform:none;}
+#explore-learning .portfolio-item:nth-child(3) .flip-front::before,
+.explore-learning-block .portfolio-item:nth-child(3) .flip-front::before{content:'⌕'; transform:none;}
+#explore-learning .portfolio-item:nth-child(4) .flip-front::before,
+.explore-learning-block .portfolio-item:nth-child(4) .flip-front::before{content:'▱'; transform:none;}
+#explore-learning .flip-number,
+.explore-learning-block .flip-number{
+  color:#5a4033 !important;
+  font:italic 24px/1 Georgia,'Times New Roman',serif !important;
+  margin-bottom:8px !important;
+}
+#explore-learning .flip-title,
+.explore-learning-block .flip-title{
+  color:#4b342a !important;
+  font:700 23px/1.15 Georgia,'Times New Roman',serif !important;
+  margin-bottom:12px !important;
+}
+#explore-learning .flip-caption,
+.explore-learning-block .flip-caption{
+  color:#65584f !important;
+  font-size:14px !important;
+  line-height:1.42 !important;
+}
+#explore-learning .flip-back,
+.explore-learning-block .flip-back{
+  background:linear-gradient(145deg,rgba(252,246,236,.98),rgba(255,253,248,.98) 70%,rgba(235,225,244,.18)) !important;
+}
+#explore-learning .portfolio-link,
+.explore-learning-block .portfolio-link{
+  position:absolute !important;
+  right:16px !important;
+  bottom:16px !important;
+  z-index:8 !important;
+  width:36px !important;
+  height:36px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border:1px solid rgba(177,128,61,.48) !important;
+  border-radius:50% !important;
+  background:rgba(255,253,248,.9) !important;
+  color:#9b6929 !important;
+  text-decoration:none !important;
+  font-size:0 !important;
+  box-shadow:0 5px 14px rgba(92,61,28,.07) !important;
+  transition:transform .22s ease,background .22s ease !important;
+}
+#explore-learning .portfolio-link span,
+.explore-learning-block .portfolio-link span{font-size:18px !important; line-height:1 !important;}
+#explore-learning .portfolio-link:hover,
+.explore-learning-block .portfolio-link:hover{transform:translateX(2px);background:#fff9ef !important;}
+
+/* ---------- Keep original next-page guidance links, but align them under the new cards ---------- */
+.explore-learning-block + .next-page{
+  margin-top:22px !important;
+}
+
+/* ---------- Contact footer: one clean row ---------- */
+.site-footer{
+  margin-top:34px !important;
+  padding:0 clamp(16px,3vw,34px) 24px !important;
+  background:transparent !important;
+  border:0 !important;
+}
+.site-footer .footer-inner{
+  max-width:1500px !important;
+  min-height:78px !important;
+  margin:0 auto !important;
+  padding:18px 28px !important;
+  border:1px solid rgba(183,142,87,.19) !important;
+  border-radius:26px !important;
+  background:linear-gradient(95deg,rgba(255,253,249,.98),rgba(249,242,232,.96) 70%,rgba(238,229,244,.16)) !important;
+  box-shadow:0 10px 28px rgba(78,58,39,.065) !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:0 !important;
+  flex-wrap:wrap !important;
+  color:#4d3a30 !important;
+}
+.site-footer .contact-title,
+.site-footer .contact-link,
+.site-footer .copyright{
+  min-height:32px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  padding:0 28px !important;
+  color:#4d3a30 !important;
+  text-decoration:none !important;
+  font-size:14px !important;
+  white-space:nowrap !important;
+  border-left:1px solid rgba(181,139,81,.22) !important;
+}
+.site-footer .contact-title{
+  border-left:0 !important;
+  font:700 18px/1.1 Georgia,'Times New Roman',serif !important;
+}
+.site-footer .contact-title::after{content:'✦';color:#c69035;font-size:12px;}
+.site-footer .contact-link:hover,
+.site-footer .contact-link:focus-visible{color:#a56f2a !important;}
+.site-footer .contact-icon{
+  width:26px !important;
+  height:26px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border-radius:7px !important;
+  background:#a97939 !important;
+  color:#fffdf8 !important;
+  font-weight:800 !important;
+  font-size:13px !important;
+  line-height:1 !important;
+}
+.site-footer .contact-icon.youtube{font-size:11px !important;}
+.site-footer .contact-icon.email{background:transparent !important;color:#60473b !important;border:1px solid rgba(96,71,59,.55) !important;font-size:14px !important;}
+
+/* ---------- Global warm-beige card/button palette, max ~10% blush/lilac accent ---------- */
+.mini-action,.button,.artifact-work-button,.text-button,
+.experience-line span,.highlight-divider span,.progress-keywords span,
+.direction-track span,.definition-card,.theory-card,.trend-card,.principle,
+.page-progress-card,.artifact-showcase-card,.folds details,.callout,
+.project-card,.resource-card,.reflection-card{
+  border-color:rgba(184,143,89,.22) !important;
+  background:linear-gradient(135deg,rgba(255,253,248,.99) 0%,rgba(248,241,230,.96) 88%,rgba(232,222,242,.18) 100%) !important;
+  box-shadow:0 8px 24px rgba(74,53,34,.055) !important;
+}
+.mini-action:hover,.button:hover,.artifact-work-button:hover,.text-button:hover{
+  background:linear-gradient(135deg,#fffaf0 0%,#f5ead7 88%,rgba(241,218,226,.22) 100%) !important;
+  border-color:rgba(177,126,59,.38) !important;
+}
+
+@media(max-width:1050px){
+  .site-header{grid-template-columns:minmax(210px,30%) minmax(0,1fr) !important;padding-inline:22px !important;column-gap:14px !important;}
+  .site-header .site-logo{width:54px !important;height:54px !important;}
+  .site-header .brand-name{font-size:19px !important;}
+  .site-header .brand-note{font-size:10px !important;}
+  .site-header .main-nav.container{gap:22px !important;justify-content:flex-end !important;}
+  .site-header .main-nav a{font-size:15px !important;}
+  #explore-learning .portfolio-grid,.explore-learning-block .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+}
+@media(max-width:760px){
+  .site-header{
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+    padding:6px 14px !important;
+  }
+  .site-header .masthead.container{flex:0 0 auto !important;}
+  .site-header .site-logo{width:46px !important;height:46px !important;}
+  .site-header .brand-copy{display:none !important;}
+  .site-header .nav-border{min-width:0 !important;overflow:hidden !important;}
+  .site-header .main-nav.container{justify-content:flex-start !important;gap:20px !important;overflow-x:auto !important;scrollbar-width:none !important;}
+  .site-header .main-nav.container::-webkit-scrollbar{display:none !important;}
+  .site-header .main-nav a{font-size:14px !important;padding:13px 0 12px !important;}
+  .site-header .main-nav a[aria-current='page']::before{display:none !important;}
+  .site-header.is-compact{grid-template-columns:none !important;}
+  #explore-learning .section-heading,.explore-learning-block .section-heading{align-items:flex-start !important;flex-direction:column !important;gap:8px !important;}
+  #explore-learning .portfolio-grid,.explore-learning-block .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important;}
+  #explore-learning .flip-face,.explore-learning-block .flip-face{padding:18px 16px 48px !important;}
+  #explore-learning .flip-front::before,.explore-learning-block .flip-front::before{font-size:28px !important;margin-bottom:14px !important;}
+  #explore-learning .flip-title,.explore-learning-block .flip-title{font-size:19px !important;}
+  #explore-learning .flip-caption,.explore-learning-block .flip-caption{font-size:12px !important;}
+  .site-footer .footer-inner{justify-content:flex-start !important;padding:16px 18px !important;}
+  .site-footer .contact-title,.site-footer .contact-link,.site-footer .copyright{padding:8px 14px !important;border-left:0 !important;}
+}
+@media(max-width:520px){
+  #explore-learning .portfolio-grid,.explore-learning-block .portfolio-grid{grid-template-columns:1fr !important;}
+  #explore-learning .portfolio-item,.explore-learning-block .portfolio-item{aspect-ratio:1.15 / 1 !important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header,.site-header *{transition:none !important;}
+}
+
+/* Additional framed modules: keep the whole site visually quiet and cream-led. */
+.abstract-card,.card,.quote-card,.philosophy-side-card-v18,.philosophy-visual-card,
+.definition-square,.trend-card-v77,.before-after-panel,.definition-bridge{
+  border-color:rgba(184,143,89,.22) !important;
+  background:linear-gradient(135deg,rgba(255,253,248,.99) 0%,rgba(248,241,230,.96) 90%,rgba(241,220,226,.15) 96%,rgba(229,220,241,.14) 100%) !important;
+  box-shadow:0 8px 24px rgba(74,53,34,.055) !important;
+}

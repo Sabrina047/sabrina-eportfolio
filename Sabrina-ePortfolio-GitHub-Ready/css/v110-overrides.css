@@ -1,0 +1,395 @@
+/* =========================================================
+   V110 — user-requested refinement pass.
+   Scope: header/nav presentation, footer/reference framing,
+   compact spacing, home CTA palette, two home bands, and
+   selected-learning card polish. Existing interaction JS remains.
+   ========================================================= */
+:root{
+  --v110-white:#fffefa;
+  --v110-cream:#fbf6ed;
+  --v110-cream-2:#f7efe1;
+  --v110-gold:#b6843c;
+  --v110-ink:#4b392f;
+  --v110-muted:#74665d;
+  --v110-pink:rgba(244,224,229,.14);
+  --v110-lilac:rgba(230,222,243,.12);
+  --v110-rule:rgba(175,132,73,.22);
+  --v110-shadow:0 12px 32px rgba(79,57,36,.07);
+}
+
+/* 1,4,5 — Header: one calm row, no nav box, tabs right aligned,
+   full Sabrina Lin ePortfolio remains visible while scrolling. */
+.site-header,
+.site-header.is-compact{
+  display:grid !important;
+  grid-template-columns:minmax(330px,420px) minmax(0,1fr) !important;
+  align-items:center !important;
+  gap:clamp(20px,3vw,54px) !important;
+  padding:10px clamp(22px,4vw,74px) !important;
+  background:rgba(255,253,249,.96) !important;
+  border-bottom:1px solid var(--v110-rule) !important;
+  box-shadow:none !important;
+  backdrop-filter:blur(14px) !important;
+  -webkit-backdrop-filter:blur(14px) !important;
+}
+.site-header .masthead.container,
+.site-header.is-compact .masthead.container{
+  width:auto !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+.site-header .brand,
+.site-header.is-compact .brand{
+  gap:10px !important;
+}
+.site-header .site-logo,
+.site-header.is-compact .site-logo,
+body.brand-compact .brand-animated .site-logo{
+  width:62px !important;
+  height:62px !important;
+  transform:none !important;
+}
+.site-header .brand-copy,
+.site-header.is-compact .brand-copy,
+body.brand-compact .brand-animated .brand-copy,
+body.brand-compact .brand-animated:hover .brand-copy,
+body.brand-compact .brand-animated:focus-visible .brand-copy,
+body.brand-compact .brand-animated:focus-within .brand-copy{
+  display:flex !important;
+  flex-direction:column !important;
+  opacity:1 !important;
+  max-width:260px !important;
+  width:auto !important;
+  transform:none !important;
+  pointer-events:auto !important;
+  overflow:visible !important;
+  white-space:nowrap !important;
+}
+.site-header .brand-name{font-size:clamp(19px,1.45vw,27px) !important;}
+.site-header .brand-note{font-size:12px !important;}
+.site-header .nav-border,
+.site-header.is-compact .nav-border{
+  width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  overflow:visible !important;
+}
+.site-header .main-nav.container,
+.site-header.is-compact .main-nav.container{
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  justify-content:flex-end !important;
+  align-items:center !important;
+  gap:clamp(25px,3.2vw,55px) !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+}
+.site-header .main-nav a,
+.site-header.is-compact .main-nav a{
+  padding:17px 0 15px !important;
+  font-size:clamp(15px,1.08vw,18px) !important;
+  color:#49372d !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.site-header .main-nav a::after,
+.site-header.is-compact .main-nav a::after{bottom:9px !important;}
+
+/* 3 — Move the small header cross closer to the SL artwork and away from SABRINA. */
+.site-header .brand-with-logo::before{
+  left:calc(var(--sl-logo-size) - 13px) !important;
+  top:50% !important;
+  transform:translateY(-46%) !important;
+  animation:none !important;
+}
+.site-header .brand-with-logo::after{display:none !important;content:none !important;}
+
+/* 1 — References and footer are no longer framed boxes. */
+.references-section,
+.reference-details,
+.reference-details[open],
+.reference-details summary{
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.references-section{margin-top:18px !important;margin-bottom:8px !important;}
+.reference-details summary{
+  padding:11px 0 !important;
+}
+.reference-details .reference-content{
+  padding:4px 0 10px !important;
+}
+.site-footer{
+  margin-top:8px !important;
+  padding:0 clamp(18px,3vw,36px) 18px !important;
+  background:transparent !important;
+  border:0 !important;
+}
+.site-footer .footer-inner{
+  width:100% !important;
+  max-width:1540px !important;
+  min-height:54px !important;
+  margin:0 auto !important;
+  padding:10px 0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:18px !important;
+  overflow-x:auto !important;
+  scrollbar-width:none !important;
+}
+.site-footer .footer-inner::-webkit-scrollbar{display:none !important;}
+.site-footer .contact-title,
+.site-footer .contact-link,
+.site-footer .copyright{
+  flex:0 0 auto !important;
+  min-height:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  font-size:14px !important;
+  white-space:nowrap !important;
+}
+.site-footer .contact-title{
+  font:700 18px/1.15 Georgia,'Times New Roman',serif !important;
+}
+.site-footer .contact-icon{
+  width:27px !important;
+  height:27px !important;
+}
+
+/* 2 — Minimize the large Continue exploring spacing on every page. */
+.next-page,
+.page-home .home-next-page,
+.foundation-next-page,
+.explore-learning-block + .next-page{
+  min-height:0 !important;
+  margin-top:10px !important;
+  margin-bottom:10px !important;
+  padding-top:12px !important;
+  padding-bottom:12px !important;
+  border-top:1px solid rgba(177,137,82,.18) !important;
+  border-bottom:1px solid rgba(177,137,82,.18) !important;
+}
+.next-page p{margin:0 !important;}
+.next-page .next-page-direct-link{
+  min-height:44px !important;
+  padding:3px 0 !important;
+}
+
+/* 6 — Home: three CTA buttons use white + pale yellow/pink/lilac gradients. */
+.page-home .photo-cta-row .mini-action,
+.page-home .hero-explore-row .mini-action{
+  border:1px solid rgba(184,143,89,.24) !important;
+  box-shadow:0 9px 24px rgba(78,55,34,.07) !important;
+  color:#4a382f !important;
+}
+.page-home .photo-cta-row .mini-action:first-child{
+  background:linear-gradient(110deg,#fffefa 0%,#fffdf8 44%,#fff3cf 100%) !important;
+}
+.page-home .photo-cta-row .mini-action:nth-child(2){
+  background:linear-gradient(110deg,#fffefa 0%,#fffaf8 52%,rgba(242,221,229,.58) 100%) !important;
+}
+.page-home .hero-explore-row .mini-action{
+  background:linear-gradient(110deg,#fffefa 0%,rgba(255,244,211,.62) 48%,rgba(229,219,245,.52) 76%,rgba(244,222,230,.48) 100%) !important;
+}
+
+/* 7 — My Direction + Educational Philosophy: much more white, cream-led, minimal pink. */
+.page-home .direction-band,
+.page-home .home-philosophy-teaser,
+.page-home .home-philosophy-visual{
+  background:linear-gradient(118deg,#fffefa 0%,#fffdfa 57%,rgba(248,240,226,.82) 82%,rgba(241,222,229,.16) 94%,rgba(230,222,243,.12) 100%) !important;
+  border-color:rgba(181,139,82,.18) !important;
+  box-shadow:0 10px 28px rgba(76,55,35,.05) !important;
+}
+.page-home .direction-track span,
+.page-home .home-philosophy-actions .mini-action{
+  background:linear-gradient(135deg,#fffefa 0%,#fbf6ee 92%,rgba(237,226,244,.14) 100%) !important;
+}
+
+/* 8 — Explore cards: centered, brighter, smoother, larger professional line icons. */
+#explore-learning .portfolio-grid,
+.explore-learning-block .portfolio-grid{
+  gap:clamp(16px,1.45vw,24px) !important;
+}
+#explore-learning .portfolio-item,
+.explore-learning-block .portfolio-item{
+  aspect-ratio:1/1 !important;
+  border-radius:26px !important;
+}
+#explore-learning .flip-control,
+.explore-learning-block .flip-control{
+  border:1px solid rgba(180,136,76,.19) !important;
+  border-radius:26px !important;
+  background:linear-gradient(145deg,#ffffff 0%,#fffefa 43%,#fbf6ed 83%,rgba(241,224,231,.10) 94%,rgba(230,222,243,.10) 100%) !important;
+  box-shadow:0 12px 30px rgba(72,51,32,.065) !important;
+  overflow:hidden !important;
+}
+#explore-learning .portfolio-item:nth-child(2) .flip-control,
+.explore-learning-block .portfolio-item:nth-child(2) .flip-control,
+#explore-learning .portfolio-item:nth-child(3) .flip-control,
+.explore-learning-block .portfolio-item:nth-child(3) .flip-control,
+#explore-learning .portfolio-item:nth-child(4) .flip-control,
+.explore-learning-block .portfolio-item:nth-child(4) .flip-control{
+  background:linear-gradient(145deg,#ffffff 0%,#fffefa 45%,#fbf6ed 86%,rgba(239,225,235,.11) 95%,rgba(232,224,244,.09) 100%) !important;
+}
+#explore-learning .flip-inner,
+.explore-learning-block .flip-inner{
+  height:100% !important;
+  transition:transform .62s cubic-bezier(.22,.78,.18,1) !important;
+  transform-style:preserve-3d !important;
+  will-change:transform !important;
+}
+#explore-learning .flip-face,
+.explore-learning-block .flip-face{
+  padding:28px 24px 60px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+  background:transparent !important;
+}
+#explore-learning .flip-front::before,
+.explore-learning-block .flip-front::before{
+  content:"" !important;
+  display:block !important;
+  width:68px !important;
+  height:68px !important;
+  margin:0 auto 18px !important;
+  border-radius:20px !important;
+  background-color:rgba(250,243,231,.84) !important;
+  background-repeat:no-repeat !important;
+  background-position:center !important;
+  background-size:48px 48px !important;
+  box-shadow:inset 0 0 0 1px rgba(181,137,75,.12),0 8px 20px rgba(97,69,37,.055) !important;
+  transform:none !important;
+}
+#explore-learning .portfolio-item:nth-child(1) .flip-front::before,
+.explore-learning-block .portfolio-item:nth-child(1) .flip-front::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b47e31' stroke-width='2.4' stroke-linejoin='round'%3E%3Cpath d='M13 23 32 13l19 10-19 10z'/%3E%3Cpath d='M13 31 32 41l19-10M13 39l19 10 19-10'/%3E%3C/g%3E%3C/svg%3E") !important;
+}
+#explore-learning .portfolio-item:nth-child(2) .flip-front::before,
+.explore-learning-block .portfolio-item:nth-child(2) .flip-front::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b47e31' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 46l4-13 22-22 9 9-22 22z'/%3E%3Cpath d='m22 33 9 9M40 15l9 9M18 46l12-4'/%3E%3C/g%3E%3C/svg%3E") !important;
+}
+#explore-learning .portfolio-item:nth-child(3) .flip-front::before,
+.explore-learning-block .portfolio-item:nth-child(3) .flip-front::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b47e31' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='28' cy='28' r='13'/%3E%3Cpath d='m38 38 12 12'/%3E%3C/g%3E%3C/svg%3E") !important;
+}
+#explore-learning .portfolio-item:nth-child(4) .flip-front::before,
+.explore-learning-block .portfolio-item:nth-child(4) .flip-front::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b47e31' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='15' y='16' width='34' height='25' rx='2'/%3E%3Cpath d='M10 47h44M23 41l-3 6M41 41l3 6'/%3E%3C/g%3E%3C/svg%3E") !important;
+}
+#explore-learning .flip-number,
+.explore-learning-block .flip-number{
+  margin:0 0 8px !important;
+  color:#8b6334 !important;
+  font:italic 22px/1 Georgia,'Times New Roman',serif !important;
+}
+#explore-learning .flip-title,
+.explore-learning-block .flip-title{
+  margin:0 0 10px !important;
+  color:#4a352b !important;
+  font:700 clamp(20px,1.65vw,26px)/1.12 Georgia,'Times New Roman',serif !important;
+}
+#explore-learning .flip-caption,
+.explore-learning-block .flip-caption{
+  max-width:230px !important;
+  margin:0 auto !important;
+  color:#695b52 !important;
+  font-size:14px !important;
+  line-height:1.45 !important;
+}
+#explore-learning .flip-back,
+.explore-learning-block .flip-back{
+  background:linear-gradient(145deg,#ffffff 0%,#fffdf8 68%,#f7f0e5 100%) !important;
+}
+#explore-learning .portfolio-link,
+.explore-learning-block .portfolio-link{
+  right:18px !important;
+  bottom:18px !important;
+  z-index:30 !important;
+  pointer-events:auto !important;
+  width:42px !important;
+  height:42px !important;
+  border-color:rgba(176,126,55,.46) !important;
+  background:rgba(255,255,255,.96) !important;
+  box-shadow:0 7px 16px rgba(76,53,29,.075) !important;
+}
+#explore-learning .portfolio-link span,
+.explore-learning-block .portfolio-link span{font-size:21px !important;}
+#explore-learning .portfolio-link:hover,
+.explore-learning-block .portfolio-link:hover{
+  transform:translateX(3px) scale(1.04) !important;
+  background:#fff8e9 !important;
+}
+
+/* Keep Technology link clickable even while the flip surface is animated. */
+#explore-learning .portfolio-item:nth-child(4),
+.explore-learning-block .portfolio-item:nth-child(4){isolation:isolate !important;}
+#explore-learning .portfolio-item:nth-child(4) .portfolio-link,
+.explore-learning-block .portfolio-item:nth-child(4) .portfolio-link{
+  z-index:40 !important;
+  pointer-events:auto !important;
+}
+
+@media(max-width:1080px){
+  .site-header,.site-header.is-compact{grid-template-columns:minmax(280px,340px) minmax(0,1fr) !important;padding-inline:24px !important;}
+  .site-header .main-nav.container,.site-header.is-compact .main-nav.container{gap:24px !important;}
+  .site-header .main-nav a,.site-header.is-compact .main-nav a{font-size:14px !important;}
+  .site-footer .footer-inner{gap:14px !important;}
+  .site-footer .contact-link,.site-footer .copyright{font-size:12.5px !important;}
+}
+@media(max-width:760px){
+  .site-header,.site-header.is-compact{
+    display:flex !important;
+    align-items:center !important;
+    gap:12px !important;
+    padding:7px 14px !important;
+  }
+  .site-header .masthead.container{flex:0 0 auto !important;}
+  .site-header .site-logo,.site-header.is-compact .site-logo,body.brand-compact .brand-animated .site-logo{width:48px !important;height:48px !important;}
+  .site-header .brand-copy,.site-header.is-compact .brand-copy,body.brand-compact .brand-animated .brand-copy{display:none !important;}
+  .site-header .nav-border{min-width:0 !important;overflow:hidden !important;}
+  .site-header .main-nav.container,.site-header.is-compact .main-nav.container{justify-content:flex-start !important;gap:20px !important;overflow-x:auto !important;}
+  .site-footer .footer-inner{justify-content:flex-start !important;gap:16px !important;}
+  .next-page,.page-home .home-next-page,.foundation-next-page{padding-block:8px !important;margin-block:8px !important;}
+  #explore-learning .flip-face,.explore-learning-block .flip-face{padding:20px 16px 52px !important;}
+  #explore-learning .flip-front::before,.explore-learning-block .flip-front::before{width:58px !important;height:58px !important;background-size:42px 42px !important;margin-bottom:13px !important;}
+}
+@media(max-width:520px){
+  #explore-learning .portfolio-item,.explore-learning-block .portfolio-item{aspect-ratio:1/1 !important;}
+}
+@media(prefers-reduced-motion:reduce){
+  #explore-learning .flip-inner,.explore-learning-block .flip-inner{transition:none !important;}
+}
+
+/* Neutralize the legacy body.brand-compact visual change while preserving main.js. */
+body.brand-compact .brand-animated,
+body.brand-compact .brand-animated:hover,
+body.brand-compact .brand-animated:focus-visible,
+body.brand-compact .brand-animated:focus-within{
+  gap:10px !important;
+}

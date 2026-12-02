@@ -1,0 +1,11 @@
+/* Only requested visual changes; all previous layouts and styles remain. */
+.page-home .home-hero-upgraded .hero-copy-upgraded .highlight-divider span:nth-child(n){background:linear-gradient(120deg,#fcf5f8 0%,#f5f1fa 100%)!important;border-color:#eee5ed!important}
+.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action:nth-child(n){background:linear-gradient(120deg,#f8eaf1 0%,#eee8f7 100%)!important;border-color:#e7dce9!important;box-shadow:0 3px 12px #85739512!important}
+.page-home .home-hero-upgraded .hero-cta-row.hero-explore-row .mini-action:hover{filter:brightness(1.015)!important}
+body .site-header,body .site-header.is-compact,body .site-header .nav-border,body .site-header .main-nav.container{border:0!important;box-shadow:none!important;border-radius:0!important}
+body .site-header .main-nav a,body .site-header .main-nav a:hover,body .site-header .main-nav a[aria-current=page]{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+body .site-header .brand,body .site-header.is-compact .brand,body.brand-compact .brand-animated{gap:13px!important}
+/* Keep floating player out of the card hit area; preserve its design. */
+body .music-disc-dock.cards-in-view{left:6px!important;right:auto!important;bottom:55px!important;z-index:800!important}
+body .music-disc-dock.cards-in-view .dreamy-music-panel{left:0!important;right:auto!important}
+@media(max-width:1000px){body .music-disc-dock.cards-in-view{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin:20px auto!important}}
