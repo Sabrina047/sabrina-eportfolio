@@ -1,0 +1,42 @@
+/* B+C home layout only. Existing typography, color, motion and behavior retained. */
+.page-home .site-header .site-logo{width:94px!important;height:94px!important}
+.page-home .site-header .brand-name{font-size:clamp(22px,1.9vw,29px)!important}
+.page-home .site-header .brand-note{font-size:13px!important}
+.page-home .site-header .brand-with-logo::before{left:86px!important}
+.page-home .site-header .brand-with-logo::after{left:94px!important}
+.page-home .home-hero.home-hero-upgraded{grid-template-columns:minmax(0,29%) minmax(0,1fr)!important;grid-template-areas:"visual copy"!important;gap:clamp(42px,5.5vw,82px)!important;align-items:center!important;width:100vw!important;max-width:none!important;margin:0 calc(50% - 50vw) 26px!important;padding:clamp(45px,4.5vw,65px) max(5vw,calc((100vw - 1230px)/2)) clamp(48px,4.9vw,70px)!important;box-sizing:border-box!important;overflow:visible!important}
+.page-home .home-hero.home-hero-upgraded > .hero-copy-upgraded{padding:0!important;align-self:center!important;min-width:0!important}
+.page-home .home-hero.home-hero-upgraded > .hero-visual-column{height:auto!important;width:100%!important;max-width:340px!important;align-self:center!important;justify-self:center!important;margin:0!important;padding:0!important;overflow:visible!important;min-width:0!important}
+.page-home .home-hero-upgraded .hero-visual-column .profile-upgraded{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;margin:0!important;padding:0!important}
+.page-home .home-hero-upgraded .hero-visual-column .portrait-frame{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:330/428!important;border:1px solid #e6d7cb!important;border-radius:50% 50% 12px 12px / 39% 39% 12px 12px!important;outline:1px solid #c9ad83!important;outline-offset:8px!important;box-shadow:0 15px 36px #644b3812!important;margin:0!important;overflow:hidden!important}
+.page-home .home-hero-upgraded .hero-visual-column .portrait-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 38%!important;border-radius:inherit!important}
+.page-home .home-hero-upgraded .portrait-frame::after{background:none!important}
+.page-home .home-hero-upgraded .hero-name{font-size:clamp(70px,8.4vw,126px)!important}
+.page-home .home-hero-upgraded .hero-statement{font-size:clamp(25px,2.65vw,39px)!important}
+@media(max-width:1100px){.page-home .site-header .site-logo{width:80px!important;height:80px!important}.page-home .site-header .brand-with-logo::before{left:72px!important}.page-home .site-header .brand-with-logo::after{left:80px!important}.page-home .home-hero.home-hero-upgraded{gap:32px!important;padding-inline:24px!important}.page-home .home-hero-upgraded .hero-name{font-size:clamp(60px,8vw,100px)!important}}
+@media(max-width:900px){.page-home .site-header .site-logo{width:70px!important;height:70px!important}.page-home .site-header .brand-with-logo::before{left:62px!important}.page-home .site-header .brand-with-logo::after{left:70px!important}.page-home .home-hero.home-hero-upgraded{grid-template-columns:1fr!important;grid-template-areas:"copy" "visual"!important;gap:36px!important;padding:34px max(20px,5vw) 48px!important}.page-home .home-hero.home-hero-upgraded>.hero-visual-column{max-width:290px!important;width:72%!important}.page-home .home-hero-upgraded .hero-name{font-size:clamp(52px,11vw,100px)!important}.page-home .home-hero-upgraded .hero-statement{font-size:clamp(23px,4.2vw,35px)!important}}
+@media(max-width:760px){.page-home .site-header .site-logo{width:48px!important;height:48px!important}.page-home .site-header .brand-with-logo::before{left:40px!important}.page-home .site-header .brand-with-logo::after{left:48px!important}}
+
+/* Home only: keep the enlarged SL artwork and its cross at the same position
+   before and after the original scroll state; add a very soft blush/lilac wash. */
+body.page-home .site-header .brand-with-logo{--home-logo-size:94px;--cross-center:94px}
+body.page-home .site-header .brand-with-logo .site-logo,body.page-home.brand-compact .site-header .brand-with-logo .site-logo{width:var(--home-logo-size)!important;height:var(--home-logo-size)!important}
+body.page-home .site-header .brand-with-logo::before,body.page-home .site-header .brand-with-logo::after{left:var(--cross-center)!important}
+@media(max-width:1100px){body.page-home .site-header .brand-with-logo{--home-logo-size:80px;--cross-center:80px}}
+@media(max-width:900px){body.page-home .site-header .brand-with-logo{--home-logo-size:70px;--cross-center:70px}}
+@media(max-width:760px){body.page-home .site-header .brand-with-logo{--home-logo-size:48px;--cross-center:48px}}
+body.page-home{background:
+  radial-gradient(ellipse 38% 360px at 96% 400px,rgba(236,229,243,.46),transparent 100%),
+  radial-gradient(ellipse 32% 300px at 3% 230px,rgba(245,229,232,.43),transparent 100%),
+  radial-gradient(ellipse 56% 280px at 64% 180px,rgba(255,254,249,.95),transparent 100%),
+  radial-gradient(ellipse 52% 420px at 20% 540px,rgba(244,235,218,.57),transparent 100%),
+  linear-gradient(110deg,#fffefa 0%,#faf6ed 27%,#fdfbf6 56%,#faf5eb 80%,#fffdfa 100%)!important}
+/* A continuous canvas: remove the old decorative white arc at the hero seam. */
+body.page-home .home-hero.home-hero-upgraded{background:transparent!important}
+body.page-home .home-hero.home-hero-upgraded::after{content:none!important;display:none!important}
+
+/* Home only: more readable About copy and experience labels. */
+body.page-home #about-me .about-copy > p{font-size:17.5px!important;line-height:1.65!important}
+body.page-home #about-me .about-path{font-size:19px!important}
+body.page-home #about-me .experience-line span{font-size:14.5px!important;line-height:1.35!important;min-height:44px!important;white-space:normal!important}
+@media(max-width:1050px) and (min-width:761px){body.page-home #about-me .experience-line{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
